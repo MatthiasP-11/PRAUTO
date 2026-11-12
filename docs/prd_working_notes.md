@@ -143,3 +143,10 @@ The test task was deleted afterwards. A scheduled run started by "Run now" may a
 - **PRAUTO repository connected (2026-11-12):** https://github.com/MatthiasP-11/PRAUTO is private. The Mac reaches it with a fine-grained token stored by git's osxkeychain helper; the token is limited to PRAUTO with Contents: read and write, and Metadata. The local clone is `funnel-launches/prauto/`, which the workspace git ignores.
   - Commit e026f3e pushed to main: `catalogue.py`, `sweep.py`, `auto_pr_receiver.gs`, `keys.py` and the README. `keys.py` reads secrets from environment variables first and the macOS keychain second. `data/` is not committed.
   - `funnel-launches/product-research/` still holds the run data (`data/`) and the original copies of the scripts.
+- **Batch 2 delivered:** 29 rows (18 relaunch, 11 new) in "Auto PR" rows 20–48, run_id 2026-11-12-b2. Together with batch 1 that makes 47 rows today (28 relaunch, 19 new).
+  - Rejected: 33 used ads (3 of them via Afterlib copy match), 7 with variants, 7 over €60, 1 not Funnelish, 1 page returning 404.
+  - 25 extra ads were found for 13 batch-1 rows (`extra_ads_for_batch1.json`). The receiver can only append, so it needs an update action to add them.
+- **Cloud test 1** (before the keys; network on the default allow-list):
+  - The repo cloned, Python is 3.11.18, and all three connectors worked from the cloud: AdTruffle get_usage, ClickUp filter_tasks (100 tasks) and Slack read_channel.
+  - Every direct HTTP host was refused with "CONNECT tunnel failed, response 403", and the Playwright Chrome download failed for the same reason.
+  - The owner then added the four secrets to the Default environment's variables and set its network access to Full. Only the owner uses this account, which is why the secrets may sit in the environment variables, whose UI warns that everyone using the environment can see them.
