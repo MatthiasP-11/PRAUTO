@@ -9,7 +9,7 @@
  *                "Auto PR" tab exists, it is renamed "Auto PR (test 1)" and kept as it is, with
  *                its ticks and feedback. Safe to call again: an existing version-2 tab is only re-styled.
  *   inspect   -> how Mary Ann's "Prod research B&H" is built (header, first rows, formulas,
- *                dropdowns, colour rules), so the run can copy her style.   writes nothing
+ *                dropdowns), so the run can copy her style.   writes nothing
  *   rows      -> every row of a tab as {header: value} (default "Auto PR"; also "Auto PR (test 1)").
  *   used_ads  -> the used-ad record from the three research tabs.         writes nothing
  *   update    -> { updates: [{ "Row key": k, "ads": [{link, active_since, reach}, ...] }] }
@@ -19,7 +19,7 @@
  *
  * After pasting a new version: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 2;
+var VERSION = 3;
 var TAB = 'Auto PR';
 var OLD_TAB = 'Auto PR (test 1)';
 var MARY_TAB = 'Prod research B&H';
@@ -52,7 +52,7 @@ function doPost(e) {
     if (body.action === 'used_ads') return out_(usedAds_());
     if (body.action === 'inspect') return out_(inspect_());
     lock.waitLock(30000);
-    if (body.action === 'setup') return out_(setup_());
+    if (body.action === 'setup') return out_(setup_(body.green));
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     if (body.action === 'rows') return out_(rows_(ss.getSheetByName(body.tab || TAB)));
     var sh = ss.getSheetByName(TAB);
@@ -147,13 +147,17 @@ function rows_(sh) {
 }
 
 /** Builds the version-2 tab in the owner's layout. */
-function setup_() {
+function setup_(greenArg) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(TAB);
   var renamed = false;
   if (sh && !isV2_(sh)) {
-    if (ss.getSheetByName(OLD_TAB)) return { ok: false, error: 'both an old Auto PR tab and "' + OLD_TAB + '" exist' };
-    sh.setName(OLD_TAB); renamed = true; sh = null;
+    if (sh.getLastRow() <= 1) {
+      sh.clear(); // an empty, half-built tab from an earlier attempt: build on it
+    } else {
+      if (ss.getSheetByName(OLD_TAB)) return { ok: false, error: 'both an old Auto PR tab and "' + OLD_TAB + '" exist' };
+      sh.setName(OLD_TAB); renamed = true; sh = null;
+    }
   }
   if (!sh) {
     var ref = ss.getSheetByName(OLD_TAB) || ss.getSheetByName(MARY_TAB);
@@ -171,7 +175,9 @@ function setup_() {
   var body = function (name) { return sh.getRange(2, col_(name), maxRows - 1, 1); };
   // Approved: a tick box (added per row on append, so empty rows don't count as filled);
   // the cell turns green when ticked (same green as Mary Ann's sheet), no colour otherwise.
-  var green = maryGreen_(ss);
+  // Reading Mary Ann's colour rules is too slow on her 51,000-row tab (it froze the script), so the
+  // green comes from the request or is Google's standard light green.
+  var green = /^#[0-9a-f]{6}$/i.test(String(greenArg || '')) ? greenArg : FALLBACK_GREEN;
   var rules = sh.getConditionalFormatRules().filter(function (r) {
     return r.getRanges().every(function (g) { return g.getColumn() !== col_('Approved'); });
   });
@@ -204,37 +210,6 @@ function setup_() {
            url: ss.getUrl() + '#gid=' + sh.getSheetId() };
 }
 
-/** The green Mary Ann's sheet uses for an approved row; falls back to Google's standard light green. */
-function maryGreen_(ss) {
-  var sh = ss.getSheetByName(MARY_TAB);
-  if (!sh) return FALLBACK_GREEN;
-  var greens = {};
-  sh.getConditionalFormatRules().forEach(function (r) {
-    var c = r.getBooleanCondition(); if (!c) return;
-    var touchesB = r.getRanges().some(function (g) { return g.getColumn() <= 2 && g.getLastColumn() >= 2; });
-    var bg = c.getBackground && c.getBackground();
-    if (touchesB && bg && isGreen_(bg)) greens[bg] = (greens[bg] || 0) + 10;
-  });
-  var n = Math.min(sh.getLastRow() - 1, 400);
-  if (n > 0) {
-    var v = sh.getRange(2, 2, n, 1).getValues(), b = sh.getRange(2, 2, n, 1).getBackgrounds();
-    for (var i = 0; i < n; i++) {
-      var t = String(v[i][0]).toLowerCase();
-      if ((v[i][0] === true || /approved|yes|ok/.test(t)) && isGreen_(b[i][0])) greens[b[i][0]] = (greens[b[i][0]] || 0) + 1;
-    }
-  }
-  var best = FALLBACK_GREEN, top = 0;
-  Object.keys(greens).forEach(function (k) { if (greens[k] > top) { top = greens[k]; best = k; } });
-  return best;
-}
-
-function isGreen_(hex) {
-  var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex || ''));
-  if (!m) return false;
-  var r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16);
-  return g > r + 20 && g > b + 10;
-}
-
 function letter_(c) { var s = ''; while (c > 0) { var m = (c - 1) % 26; s = String.fromCharCode(65 + m) + s; c = (c - m - 1) / 26; } return s; }
 
 /** Read-only look at how Mary Ann's tab is built. */
@@ -247,15 +222,10 @@ function inspect_() {
     return { type: String(d.getCriteriaType()), values: (d.getCriteriaValues() || []).map(function (x) {
       return x && x.getA1Notation ? x.getA1Notation() : (Array.isArray(x) ? x.slice(0, 40) : x); }) };
   });
-  var cf = sh.getConditionalFormatRules().slice(0, 40).map(function (rule) {
-    var c = rule.getBooleanCondition();
-    return { ranges: rule.getRanges().map(function (g) { return g.getA1Notation(); }),
-             type: c ? String(c.getCriteriaType()) : 'gradient',
-             values: c ? c.getCriteriaValues() : [], background: c && c.getBackground ? c.getBackground() : null };
-  });
+  var cf = [];
   return { ok: true, header: r.getValues()[0], display: r.getDisplayValues().slice(1), formulas: r.getFormulas().slice(1),
            backgrounds: r.getBackgrounds().slice(1), validations: dv, conditional_formats: cf,
-           row_height: sh.getRowHeight(2), green: maryGreen_(SpreadsheetApp.getActiveSpreadsheet()) };
+           row_height: sh.getRowHeight(2) };
 }
 
 /**
