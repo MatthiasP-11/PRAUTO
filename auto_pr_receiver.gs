@@ -155,7 +155,10 @@ function setup_() {
     if (ss.getSheetByName(OLD_TAB)) return { ok: false, error: 'both an old Auto PR tab and "' + OLD_TAB + '" exist' };
     sh.setName(OLD_TAB); renamed = true; sh = null;
   }
-  if (!sh) sh = ss.insertSheet(TAB, ss.getSheetByName(renamed ? OLD_TAB : MARY_TAB) ? ss.getSheetByName(renamed ? OLD_TAB : MARY_TAB).getIndex() : 0);
+  if (!sh) {
+    var ref = ss.getSheetByName(OLD_TAB) || ss.getSheetByName(MARY_TAB);
+    sh = ss.insertSheet(TAB, ref ? ref.getIndex() - 1 : 0); // just before the old tab
+  }
   if (sh.getMaxColumns() < HEADER.length) sh.insertColumnsAfter(sh.getMaxColumns(), HEADER.length - sh.getMaxColumns());
   var maxRows = Math.max(sh.getMaxRows(), 1000);
   if (sh.getMaxRows() < maxRows) sh.insertRowsAfter(sh.getMaxRows(), maxRows - sh.getMaxRows());
@@ -166,8 +169,8 @@ function setup_() {
   sh.setRowHeight(1, 48);
 
   var body = function (name) { return sh.getRange(2, col_(name), maxRows - 1, 1); };
-  // Approved: a tick box; the cell turns green when ticked (same green as Mary Ann's sheet), no colour otherwise.
-  body('Approved').insertCheckboxes();
+  // Approved: a tick box (added per row on append, so empty rows don't count as filled);
+  // the cell turns green when ticked (same green as Mary Ann's sheet), no colour otherwise.
   var green = maryGreen_(ss);
   var rules = sh.getConditionalFormatRules().filter(function (r) {
     return r.getRanges().every(function (g) { return g.getColumn() !== col_('Approved'); });
