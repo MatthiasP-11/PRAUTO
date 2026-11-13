@@ -19,7 +19,7 @@
  *
  * After pasting a new version: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 3;
+var VERSION = 4;
 var TAB = 'Auto PR';
 var OLD_TAB = 'Auto PR (test 1)';
 var MARY_TAB = 'Prod research B&H';
@@ -30,7 +30,7 @@ var COUNTRIES = ['FR', 'BE', 'NL', 'GB', 'IE', 'DE', 'DK', 'SE', 'FI', 'AT', 'CH
 var HEADER = (function () {
   var h = ['Run date', 'Approved', 'Feedback', 'Kind', 'Market(s)', 'SKU', 'Product name', 'Category',
            'Products image link', 'Image', 'Proven competitor', 'Competitor domain', 'Original country',
-           'Competitor price', 'PP link', 'ADV/LIS link'];
+           'Competitor price', 'ADV/LIS link', 'PP link'];
   for (var i = 1; i <= N_ADS; i++) h.push('Ad ' + i, 'Ad ' + i + ': active since', 'Ad ' + i + ': reach');
   return h.concat(['Why it passed', 'Match note', 'Run ID', 'Row key']);
 })();
@@ -151,7 +151,9 @@ function setup_(greenArg) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(TAB);
   var renamed = false;
-  if (sh && !isV2_(sh)) {
+  if (sh && !isV2_(sh) && reorder_(sh)) {
+    // same columns in an older order (e.g. PP before ADV/LIS): moved in place, rows kept
+  } else if (sh && !isV2_(sh)) {
     if (sh.getLastRow() <= 1) {
       sh.clear(); // an empty, half-built tab from an earlier attempt: build on it
     } else {
@@ -211,6 +213,19 @@ function setup_(greenArg) {
 }
 
 function letter_(c) { var s = ''; while (c > 0) { var m = (c - 1) % 26; s = String.fromCharCode(65 + m) + s; c = (c - m - 1) / 26; } return s; }
+
+/** Moves columns so the tab matches HEADER when it holds exactly the same columns; true when done. */
+function reorder_(sh) {
+  if (sh.getLastColumn() < HEADER.length) return false;
+  var cur = sh.getRange(1, 1, 1, HEADER.length).getValues()[0];
+  if (cur.slice().sort().join('|') !== HEADER.slice().sort().join('|')) return false;
+  for (var i = 0; i < HEADER.length; i++) {
+    var now = sh.getRange(1, 1, 1, HEADER.length).getValues()[0];
+    var at = now.indexOf(HEADER[i]) + 1;
+    if (at !== i + 1) sh.moveColumns(sh.getRange(letter_(at) + ':' + letter_(at)), i + 1);
+  }
+  return isV2_(sh);
+}
 
 /** Read-only look at how Mary Ann's tab is built. */
 function inspect_() {
