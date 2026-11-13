@@ -9,6 +9,16 @@
 
 ---
 
+## Update 2026-11-13 (after the owner's feedback on test 1)
+
+> **In plain words:** The owner reviewed the 47 test rows. His feedback is now a written rule list that every run follows, the sheet has the layout he asked for, and a lean second run delivered 4 improved rows. The biggest lesson is that the pool of fresh, rule-passing Funnelish ads in AdTruffle is already nearly used up after two batches.
+
+- **Rules:** [`docs/owner_feedback_rules.md`](owner_feedback_rules.md) is part of the judged step. It adds these rules: at least 5 ads per row, all different creatives, all live in the Ad Library, and aimed at the same gender as the product; no quiz pages, Shopify order pages or too-branded funnels; at most 5% pills; no sex products, food, syrups or e-books; a strict relaunch rule; never the same product twice; at most 10–12 rows per run in the test phase.
+- **Sheet layout (receiver version 4, published by the owner):** the old 47 rows are kept in "Auto PR (test 1)". The new "Auto PR" tab has a green tick box, dropdowns (Kind, Market, Category, Proven competitor, Original country), Mary Ann's "Products image link" + "Image", ADV/LIS link before PP link, and 6 ad slots with "active since" (days) and "reach" each. The totals columns are gone. New actions: `setup`, `rows` (reads the owner's ticks and feedback), `update`, `inspect`.
+- **Run 2026-11-13-a:** 4 rows (SnapSmile, OralEase, PetBiotic, RadarShield), all of them owner-requested fixes of test-1 rows, with 5–6 live ads each. About 650 AdTruffle ads used. Two new checks proved their worth: looking at the creatives caught a translated duplicate, and the live-only rule dropped two products (Tibetan bracelet, snoring wristband).
+- **Pre-mortem 1 has happened:** after removing used ads, test-1 products and the owner's exclusions, only about 36 product groups were left, most with sizes or colours, Shopify order pages, or fewer than 5 live ads. Reaching 10–12 rows per run needs a bigger source (the Meta Ad Library API after the owner's identity step, Afterlib via the Mac, or stores not tagged Funnelish), which is a decision for the owner.
+- **Receiver behaviour found:** Mary Ann's tab is too big for some sheet operations. Reading its colour rules froze the script for about 10 minutes, so that step was removed. Calls straight after a write can also wait up to 5 minutes. `run.py` must allow for that wait and retry, and never resend a write blindly; Row key dedupe makes a resend safe anyway.
+
 ## 1. Beginning State
 
 > **In plain words:** Today a person does all of the product research by hand, and nothing runs on its own. In one long working day (2026-11-12) we proved, step by step, that a computer can do each part of the job, and we delivered 47 research rows that way. This section lists what exists now and what we learned about each system we depend on.
