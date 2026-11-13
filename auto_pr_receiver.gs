@@ -12,6 +12,8 @@
  *                dropdowns), so the run can copy her style.   writes nothing
  *   rows      -> every row of a tab as {header: value} (default "Auto PR"; also "Auto PR (test 1)").
  *   used_ads  -> the used-ad record from the three research tabs.         writes nothing
+ *   set_ads   -> { rows: [{ "Row key": k, "ads": [{link, active_since, reach}, ...] }] }
+ *                replaces the ad slots of a row in the given order (best ad first).
  *   update    -> { updates: [{ "Row key": k, "ads": [{link, active_since, reach}, ...] }] }
  *                fills only EMPTY ad slots of an existing row; never touches Approved or Feedback.
  *   (none)    -> { run_id, rows: [{<HEADER name>: value}] } appends rows; a row whose Row key
@@ -19,7 +21,7 @@
  *
  * After pasting a new version: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 4;
+var VERSION = 5;
 var TAB = 'Auto PR';
 var OLD_TAB = 'Auto PR (test 1)';
 var MARY_TAB = 'Prod research B&H';
@@ -62,6 +64,7 @@ function doPost(e) {
                     rows: sh.getLastRow() - 1, url: ss.getUrl() + '#gid=' + sh.getSheetId() });
     }
     if (body.action === 'update') return out_(update_(sh, body.updates || []));
+    if (body.action === 'set_ads') return out_(setAds_(sh, body.rows || []));
     return out_(append_(sh, body.run_id, body.rows || []));
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -131,6 +134,26 @@ function update_(sh, updates) {
   return { ok: true, updated: updated, ads_added: added, not_found: notFound };
 }
 
+/** Replaces Ad 1..6 of existing rows (by Row key) with the given ads, in order; never touches Approved or Feedback. */
+function setAds_(sh, items) {
+  var last = sh.getLastRow();
+  if (last < 2) return { ok: true, set: 0, not_found: items.length };
+  var keys = sh.getRange(2, col_('Row key'), last - 1, 1).getValues().map(function (r) { return r[0]; });
+  var done = 0, notFound = [];
+  items.forEach(function (it) {
+    var i = keys.indexOf(it['Row key']);
+    if (i < 0) { notFound.push(it['Row key']); return; }
+    var cells = [];
+    for (var s = 0; s < N_ADS; s++) {
+      var ad = (it.ads || [])[s] || {};
+      cells.push(ad.link || '', ad.active_since || '', ad.reach || '');
+    }
+    sh.getRange(i + 2, col_('Ad 1'), 1, N_ADS * 3).setValues([cells]);
+    done++;
+  });
+  return { ok: true, set: done, not_found: notFound };
+}
+
 function rows_(sh) {
   if (!sh) return { ok: false, error: 'tab not found' };
   var last = sh.getLastRow(), lastCol = sh.getLastColumn();
@@ -151,11 +174,12 @@ function setup_(greenArg) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(TAB);
   var renamed = false;
+  var fresh = false;
   if (sh && !isV2_(sh) && reorder_(sh)) {
     // same columns in an older order (e.g. PP before ADV/LIS): moved in place, rows kept
   } else if (sh && !isV2_(sh)) {
     if (sh.getLastRow() <= 1) {
-      sh.clear(); // an empty, half-built tab from an earlier attempt: build on it
+      sh.clear(); fresh = true; // an empty, half-built tab from an earlier attempt: build on it
     } else {
       if (ss.getSheetByName(OLD_TAB)) return { ok: false, error: 'both an old Auto PR tab and "' + OLD_TAB + '" exist' };
       sh.setName(OLD_TAB); renamed = true; sh = null;
@@ -164,15 +188,17 @@ function setup_(greenArg) {
   if (!sh) {
     var ref = ss.getSheetByName(OLD_TAB) || ss.getSheetByName(MARY_TAB);
     sh = ss.insertSheet(TAB, ref ? ref.getIndex() - 1 : 0); // just before the old tab
+    fresh = true;
   }
   if (sh.getMaxColumns() < HEADER.length) sh.insertColumnsAfter(sh.getMaxColumns(), HEADER.length - sh.getMaxColumns());
   var maxRows = Math.max(sh.getMaxRows(), 1000);
   if (sh.getMaxRows() < maxRows) sh.insertRowsAfter(sh.getMaxRows(), maxRows - sh.getMaxRows());
-  var hdr = sh.getRange(1, 1, 1, HEADER.length);
-  hdr.setValues([HEADER]).setFontWeight('bold').setWrap(true).setVerticalAlignment('middle')
-     .setBackground('#4a86e8').setFontColor('#ffffff');
-  sh.setFrozenRows(1);
-  sh.setRowHeight(1, 48);
+  if (fresh) {
+    sh.getRange(1, 1, 1, HEADER.length).setValues([HEADER]).setFontWeight('bold').setWrap(true)
+      .setVerticalAlignment('middle').setBackground('#4a86e8').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+    sh.setRowHeight(1, 48);
+  }
 
   var body = function (name) { return sh.getRange(2, col_(name), maxRows - 1, 1); };
   // Approved: a tick box (added per row on append, so empty rows don't count as filled);
@@ -196,17 +222,17 @@ function setup_(greenArg) {
   for (var i = 1; i <= N_ADS; i++) {
     body('Ad ' + i + ': reach').setNumberFormat('0,"k"');
     body('Ad ' + i + ': active since').setNumberFormat('0');
-    sh.setColumnWidth(col_('Ad ' + i), 110);
-    sh.setColumnWidth(col_('Ad ' + i + ': active since'), 70);
-    sh.setColumnWidth(col_('Ad ' + i + ': reach'), 70);
+    if (fresh) sh.setColumnWidth(col_('Ad ' + i), 110);
+    if (fresh) sh.setColumnWidth(col_('Ad ' + i + ': active since'), 70);
+    if (fresh) sh.setColumnWidth(col_('Ad ' + i + ': reach'), 70);
   }
-  sh.setColumnWidth(col_('Approved'), 80);
-  sh.setColumnWidth(col_('Feedback'), 220);
-  sh.setColumnWidth(col_('Product name'), 160);
-  sh.setColumnWidth(col_('Products image link'), 120);
-  sh.setColumnWidth(col_('Image'), 110);
-  sh.setColumnWidth(col_('Why it passed'), 260);
-  sh.setColumnWidth(col_('Match note'), 260);
+  if (fresh) sh.setColumnWidth(col_('Approved'), 80);
+  if (fresh) sh.setColumnWidth(col_('Feedback'), 220);
+  if (fresh) sh.setColumnWidth(col_('Product name'), 160);
+  if (fresh) sh.setColumnWidth(col_('Products image link'), 120);
+  if (fresh) sh.setColumnWidth(col_('Image'), 110);
+  if (fresh) sh.setColumnWidth(col_('Why it passed'), 260);
+  if (fresh) sh.setColumnWidth(col_('Match note'), 260);
   body('Competitor price').setWrap(true);
   return { ok: true, version: VERSION, renamed_old_tab: renamed, green: green,
            url: ss.getUrl() + '#gid=' + sh.getSheetId() };

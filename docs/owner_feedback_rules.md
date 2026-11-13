@@ -3,6 +3,7 @@
 _Learned from the Feedback column of test 1 ("Auto PR (test 1)", 47 rows, 2026-11-12, read 2026-11-13), his message of 2026-11-13 and his Slack note to Mary Ann of 2026-11-13. Every run reads this file and follows it. The owner's newest words win._
 
 ## The sheet ("Auto PR")
+- **Ads are ranked best first: Ad 1 is the best, Ad 2 the second best, and so on.** "Best" = most reach per day (reach ÷ days active); total reach breaks a tie (owner's question of 2026-11-13).
 - **At least 5 ads per row**, or the owner does not check the row. Each ad has its own "active since" (days) and "reach" column. No totals ("days running", "reach", "reach per day" were removed).
 - Ads must be **different creatives**: never the same video twice, and never a translation of another ad in the row (test-1 row 22). Check by looking at the creatives, not only by length.
 - **Every ad link must still work in the Meta Ad Library** (rows 7, 11, 43, 48). Use only ads AdTruffle reports as live. If a good ad is only on AdTruffle or Afterlib, its AdTruffle or Afterlib link may be used instead.
