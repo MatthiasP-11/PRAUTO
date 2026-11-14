@@ -2,9 +2,14 @@
 
 _Learned from the Feedback column of test 1 ("Auto PR (test 1)", 47 rows, 2026-11-12, read 2026-11-13), his message of 2026-11-13 and his Slack note to Mary Ann of 2026-11-13. Every run reads this file and follows it. The owner's newest words win._
 
+## Proven funnel (the core rule, owner 2026-11-14)
+- A row starts from **at least one great ad that lands on a Funnelish funnel**. That ad proves the ad and the funnel together worked for the competitor. **The funnel in the row (ADV/LIS and PP links) is always the funnel of Ad 1.** Never put a funnel in a row that none of its ads lead to (test-2 rows 3 and 4).
+- Next, add the **other good ads of that same competitor for that funnel**: the more good ads it runs on it, the bigger the winner it probably was. These come first in the row, best first.
+- Only when that competitor has just 1–3 good ads, fill up with better ads from **other competitors**: the **exact same product** when the video or image is hard to edit to show our product, or a **very similar product** when the ad is easy to change to our product. These come after the funnel's own ads, best first.
+- If every ad of a funnel has stopped (no live ad lands on it any more), the funnel is no longer proven: switch to the competitor's newer version of the funnel if it has live ads, or to the funnel of the best live ad for the same product, or drop the product.
+
 ## The sheet ("Auto PR")
-- **Ads are ranked best first: Ad 1 is the best, Ad 2 the second best, and so on.** "Best" = most total reach (owner's choice, 2026-11-13).
-- When a product has fewer than 5 live ads of its own, fill the row with live ads from **other competitors that run the same or a very similar product and funnel**, as Mary Ann does.
+- **Ads are ranked best first** by total reach (owner's choice, 2026-11-13), within the order above: the funnel's own ads first, then other competitors' ads.
 - **Small or new ads are allowed** (below 20k reach): show them and say so; the owner gives feedback.
 - **At least 5 ads per row**, or the owner does not check the row. Each ad has its own "active since" (days) and "reach" column. No totals ("days running", "reach", "reach per day" were removed).
 - Ads must be **different creatives**: never the same video twice, and never a translation of another ad in the row (test-1 row 22). Check by looking at the creatives, not only by length.
