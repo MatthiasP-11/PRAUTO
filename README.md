@@ -18,7 +18,7 @@ A row is **one competitor funnel** that is proven to work, plus the ads that pro
 
 The full list of rules, learned from the owner's feedback, is in [`docs/owner_feedback_rules.md`](docs/owner_feedback_rules.md). Every run follows it. In short:
 
-- **Ad source:** AdTruffle, Funnelish landing pages only. Ads delivered in FR, BE, NL, GB, IE, DE, DK, SE, FI, AT or CH (an ad shown only in CH or NO has no published reach, so it cannot pass).
+- **Ad sources:** AdTruffle and GetHookd (since 14 Nov 2026), Funnelish landing pages only. Ads delivered in FR, BE, NL, GB, IE, DE, DK, SE, FI, AT or CH (an ad shown only in CH or NO has no published reach, so it cannot pass).
 - **Order page:** Funnelish too (not a Shopify product page). The cheapest offer must be €60 or less (or the same in CHF or GBP), and the buyer must not have to choose a size or a colour.
 - **Products to skip:** quiz funnels, too-branded funnels or products, pills (at most 5% of rows), sex products, food, syrups, e-books, low perceived value, products that did not work for us before, and products out of season.
 - **Never used before:** no ad already used by the team (the three research tabs and ClickUp's spy-link field), and no product already shown in an earlier run.
@@ -35,7 +35,7 @@ The full list of rules, learned from the owner's feedback, is in [`docs/owner_fe
 | Proven competitor | Yes when the competitor is one we took a winning funnel from (`docs/winning_funnels_seed.csv`). |
 | Competitor domain, Original country, Competitor price | Original country is a dropdown; the price is the cheapest offer on the order page. |
 | ADV/LIS link, PP link | The competitor's advertorial or listicle, then its order page. |
-| Ad 1 … Ad 6, each with "active since" (days) and "reach" | Best ad first. A live ad links to the Meta Ad Library; a stopped ad links to AdTruffle (`adtruffle.com/share/<Meta ad id>/scmw83bf`). |
+| Ad 1 … Ad 6, each with "active since" (days) and "reach" | Best ad first. A live ad links to the Meta Ad Library; a stopped ad links to AdTruffle (`adtruffle.com/share/<Meta ad id>/scmw83bf`) or, for ads found on GetHookd, to GetHookd's share link (both open without a login). |
 | Why it passed, Match note | Plain-language reasons and the catalogue match. |
 | Run ID, Row key | Technical: the Row key stops the same product from being written twice. |
 
@@ -46,6 +46,7 @@ The older test rows (12 November) are kept in the tab **"Auto PR (test 1)"** wit
 | File | What it does |
 |---|---|
 | `catalogue.py` | Reads every ZA Space and CH Space task from ClickUp (REST API): SKU, product name, funnel type, status, our own links, competitor links and the ad links already used. Writes `data/catalogue.json` (about 2,091 tasks in 40 s). |
+| `gethookd_sweep.py` | Searches GetHookd (second ad source) for ads from shops that use Funnelish, delivered in our countries, EU reach ≥ 20k, ≥ 8 days, duplicate creative variants collapsed, and re-checks each landing page for Funnelish code. Writes `data/<run>/gethookd.jsonl`. About 0.01 credit per ad (a full sweep of ~1,350 ads costs ~14 credits). |
 | `sweep.py` | Searches AdTruffle for Funnelish ads under the ad rules. It slices by niche and reach band to get past the 200-result limit, opens every passing ad in full, and writes `data/<run>/` (`sweep.jsonl`, `pass_ids.txt`, `details.jsonl`, `sweep_report.json`). Options: `--max-new`, `--status active\|any` (any = also ads that stopped), `--seen-days`. |
 | `auto_pr_receiver.gs` | The Google Apps Script web app inside the sheet (version 5). See "Sheet receiver" below. |
 | `keys.py` | Reads a secret from the environment (cloud) or the macOS keychain (Mac). |
@@ -95,9 +96,10 @@ python3 -m pip install playwright && python3 -m playwright install --with-deps c
 
 ## Limits
 
+- **GetHookd credits:** the token is a network secret of the cloud environment (the proxy adds it; no environment variable). About 800 credits on 14 Nov; searches cost 0.01 per ad, single-ad lookups and image downloads are free.
 - **AdTruffle budget:** at most 2,000 new ads a day through the API, and 20,000 a month fair use, shared with the team's own app use. A wide sweep costs about 500. Ads already opened are free.
 - **Afterlib blocks the cloud on purpose.** Afterlib links in the used-ad record are resolved on the owner's Mac into a cache file (planned). Until then, the used-ad check relies on Meta ad ids, and an ad from a shop matching an unresolved Afterlib link gets a warning in its row.
-- **The pool is small.** Once used ads, products already shown and the owner's exclusions are removed, AdTruffle's Funnelish ads give only a few new rows per day. More sources (the Meta Ad Library API after the owner's identity check, or Afterlib via the Mac) are the next step.
+- **The pool:** AdTruffle alone gave only a few new rows per day; GetHookd adds a much larger pool (369 funnels after exclusions on 14 Nov). Most candidates still drop out on the owner's rules (sizes, price, pills, products we already run).
 
 ## Secrets
 
