@@ -9,7 +9,8 @@ _Learned from the Feedback column of test 1 ("Auto PR (test 1)", 47 rows, 2026-1
 - If every ad of a funnel stopped weeks ago, the competitor may have dropped it: prefer the competitor's newer version of the funnel, or the funnel of another strong recent ad for the same product, or drop the product.
 
 ## Every ad in a row (owner 2026-11-14, test-2 feedback)
-- **Every ad must pass the ad rules itself**: at least 8 days active, and good reach for its age (the 20k reach and 1,000 reach per day rules). Never add ads with about 1k reach or a poor reach-per-day ratio just to fill a row (row Quietara). A 5-day-old ad is not proven, however fast it starts (row OralEase v1).
+- **Ad 1 (the winning ad that proves the funnel) must pass every ad rule in full**: at least 8 days active, at least 20,000 reach and at least 1,000 reach per day (owner 2026-11-14).
+- **The other ads** must be at least 8 days active with a decent reach per day: **at least 500 reach per day**. They do not each need 20,000 reach. Ads like Quietara's (about 1k reach, about 60–80 a day) are out (owner 2026-11-14). A 5-day-old ad is not proven, however fast it starts (row OralEase v1).
 - Ads **do not have to be live** any more. A strong ad that has stopped still proves the funnel.
 - Filler ads must show a product **close enough** to ours (OralEase v1, ad 5 was too different).
 - **Season:** do not offer a product out of season for the market (no heaters for CH in summer, no tanning drops in winter). It is winter now (November).
