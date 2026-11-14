@@ -35,7 +35,7 @@ The full list of rules, learned from the owner's feedback, is in [`docs/owner_fe
 | Proven competitor | Yes when the competitor is one we took a winning funnel from (`docs/winning_funnels_seed.csv`). |
 | Competitor domain, Original country, Competitor price | Original country is a dropdown; the price is the cheapest offer on the order page. |
 | ADV/LIS link, PP link | The competitor's advertorial or listicle, then its order page. |
-| Ad 1 … Ad 6, each with "active since" (days) and "reach" | Best ad first. |
+| Ad 1 … Ad 6, each with "active since" (days) and "reach" | Best ad first. A live ad links to the Meta Ad Library; a stopped ad links to AdTruffle (`adtruffle.com/share/<Meta ad id>/scmw83bf`). |
 | Why it passed, Match note | Plain-language reasons and the catalogue match. |
 | Run ID, Row key | Technical: the Row key stops the same product from being written twice. |
 
