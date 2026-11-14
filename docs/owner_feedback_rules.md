@@ -6,6 +6,7 @@ _Learned from the Feedback column of test 1 ("Auto PR (test 1)", 47 rows, 2026-1
 - A row starts from **at least one great ad that lands on a Funnelish funnel**. That ad proves the ad and the funnel together worked for the competitor. **The funnel in the row (ADV/LIS and PP links) is always the funnel of Ad 1.** Never put a funnel in a row that none of its ads lead to (test-2 rows 3 and 4).
 - Next, add the **other good ads of that same competitor for that funnel**: the more good ads it runs on it, the bigger the winner it probably was. These come first in the row, best first.
 - Only when that competitor has just 1–3 good ads, fill up with better ads from **other competitors**: the **exact same product** when the video or image is hard to edit to show our product, or a **very similar product** when the ad is easy to change to our product. These come after the funnel's own ads, best first.
+- **If Ad 1's own funnel page is offline**, switch the row to the competitor with the next-best winning ad for the same product whose Funnelish page still works: that ad becomes Ad 1 and its page becomes the row's funnel; the first competitor's ad may stay in the row as another ad (owner 2026-11-14). A dead page on any other ad in the row does not matter.
 - If every ad of a funnel stopped weeks ago, the competitor may have dropped it: prefer the competitor's newer version of the funnel, or the funnel of another strong recent ad for the same product, or drop the product.
 
 ## Every ad in a row (owner 2026-11-14, test-2 feedback)
