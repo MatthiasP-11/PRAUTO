@@ -18,7 +18,7 @@ _Learned from the Feedback column of test 1 ("Auto PR (test 1)", 47 rows, 2026-1
 - **Ads are ranked best first** by total reach (owner's choice, 2026-11-13), within the order above: the funnel's own ads first, then other competitors' ads.
 - **At least 5 ads per row**, or the owner does not check the row. Each ad has its own "active since" (days) and "reach" column. No totals ("days running", "reach", "reach per day" were removed).
 - Ads must be **different creatives**: never the same video twice, and never a translation of another ad in the row (test-1 row 22). Check by looking at the creatives, not only by length.
-- Prefer ad links that still open in the Meta Ad Library (test-1 rows 7, 11, 43, 48); a stopped ad is allowed (owner 2026-11-14). If a good ad is only on AdTruffle or Afterlib, its AdTruffle or Afterlib link may be used instead.
+- **Ad links must open for the owner.** An ad still in the Meta Ad Library gets its Ad Library link. An ad that is no longer in the Ad Library (stopped) gets its **AdTruffle link** instead (owner, test-2 rows 6 and 7: "just give me the adtruffle links instead. I can't see them now"). An ad found only on Afterlib gets its Afterlib link.
 - The ads must target the **same gender** as the product (Slack, 2026-11-13: a women's product with an ad aimed at men).
 - **PP link = the order/checkout page; ADV/LIS link = the advertorial or listicle.** If there is no advertorial, leave ADV/LIS empty (row 27).
 - Product picture like Mary Ann's sheet: "Products image link" plus an "Image" column that shows it.
