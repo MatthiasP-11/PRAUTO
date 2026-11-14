@@ -6,7 +6,7 @@ _Learned from the Feedback column of test 1 ("Auto PR (test 1)", 47 rows, 2026-1
 - A row starts from **at least one great ad that lands on a Funnelish funnel**. That ad proves the ad and the funnel together worked for the competitor. **The funnel in the row (ADV/LIS and PP links) is always the funnel of Ad 1.** Never put a funnel in a row that none of its ads lead to (test-2 rows 3 and 4).
 - Next, add the **other good ads of that same competitor for that funnel**: the more good ads it runs on it, the bigger the winner it probably was. These come first in the row, best first.
 - Only when that competitor has just 1–3 good ads, fill up with better ads from **other competitors**: the **exact same product** when the video or image is hard to edit to show our product, or a **very similar product** when the ad is easy to change to our product. These come after the funnel's own ads, best first.
-- If every ad of a funnel has stopped (no live ad lands on it any more), the funnel is no longer proven: switch to the competitor's newer version of the funnel if it has live ads, or to the funnel of the best live ad for the same product, or drop the product.
+- If every ad of a funnel stopped weeks ago, the competitor may have dropped it: prefer the competitor's newer version of the funnel, or the funnel of another strong recent ad for the same product, or drop the product.
 
 ## Every ad in a row (owner 2026-11-14, test-2 feedback)
 - **Every ad must pass the ad rules itself**: at least 8 days active, and good reach for its age (the 20k reach and 1,000 reach per day rules). Never add ads with about 1k reach or a poor reach-per-day ratio just to fill a row (row Quietara). A 5-day-old ad is not proven, however fast it starts (row OralEase v1).

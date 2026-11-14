@@ -7,7 +7,7 @@ Every ad that passes the local rule check is opened in full (GET /v1/ads/{id}, f
 Rules (owner, 2026-11-12): Funnelish landing page; delivered in FR BE NL GB IE DE DK SE FI AT CH;
 own age >= 8 days; reach >= 20,000; reach per day >= 1,000; seen in the last 7 days.
 
-Usage: python3 sweep.py <out_dir> [--max-new 1500]
+Usage: python3 sweep.py <out_dir> [--max-new 1500] [--status active|any] [--seen-days 7]
 Writes <out_dir>/sweep.jsonl (every ad seen), pass_ids.txt, details.jsonl, sweep_report.json.
 Exit 1 with a message when the key is missing or the API refuses.
 """
@@ -38,14 +38,17 @@ def call(method, path, k, body=None, tries=5):
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503) and i < tries - 1:
                 time.sleep(20 * (i + 1)); continue
-            sys.exit(f"AdTruffle API error {e.code} on {path}: {e.read()[:300]!r}")
+            body_txt = e.read()[:300]
+            if e.code == 400 and b"cursor_expired" in body_txt:
+                return {"data": [], "next_cursor": None, "cursor_expired": True}  # the feed refreshed: keep what we have
+            sys.exit(f"AdTruffle API error {e.code} on {path}: {body_txt!r}")
         except urllib.error.URLError as e:
             if i < tries - 1:
                 time.sleep(10); continue
             sys.exit(f"AdTruffle API unreachable: {e}")
 
 
-def passes(a, today):
+def passes(a, today, seen_days=7):
     try:
         age = (today - dt.date.fromisoformat(a["started_on"])).days
     except Exception:
@@ -54,17 +57,19 @@ def passes(a, today):
     if age < 8: return "age<8"
     if reach < 20000: return "reach<20k"
     if reach / max(age, 1) < 1000: return "reach/day<1k"
-    if (a.get("last_seen_on") or "") < (today - dt.timedelta(days=7)).isoformat(): return "not seen 7d"
+    if (a.get("last_seen_on") or "") < (today - dt.timedelta(days=seen_days)).isoformat(): return f"not seen {seen_days}d"
     return None
 
 
 def main():
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
     max_new = int(sys.argv[sys.argv.index("--max-new") + 1]) if "--max-new" in sys.argv else 1500
+    status = sys.argv[sys.argv.index("--status") + 1] if "--status" in sys.argv else "active"
+    seen_days = int(sys.argv[sys.argv.index("--seen-days") + 1]) if "--seen-days" in sys.argv else 7
     k = key(); today = dt.date.today()
     u0 = call("GET", "/usage", k)["data"]
     seen = {}
-    base = {"status": "active", "technologies": ["funnelish"], "countries": COUNTRIES,
+    base = {"status": status, "technologies": ["funnelish"], "countries": COUNTRIES,
             "min_reach": 20000, "running_days_min": 8, "limit": 25, "sort": "reach_desc"}
     slices = []
     for niche in NICHES:
@@ -94,7 +99,7 @@ def main():
             f.write(json.dumps(a, ensure_ascii=False) + "\n")
     fails, ok = {}, []
     for a in seen.values():
-        r = passes(a, today)
+        r = passes(a, today, seen_days)
         if r: fails[r] = fails.get(r, 0) + 1
         else: ok.append(a)
     ok.sort(key=lambda a: -a["reach"])
