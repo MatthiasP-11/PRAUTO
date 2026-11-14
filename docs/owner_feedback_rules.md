@@ -13,7 +13,7 @@ _Learned from the Feedback column of test 1 ("Auto PR (test 1)", 47 rows, 2026-1
 - **Ad 1 (the winning ad that proves the funnel) must pass every ad rule in full**: at least 8 days active, at least 20,000 reach and at least 1,000 reach per day (owner 2026-11-14).
 - **The other ads** must be at least 8 days active with a decent reach per day: **at least 500 reach per day**. They do not each need 20,000 reach. Ads like Quietara's (about 1k reach, about 60–80 a day) are out (owner 2026-11-14). A 5-day-old ad is not proven, however fast it starts (row OralEase v1).
 - Ads **do not have to be live** any more. A strong ad that has stopped still proves the funnel.
-- Filler ads must show a product **close enough** to ours (OralEase v1, ad 5 was too different).
+- Filler ads must show a product **close enough** to ours (OralEase v1, ad 5 was too different). **Look at every filler creative before adding it; never trust AdTruffle's product label.** Reject a filler that shows a different kind of product (VitalRing ad 5 was a fidget ring, not a magnetic ring) or a clearly different product/packaging in a video that is hard to cut or edit (Mullend ad 5, Mint gel). Plain, unbranded product shots or 3D animations are easy to swap and fine.
 - **Season:** do not offer a product out of season for the market (no heaters for CH in summer, no tanning drops in winter). It is winter now (November).
 
 ## The sheet ("Auto PR")
