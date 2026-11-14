@@ -8,12 +8,17 @@ _Learned from the Feedback column of test 1 ("Auto PR (test 1)", 47 rows, 2026-1
 - Only when that competitor has just 1–3 good ads, fill up with better ads from **other competitors**: the **exact same product** when the video or image is hard to edit to show our product, or a **very similar product** when the ad is easy to change to our product. These come after the funnel's own ads, best first.
 - If every ad of a funnel has stopped (no live ad lands on it any more), the funnel is no longer proven: switch to the competitor's newer version of the funnel if it has live ads, or to the funnel of the best live ad for the same product, or drop the product.
 
+## Every ad in a row (owner 2026-11-14, test-2 feedback)
+- **Every ad must pass the ad rules itself**: at least 8 days active, and good reach for its age (the 20k reach and 1,000 reach per day rules). Never add ads with about 1k reach or a poor reach-per-day ratio just to fill a row (row Quietara). A 5-day-old ad is not proven, however fast it starts (row OralEase v1).
+- Ads **do not have to be live** any more. A strong ad that has stopped still proves the funnel.
+- Filler ads must show a product **close enough** to ours (OralEase v1, ad 5 was too different).
+- **Season:** do not offer a product out of season for the market (no heaters for CH in summer, no tanning drops in winter). It is winter now (November).
+
 ## The sheet ("Auto PR")
 - **Ads are ranked best first** by total reach (owner's choice, 2026-11-13), within the order above: the funnel's own ads first, then other competitors' ads.
-- **Small or new ads are allowed** (below 20k reach): show them and say so; the owner gives feedback.
 - **At least 5 ads per row**, or the owner does not check the row. Each ad has its own "active since" (days) and "reach" column. No totals ("days running", "reach", "reach per day" were removed).
 - Ads must be **different creatives**: never the same video twice, and never a translation of another ad in the row (test-1 row 22). Check by looking at the creatives, not only by length.
-- **Every ad link must still work in the Meta Ad Library** (rows 7, 11, 43, 48). Use only ads AdTruffle reports as live. If a good ad is only on AdTruffle or Afterlib, its AdTruffle or Afterlib link may be used instead.
+- Prefer ad links that still open in the Meta Ad Library (test-1 rows 7, 11, 43, 48); a stopped ad is allowed (owner 2026-11-14). If a good ad is only on AdTruffle or Afterlib, its AdTruffle or Afterlib link may be used instead.
 - The ads must target the **same gender** as the product (Slack, 2026-11-13: a women's product with an ad aimed at men).
 - **PP link = the order/checkout page; ADV/LIS link = the advertorial or listicle.** If there is no advertorial, leave ADV/LIS empty (row 27).
 - Product picture like Mary Ann's sheet: "Products image link" plus an "Image" column that shows it.
