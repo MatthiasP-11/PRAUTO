@@ -1,48 +1,59 @@
-# Owner's rules from feedback (Matthias The Great)
+# Owner's rules for product research (Matthias The Great)
 
-_Learned from the Feedback column of test 1 ("Auto PR (test 1)", 47 rows, 2026-11-12, read 2026-11-13), his message of 2026-11-13 and his Slack note to Mary Ann of 2026-11-13. Every run reads this file and follows it. The owner's newest words win._
+_Every run reads this file and follows it. Last full update: 2026-11-16, after the owner went through the rule list point by point. Sources: the Feedback column of "Auto PR (test 1)" (12–13 Nov), "Auto PR" rows (13–14 Nov), his chat messages and his Slack note of 13 Nov. The owner's newest words win._
 
-## Proven funnel (the core rule, owner 2026-11-14)
-- A row starts from **at least one great ad that lands on a Funnelish funnel**. That ad proves the ad and the funnel together worked for the competitor. **The funnel in the row (ADV/LIS and PP links) is always the funnel of Ad 1.** Never put a funnel in a row that none of its ads lead to (test-2 rows 3 and 4).
-- Next, add the **other good ads of that same competitor for that funnel**: the more good ads it runs on it, the bigger the winner it probably was. These come first in the row, best first.
-- Only when that competitor has just 1–3 good ads, fill up with better ads from **other competitors**: the **exact same product** when the video or image is hard to edit to show our product, or a **very similar product** when the ad is easy to change to our product. These come after the funnel's own ads, best first.
-- **If Ad 1's own funnel page is offline**, switch the row to the competitor with the next-best winning ad for the same product whose Funnelish page still works: that ad becomes Ad 1 and its page becomes the row's funnel; the first competitor's ad may stay in the row as another ad (owner 2026-11-14). A dead page on any other ad in the row does not matter.
-- If every ad of a funnel stopped weeks ago, the competitor may have dropped it: prefer the competitor's newer version of the funnel, or the funnel of another strong recent ad for the same product, or drop the product.
+## 1. Where to look
+1. **Sources:** AdTruffle and GetHookd. The winning ad (Ad 1) must land on a **Funnelish** advertorial or listicle (ADV/LIS); check the page code yourself (`img.funnelish.com`), not only the tool's label.
+2. **Countries:** the ad ran in FR, BE, NL, GB, IE, DE, DK, SE, FI, AT or CH. An ad shown only in CH or NO has no reach figure and cannot be Ad 1.
+3. **Proven competitors first:** the 76 shops in `docs/winning_funnels_seed.csv` (competitors we copied a funnel from that became a winner for us) are proven for us. **Look specifically at what they are running now** (their store and page ads on AdTruffle and GetHookd), not only at the general search.
 
-## Every ad in a row (owner 2026-11-14, test-2 feedback)
-- **Ad 1 (the winning ad that proves the funnel) must pass every ad rule in full**: at least 8 days active, at least 20,000 reach and at least 1,000 reach per day (owner 2026-11-14).
-- **The other ads** must be at least 8 days active with a decent reach per day: **at least 500 reach per day**. They do not each need 20,000 reach. Ads like Quietara's (about 1k reach, about 60–80 a day) are out (owner 2026-11-14). A 5-day-old ad is not proven, however fast it starts (row OralEase v1).
-- Ads **do not have to be live** any more. A strong ad that has stopped still proves the funnel.
-- Filler ads must show a product **close enough** to ours (OralEase v1, ad 5 was too different). **Look at every filler creative before adding it; never trust AdTruffle's product label.** Reject a filler that shows a different kind of product (VitalRing ad 5 was a fidget ring, not a magnetic ring) or a clearly different product/packaging in a video that is hard to cut or edit (Mullend ad 5, Mint gel). Plain, unbranded product shots or 3D animations are easy to swap and fine.
-- **Season:** do not offer a product out of season for the market (no heaters for CH in summer, no tanning drops in winter). It is winter now (November).
+## 2. The row is built on a proven funnel
+4. **Ad 1 = the winning ad**, and the funnel in the row (ADV/LIS and PP links) is always **Ad 1's funnel**. Never put a funnel in a row that none of its ads lead to.
+5. **Ad 1 passes every ad rule in full:** at least **8 days** active, at least **20,000 reach**, at least **1,000 reach per day**.
+6. **If Ad 1's funnel page is offline,** switch the row to the competitor with the next-best winning ad for the same product whose Funnelish page still works; that ad becomes Ad 1. A dead page on any other ad in the row does not matter.
+7. Ads **do not have to be live**. A strong ad that has stopped still proves the funnel. (Its link then goes to AdTruffle or GetHookd, see rule 27.)
 
-## The sheet ("Auto PR")
-- **Ads are ranked best first** by total reach (owner's choice, 2026-11-13), within the order above: the funnel's own ads first, then other competitors' ads.
-- **At least 5 ads per row**, or the owner does not check the row. Each ad has its own "active since" (days) and "reach" column. No totals ("days running", "reach", "reach per day" were removed).
-- Ads must be **different creatives**: never the same video twice, and never a translation of another ad in the row (test-1 row 22). Check by looking at the creatives, not only by length.
-- **Ad links must open for the owner.** An ad still in the Meta Ad Library gets its Ad Library link. An ad that is no longer in the Ad Library (stopped) gets its **AdTruffle link** instead, `https://www.adtruffle.com/share/<Meta ad id>/scmw83bf` (owner's share format, 2026-11-14; it opens without a login) (owner, test-2 rows 6 and 7: "just give me the adtruffle links instead. I can't see them now"). An ad found only on GetHookd gets GetHookd's share link (opens without a login); an ad found only on Afterlib gets its Afterlib link.
-- The ads must target the **same gender** as the product (Slack, 2026-11-13: a women's product with an ad aimed at men).
-- **PP link = the order/checkout page; ADV/LIS link = the advertorial or listicle.** If there is no advertorial, leave ADV/LIS empty (row 27).
-- Product picture like Mary Ann's sheet: "Products image link" plus an "Image" column that shows it.
-- "Proven competitor" = a competitor we took a funnel (and ads) from that became a winner for us (`docs/winning_funnels_seed.csv`).
-- Tick box in Approved turns green when ticked; dropdowns instead of free text where possible.
-- Never show the **same product twice in one run** (rows 6 and 20), and do not bring back products already shown in earlier runs unless the owner asked for more ads on them.
-- Lean test phase: **10 to 12 rows per run at most**. Fewer good rows beat more weak rows.
+## 3. The other ads in the row
+8. **At least 5 ads per row, at most 6.** Each ad has its own "active since" (days) and "reach".
+9. **Next come the same competitor's other ads for that funnel:** the ones with the **highest reach**, with at least **650 reach per day**. How many days they have run hardly matters. The more good ads the competitor runs on the funnel, the bigger the winner it probably was.
+10. **Then, if needed, filler ads from other competitors:** the **exact same product** when the video or image is hard to edit, or a **very similar product** when it is easy to swap in ours. Never another kind of product, never clearly different packaging in a video that is hard to cut. Filler ads also need at least 650 reach per day.
+11. **If good fillers are scarce,** use more of the same competitor's ads for the funnel instead (still at least 650 reach per day).
+12. **Order:** the funnel's own competitor's ads first, then the fillers; within each group, most total reach first.
+13. **Look at every ad before adding it** (never trust a tool's product label). No duplicates and no translations of another ad in the row.
+14. **The ad must fit our funnel's audience.** Every ad must be one we could sell this product with, to the people our advertorial speaks to. Example: for a black-packaged product with an advertorial about the pain points of men over 45, do not use an ad starring an 18-year-old girl.
 
-## What to reject
-- **Quiz landers** (row 2).
-- **Shopify order pages**: the order page must be Funnelish too, not only the advertorial (row 4).
-- **Too branded** funnels or products: brand-heavy health-magazine and pharmacy advertorials, own-brand products a dropshipping supplier cannot match (rows 5, 6, 9, 10, 14, 17, 18, 25, 28, 29). Generic products in an easy-to-copy funnel are what he wants (rows 3, 22, 35: safe-pro, sernalique, hautglenz are "the type of competitor we like").
-- **Pills / capsules / supplements: at most 5% of rows** (rows 8, 15, 16, 19, 21, 33, 40). Also no complexes or syrups (42), no food (41), no PDFs or e-books (39).
-- **Sex products** for now: Meta is strict in Q4 (row 11).
-- **Low perceived value**: if the competitor's price is low (e.g. €14.95 for cloths), we cannot sell it at a higher dropshipping price (row 12).
-- **Products that did not work for us** before (rows 13, 30, 37) and specific designs we do not sell (rows 23, 27).
-- **Ads we already tested** (rows 36, 44, 46, 47): when the competitor's funnel is already in our catalogue as a source, treat its ads as probably used.
-- When our matching funnel is **still running** (ClickUp status "launched"), do not propose a relaunch. Save the competitor for new ad batches instead (row 32).
+## 4. The order page
+15. **Fully Funnelish preferred.** If there is no Funnelish order page, a **Shopify order page is also fine**, as long as Ad 1's advertorial or listicle is Funnelish.
+16. **Price:** the cheapest offer a buyer can choose is **€65 or less** (or the same in CHF, GBP or kr).
+17. **At most 2 variants in total:** 2 colours is fine, 2 sizes is fine; 2 colours *and* 2 sizes (4 options), or 3 or more of anything, is not. Pack sizes (1, 2, 3 pieces) are not variants.
+18. **No quiz funnels.**
 
-## Relaunch or new
-- **Relaunch only when it is the same product and the same or a similar funnel** (row 3: correct; row 24: exactly the same). Same product but a totally different funnel and packaging counts as **new** (row 22). A different product is never a relaunch (rows 8, 9, 10, 23, 26). When unsure, call it new and say why in the Match note.
-- A product that did not work in ZA is relaunched in CH only (row 24).
+## 5. The product
+19. **Pills, capsules and supplements:** at most **10%** of the rows. No complexes or syrups, no food, no e-books, PDFs or books.
+20. **Sex products:** not for now (Meta is strict in Q4).
+21. **Too branded** means only this: an **own-brand product that a dropshipping supplier cannot match**. Those specific products are out. A health-magazine or pharmacy style funnel is fine in itself.
+22. **Low perceived value:** out when we could not sell it at a much higher price than the competitor (e.g. €14.95 cloths).
+23. **Season:** offer products in their season. Now (winter): heaters, warming and Christmas-gift products are good; summer products (fans and coolers, tanning, sunscreen, mosquito traps, garden weed killers) are out until spring.
+24. **Shoes, clothing, bras, insoles and similar are allowed** when the funnel is fully Funnelish (ADV/LIS and/or PP) and has at most 2 variants (rule 17).
+
+## 6. Used ads and repeats
+25. **Never an ad we already used:** the three research tabs (Creative Source Tracker, Creative research B&H, Prod research B&H), ClickUp's "FB/Spy Advertisement Links" field, and the ads already in "Auto PR" and "Auto PR (test 1)".
+26. **The same product may come back in a later run, but never twice in the same run.** Do not skip shops: any shop may come back with any product.
+
+## 7. Links and columns
+27. **Ad links must open for the owner:** an ad still in the Meta Ad Library gets its Ad Library link; a stopped ad gets its AdTruffle link (`https://www.adtruffle.com/share/<Meta ad id>/scmw83bf`) or, if found on GetHookd, GetHookd's share link (both open without a login).
+28. **PP link** = the order or checkout page; **ADV/LIS link** = the advertorial or listicle (empty if there is none).
+29. **Products image link + Image:** a real product picture from the order page (not a logo or icon), shown in the Image cell like Mary Ann's sheet.
+30. **Proven competitor:** "Yes" when the competitor's domain is one of the 76 shops in `docs/winning_funnels_seed.csv`.
+31. Tick box in Approved turns green when ticked; dropdowns instead of free text where possible.
+
+## 8. Relaunch or new, and our own funnels
+32. **Relaunch or new depends on the market we launch in.** It is a **relaunch for ZA** only if we already tested that product in ZA; a **relaunch for CH** only if we already tested it in CH. A product tested in ZA but not in CH, launched in CH, is a **new funnel for CH**. (ZA takes relaunches only; CH takes new funnels and relaunches.)
+33. **Relaunch = the same product** with the same or a similar funnel. The same product in a totally different funnel and packaging counts as new. When unsure, call it new and say why in the Match note.
+34. **Hold back, don't drop:** only when **the exact same product, with the same packaging, in the same or a similar funnel**, has the ClickUp status **"launched" or "ready for launch"** in that market. Other statuses, and other products of the same kind, do not count. A held-back product is **parked for a later run**, not thrown away.
+
+## 9. Run size
+35. **Test phase: at least 8 rows per run, at most 10–12.** Look for the best products.
 
 ## Good competitors to watch
-- norinova.com and pureglowde.com (row 11), safe-pro.co (row 3), hautglenz.myfunnelish.com (row 35), sernalique.com (row 22), allyourvitals.com (row 44).
+- norinova.com and pureglowde.com, safe-pro.co, hautglenz.myfunnelish.com, sernalique.com, allyourvitals.com (from test-1 feedback), plus every shop in `docs/winning_funnels_seed.csv`.

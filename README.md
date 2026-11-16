@@ -10,19 +10,19 @@ Today the steps are run by Claude in a cloud session, with a person asking for e
 
 A row is **one competitor funnel** that is proven to work, plus the ads that prove it.
 
-1. **A proven funnel.** At least one great ad (Ad 1) sends people to the funnel in the row (its ADV/LIS and PP links). The ad's reach shows that the ad and the funnel together made money for the competitor.
-2. **More ads from the same competitor** for that funnel come next. The more good ads it runs on the funnel, the bigger the winner it probably was.
-3. **Filler ads**, only when that competitor has too few good ads: ads from other competitors for the *exact same* product (when the creative would be hard to edit) or a *very similar* product (when it is easy to swap in ours).
-4. **At least 5 ads per row**, all different creatives (no duplicates, no translations of each other), ordered best first by total reach, the funnel's own ads first.
-5. **Every ad passes the ad rules:** at least 8 days running, at least 20,000 reach, and at least 1,000 reach per day. Ads that have stopped are allowed.
+1. **A proven funnel.** The winning ad (Ad 1) sends people to the funnel in the row (its ADV/LIS and PP links), and passes the ad rules in full: at least 8 days running, at least 20,000 reach, at least 1,000 reach per day. Stopped ads are allowed.
+2. **More ads from the same competitor** for that funnel come next: its highest-reach ads with at least 650 reach per day.
+3. **Filler ads** from other competitors only when needed: the *exact same* product (when the creative is hard to edit) or a *very similar* product (when it is easy to swap in ours), also at least 650 reach per day. If fillers are scarce, more of the same competitor's ads are used instead.
+4. **5 to 6 ads per row**, all different creatives (no duplicates, no translations), each one fitting our funnel's audience; the funnel's own ads first, then fillers, most reach first.
 
-The full list of rules, learned from the owner's feedback, is in [`docs/owner_feedback_rules.md`](docs/owner_feedback_rules.md). Every run follows it. In short:
+The full rule list, agreed with the owner point by point (last update 16 Nov 2026), is in [`docs/owner_feedback_rules.md`](docs/owner_feedback_rules.md). Every run follows it. In short:
 
-- **Ad sources:** AdTruffle and GetHookd (since 14 Nov 2026), Funnelish landing pages only. Ads delivered in FR, BE, NL, GB, IE, DE, DK, SE, FI, AT or CH (an ad shown only in CH or NO has no published reach, so it cannot pass).
-- **Order page:** Funnelish too (not a Shopify product page). The cheapest offer must be €60 or less (or the same in CHF or GBP), and the buyer must not have to choose a size or a colour.
-- **Products to skip:** quiz funnels, too-branded funnels or products, pills (at most 5% of rows), sex products, food, syrups, e-books, low perceived value, products that did not work for us before, and products out of season.
-- **Never used before:** no ad already used by the team (the three research tabs and ClickUp's spy-link field), and no product already shown in an earlier run.
-- **Relaunch or new:** a relaunch is the same product with the same or a similar funnel as one of our ClickUp funnels (ZA or CH). Anything else is a new funnel, and new funnels are for CH only. If our matching funnel is still running ("launched"), the product is not proposed.
+- **Ad sources:** AdTruffle and GetHookd. Ad 1 lands on a Funnelish advertorial or listicle and ran in FR, BE, NL, GB, IE, DE, DK, SE, FI, AT or CH. The proven competitors (`docs/winning_funnels_seed.csv`) are checked first.
+- **Order page:** fully Funnelish preferred, a Shopify order page also fine. Cheapest offer €65 or less. At most 2 variants (2 colours or 2 sizes, not both; pack sizes don't count). No quiz funnels.
+- **Products:** pills and supplements in at most 10% of rows; no food, syrups, e-books or sex products; no own-brand products a supplier can't match; no low perceived value; products in season (now winter: heaters yes, summer products no). Shoes and clothing are fine with at most 2 variants.
+- **Never used before:** no ad already used by the team (the three research tabs, ClickUp's spy-link field, earlier "Auto PR" rows). A product may come back in a later run, never twice in one run.
+- **Relaunch or new, per market:** a relaunch for ZA only if we tested it in ZA, for CH only if we tested it in CH; otherwise it's a new funnel (new funnels are for CH only). A product is held back (parked for a later run) only when the exact same product and packaging in a similar funnel is "launched" or "ready for launch" in that market.
+- **Run size:** at least 8 rows, at most 10–12 per run during the test phase.
 
 ## The "Auto PR" tab
 
