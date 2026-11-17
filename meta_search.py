@@ -94,9 +94,10 @@ def call(params):
             if e.code >= 500 and attempt < 5:
                 time.sleep(15 * (attempt + 1)); continue
             sys.exit(f"Meta API error {e.code}: {raw[:300]}")
-        except urllib.error.URLError as e:
-            if attempt < 5:
-                time.sleep(10); continue
+        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as e:
+            stats["errors"] += 1
+            if attempt < 8:
+                time.sleep(10 * (attempt + 1)); continue
             sys.exit(f"Meta API unreachable: {e}")
     sys.exit("Meta API: gave up after repeated rate-limit pauses")
 
@@ -180,9 +181,9 @@ def main():
                         pages[a["page_id"]] = a.get("page_name")
             found[dom] = pages
             print(dom, pages, flush=True)
-        old = json.loads(Path("data/meta_pages.json").read_text()) if Path("data/meta_pages.json").exists() else {}
-        old.update(found)
-        Path("data/meta_pages.json").write_text(json.dumps(old, indent=1, ensure_ascii=False))
+            old = json.loads(Path("data/meta_pages.json").read_text()) if Path("data/meta_pages.json").exists() else {}
+            old.update(found)  # saved after every shop, so a crash loses nothing
+            Path("data/meta_pages.json").write_text(json.dumps(old, indent=1, ensure_ascii=False))
     else:
         sys.exit(__doc__)
     # order of value: proven competitors' pages, then keywords, then filler searches
