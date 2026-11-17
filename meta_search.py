@@ -190,10 +190,19 @@ def main():
     for i in range(0, len(plan["pages"]), 10):
         ids = plan["pages"][i:i + 10]
         run_query({"search_page_ids": json.dumps(ids)}, "pages:" + ",".join(ids), o, cache, state, keep)
+        save(cache, state, keep, out)
     for t in plan["terms"] + plan["fillers"]:
         run_query({"search_terms": t}, "terms:" + t, o, cache, state, keep)
         print(f"  {t}: {len(keep)} ads so far, {stats['lookups']} lookups, usage max {stats['max_usage_pct']}%",
               file=sys.stderr, flush=True)
+        save(cache, state, keep, out)  # after every search word, so a crash or restart loses nothing
+    save(cache, state, keep, out)
+    rep = dict(stats, ads_kept=len(keep), cache_size=len(cache), date=dt.date.today().isoformat())
+    (out / "meta_report.json").write_text(json.dumps(rep, indent=1))
+    print(json.dumps(rep))
+
+
+def save(cache, state, keep, out):
     CACHE.parent.mkdir(exist_ok=True)
     with CACHE.open("w") as f:
         for a in cache.values():
@@ -202,9 +211,6 @@ def main():
     with (out / "meta_ads.jsonl").open("w") as f:
         for a in sorted(keep.values(), key=lambda a: -(a.get("eu_total_reach") or 0)):
             f.write(json.dumps(a, ensure_ascii=False) + "\n")
-    rep = dict(stats, ads_kept=len(keep), cache_size=len(cache), date=dt.date.today().isoformat())
-    (out / "meta_report.json").write_text(json.dumps(rep, indent=1))
-    print(json.dumps(rep))
 
 
 if __name__ == "__main__":
