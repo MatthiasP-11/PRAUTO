@@ -97,6 +97,7 @@ python3 -m pip install playwright && python3 -m playwright install --with-deps c
 ## Limits
 
 - **GetHookd credits:** the token is a network secret of the cloud environment (the proxy adds it; no environment variable). About 800 credits on 14 Nov; searches cost 0.01 per ad, single-ad lookups and image downloads are free.
+- **Meta Ad Library API:** token saved 17 Nov as a network secret for graph.facebook.com (the proxy adds it). `ads_archive` gives every EU ad by keyword or by Facebook page, with EU reach and start/stop dates; no landing-page link (only the shown domain) and no pictures, so ads are checked by eye through AdTruffle or GetHookd.
 - **AdTruffle budget:** at most 2,000 new ads a day through the API, and 20,000 a month fair use, shared with the team's own app use. A wide sweep costs about 500. Ads already opened are free.
 - **Afterlib blocks the cloud on purpose.** Afterlib links in the used-ad record are resolved on the owner's Mac into a cache file (planned). Until then, the used-ad check relies on Meta ad ids, and an ad from a shop matching an unresolved Afterlib link gets a warning in its row.
 - **The pool:** AdTruffle alone gave only a few new rows per day; GetHookd adds a much larger pool (369 funnels after exclusions on 14 Nov). Most candidates still drop out on the owner's rules (sizes, price, pills, products we already run).
