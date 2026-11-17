@@ -43,6 +43,15 @@ async def one(ctx, i, sem):
         await pg.close()
 
 
+def save():
+    # merge with what other runs wrote meanwhile (two resolvers may share the file)
+    disk = json.loads(out.read_text()) if out.exists() else {}
+    for k2, v in res.items():
+        if not (k2 in disk and not disk[k2].get("err") and v.get("err")): disk[k2] = v
+    res.update(disk)
+    out.write_text(json.dumps(disk, indent=0, ensure_ascii=False))
+
+
 async def main():
     todo = [i for i in dict.fromkeys(ids) if not (i in res and not res[i].get("err"))]
     print(f"{len(todo)} to resolve, {len(res)} known", flush=True)
@@ -52,7 +61,7 @@ async def main():
         sem = asyncio.Semaphore(4)
         for k in range(0, len(todo), 20):
             await asyncio.gather(*[one(ctx, i, sem) for i in todo[k:k + 20]])
-            out.write_text(json.dumps(res, indent=0, ensure_ascii=False))
+            save()
             if k % 200 == 0: print(f"  {k + 20}/{len(todo)}", flush=True)
         await b.close()
     print(len(res), "resolved,", sum(1 for v in res.values() if v.get("page_id")), "with a page ID")
