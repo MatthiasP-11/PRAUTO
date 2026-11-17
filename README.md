@@ -17,7 +17,7 @@ A row is **one competitor funnel** that is proven to work, plus the ads that pro
 
 The full rule list, agreed with the owner point by point (last update 16 Nov 2026), is in [`docs/owner_feedback_rules.md`](docs/owner_feedback_rules.md). Every run follows it. In short:
 
-- **Ad sources:** AdTruffle and GetHookd. Ad 1 lands on a Funnelish advertorial or listicle and ran in FR, BE, NL, GB, IE, DE, DK, SE, FI, AT or CH. The proven competitors (`docs/winning_funnels_seed.csv`) are checked first.
+- **Ad sources:** AdTruffle and GetHookd. Ad 1 lands on a Funnelish page (advertorial, listicle or straight on the order page) and ran in FR, BE, NL, GB, IE, DE, DK, SE, FI, AT or CH. The proven competitors (`docs/winning_funnels_seed.csv`) are checked first.
 - **Order page:** fully Funnelish preferred, a Shopify order page also fine. Cheapest offer €65 or less. At most 2 variants (2 colours or 2 sizes, not both; pack sizes don't count). No quiz funnels.
 - **Products:** pills and supplements in at most 10% of rows; no food, syrups, e-books or sex products; no own-brand products a supplier can't match; no low perceived value; products in season (now winter: heaters yes, summer products no). Shoes and clothing are fine with at most 2 variants.
 - **Never used before:** no ad already used by the team (the three research tabs, ClickUp's spy-link field, earlier "Auto PR" rows). A product may come back in a later run, never twice in one run.
@@ -34,7 +34,7 @@ The full rule list, agreed with the owner point by point (last update 16 Nov 202
 | Products image link, Image | Mary Ann's style: the link plus the picture shown in the cell. |
 | Proven competitor | Yes when the competitor is one we took a winning funnel from (`docs/winning_funnels_seed.csv`). |
 | Competitor domain, Original country, Competitor price | Original country is a dropdown; the price is the cheapest offer on the order page. |
-| ADV/LIS link, PP link | The competitor's advertorial or listicle, then its order page. |
+| ADV/LIS link, PP link | The competitor's advertorial or listicle (empty when the ad goes straight to the order page), then its order page. |
 | Ad 1 … Ad 6, each with "active since" (days) and "reach" | Best ad first. A live ad links to the Meta Ad Library; a stopped ad links to AdTruffle (`adtruffle.com/share/<Meta ad id>/scmw83bf`) or, for ads found on GetHookd, to GetHookd's share link (both open without a login). |
 | Why it passed, Match note | Plain-language reasons and the catalogue match. |
 | Run ID, Row key | Technical: the Row key stops the same product from being written twice. |

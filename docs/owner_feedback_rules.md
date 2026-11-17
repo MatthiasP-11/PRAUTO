@@ -1,9 +1,9 @@
 # Owner's rules for product research (Matthias The Great)
 
-_Every run reads this file and follows it. Last full update: 2026-11-16, after the owner went through the rule list point by point. Sources: the Feedback column of "Auto PR (test 1)" (12–13 Nov), "Auto PR" rows (13–14 Nov), his chat messages and his Slack note of 13 Nov. The owner's newest words win._
+_Every run reads this file and follows it. Last change: 2026-11-17 (Ad 1 may go straight to a Funnelish order page). Last full update: 2026-11-16, after the owner went through the rule list point by point. Sources: the Feedback column of "Auto PR (test 1)" (12–13 Nov), "Auto PR" rows (13–14 Nov), his chat messages and his Slack note of 13 Nov. The owner's newest words win._
 
 ## 1. Where to look
-1. **Sources:** AdTruffle and GetHookd. The winning ad (Ad 1) must land on a **Funnelish** advertorial or listicle (ADV/LIS); check the page code yourself (`img.funnelish.com`), not only the tool's label.
+1. **Sources:** AdTruffle and GetHookd. The winning ad (Ad 1) must land on a **Funnelish** page: an advertorial or listicle (ADV/LIS) **or straight on a Funnelish order page (PP)** — both are fine (owner, 17 Nov). Check the page code yourself (`img.funnelish.com`), not only the tool's label.
 2. **Countries:** the ad ran in FR, BE, NL, GB, IE, DE, DK, SE, FI, AT or CH. An ad shown only in CH or NO has no reach figure and cannot be Ad 1.
 3. **Proven competitors first:** the 76 shops in `docs/winning_funnels_seed.csv` (competitors we copied a funnel from that became a winner for us) are proven for us. **Look specifically at what they are running now** (their store and page ads on AdTruffle and GetHookd), not only at the general search.
 
@@ -19,11 +19,13 @@ _Every run reads this file and follows it. Last full update: 2026-11-16, after t
 10. **Then, if needed, filler ads from other competitors:** the **exact same product** when the video or image is hard to edit, or a **very similar product** when it is easy to swap in ours. Never another kind of product, never clearly different packaging in a video that is hard to cut. Filler ads also need at least 650 reach per day.
 11. **If good fillers are scarce,** use more of the same competitor's ads for the funnel instead (still at least 650 reach per day).
 12. **Order:** the funnel's own competitor's ads first, then the fillers; within each group, most total reach first.
+13a. **The ad's angle must fit our funnel's angle:** no comparison ads ("the 5 best products", one winner among competitors) when our funnel is not a comparison (owner, 17 Nov, row 13).
+13b. **"Very similar" means the same kind of product, not the same problem:** an eye cream is not an eyelid-lifting serum (owner, 17 Nov, row 14).
 13. **Look at every ad before adding it** (never trust a tool's product label). No duplicates and no translations of another ad in the row.
 14. **The ad must fit our funnel's audience.** Every ad must be one we could sell this product with, to the people our advertorial speaks to. Example: for a black-packaged product with an advertorial about the pain points of men over 45, do not use an ad starring an 18-year-old girl.
 
 ## 4. The order page
-15. **Fully Funnelish preferred.** If there is no Funnelish order page, a **Shopify order page is also fine**, as long as Ad 1's advertorial or listicle is Funnelish.
+15. **Fully Funnelish preferred.** If there is no Funnelish order page, a **Shopify order page is also fine**, as long as Ad 1's advertorial or listicle is Funnelish. A funnel with no ADV/LIS (the ad goes straight to the order page) is fine when that order page is Funnelish.
 16. **Price:** the cheapest offer a buyer can choose is **€65 or less** (or the same in CHF, GBP or kr).
 17. **At most 2 variants in total:** 2 colours is fine, 2 sizes is fine; 2 colours *and* 2 sizes (4 options), or 3 or more of anything, is not. Pack sizes (1, 2, 3 pieces) are not variants.
 18. **No quiz funnels.**
@@ -54,6 +56,12 @@ _Every run reads this file and follows it. Last full update: 2026-11-16, after t
 
 ## 9. Run size
 35. **Test phase: at least 8 rows per run, at most 10–12.** Look for the best products.
+
+## Products that did not work for us (do not offer)
+- Pillowdaddy's neck therapy pillow ("Das Nacken-Therapiekissen") — owner, 17 Nov, row 15.
+
+## Notes for funnel builders (from the Feedback column)
+- SafePro X (row 16): build the funnel as an exact 1:1 copy of the competitor's, not our standard template.
 
 ## Good competitors to watch
 - norinova.com and pureglowde.com, safe-pro.co, hautglenz.myfunnelish.com, sernalique.com, allyourvitals.com (from test-1 feedback), plus every shop in `docs/winning_funnels_seed.csv`.
