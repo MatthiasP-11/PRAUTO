@@ -47,7 +47,7 @@ def main():
             left = call("GET", "/usage", k)["data"]["api_daily_remaining"]
             print(f"{niche} band<{max_reach}: {got} ads, total {len(seen)}, API left {left}", flush=True)
             with f_ads.open("w") as f:
-                for a in seen.values(): f.write(json.dumps(a, ensure_ascii=False) + "\n")
+                for a in seen.values(): f.write(json.dumps(a) + "\n")
             if start_left - left >= max_new:
                 break
             if got >= 190 and low and low > 10000:
