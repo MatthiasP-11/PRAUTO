@@ -66,6 +66,7 @@ _Every run reads this file and follows it. Last change: 2026-11-17 (Ad 1 may go 
 
 ## 10. Gadget shops and repeat products (owner, 17 Nov)
 36. **Gadget-shop competitors** (the Gluschwein network and similar: kaufjoy, jolietoile, rheinwing, lavonde, finebay, freiwing, lunesouri, vollstern): what counts is how long the ads ran, not so much reach. **Ad 1 must have run at least 40 days**, and the shop should run several strong ads. Their single-piece (1 pc) offer must cost about **$19 / €17 or more** (owner, 17 Nov; row 19 peeler was rejected).
+37a. When two rows turn out to be the same funnel in different languages, the older row is dropped and the new row takes the best ads of both: the used-ad rule (25) does not block the older row's ads here. Every ad goes in by its reach; the ad with the least reach drops out when the row is full (owner, 17 Nov, rows 2/18).
 37. **The same product from the same competitor in another market** (e.g. Velodent = Orelisse/Elvori/Veloren/Valmora): treat it as the same row. Compare the ads of both: when an ad exists in German, use the German version (no translation needed), even with less reach; add every other different ad too (row 20).
 38. **Products image link must show the product itself** (packaging or the product in use), never a logo, banner, icon or person without the product (rows 18 and 19). **Look at the picture before adding it**: download it and view it, never pick it by file name or size.
 39. **The ads' audience must match ours** (rule 14): young-influencer ads for a product we sell to 45+ don't fit (row 21).
