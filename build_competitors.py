@@ -56,8 +56,9 @@ def meta_pages(page_ids):
     since = (dt.date.today() - dt.timedelta(days=365)).isoformat()
     for i in range(0, len(ids), 10):
         params = {"search_page_ids": json.dumps(ids[i:i + 10]), "ad_reached_countries": json.dumps("FR,BE,NL,DE,DK,SE,FI,AT,IE".split(",")),
-                  "ad_active_status": "ALL", "ad_delivery_date_min": since, "fields": FIELDS, "limit": 250}
-        for _ in range(4):
+                  "ad_active_status": "ALL", "ad_delivery_date_min": since, "limit": 250,
+                  "fields": "id,page_id,page_name,eu_total_reach,ad_creative_link_captions,ad_creative_link_titles"}
+        for _ in range(2):
             d = mcall(params); ads += d.get("data", [])
             nxt = (d.get("paging") or {}).get("cursors", {}).get("after")
             if not nxt or not (d.get("paging") or {}).get("next"): break
@@ -66,7 +67,7 @@ def meta_pages(page_ids):
 
 
 def main():
-    out, doms = sys.argv[1], sys.argv[2:]
+    out, doms = sys.argv[1], [a for a in sys.argv[2:] if not a.startswith("--")]
     S = sheets_index()
     cat = json.load(open("data/catalogue.json"))
     resolved = json.load(open("data/competitors/ad_resolved.json")) if Path("data/competitors/ad_resolved.json").exists() else {}
@@ -150,7 +151,8 @@ def main():
                 if r.get("page_name") and not e["page_ids"][r["page_id"]]: e["page_ids"][r["page_id"]] = r["page_name"]
             if land and root(host_of(land)) == D: e["urls"][land.split("?")[0]] += 1
         # Meta: every ad of these pages (captions show other domains of the same competitor; link titles show products)
-        ads = meta_pages(e["page_ids"].keys()) if e["page_ids"] else []
+        print("meta", D, len(e["page_ids"]), "pages", flush=True)
+        ads = meta_pages(e["page_ids"].keys()) if e["page_ids"] and "--no-meta" not in sys.argv else []
         e["meta_ads"] = len(ads)
         caps, mtitles = Counter(), Counter()
         for a in ads:
