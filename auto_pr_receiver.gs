@@ -14,6 +14,9 @@
  *   used_ads  -> the used-ad record from the three research tabs.         writes nothing
  *   set_ads   -> { rows: [{ "Row key": k, "ads": [{link, active_since, reach}, ...] }] }
  *                replaces the ad slots of a row in the given order (best ad first).
+ *   set_fields-> { rows: [{ "Row key": k, "fields": {<column>: value, ...} }] }  (version 6)
+ *                changes single cells of a row (e.g. Kind, SKU, Products image link); never touches
+ *                Approved, Feedback, Run ID or Row key. A new "Products image link" also refreshes the Image cell.
  *   update    -> { updates: [{ "Row key": k, "ads": [{link, active_since, reach}, ...] }] }
  *                fills only EMPTY ad slots of an existing row; never touches Approved or Feedback.
  *   (none)    -> { run_id, rows: [{<HEADER name>: value}] } appends rows; a row whose Row key
@@ -21,7 +24,7 @@
  *
  * After pasting a new version: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 5;
+var VERSION = 6;
 var TAB = 'Auto PR';
 var OLD_TAB = 'Auto PR (test 1)';
 var MARY_TAB = 'Prod research B&H';
@@ -65,6 +68,7 @@ function doPost(e) {
     }
     if (body.action === 'update') return out_(update_(sh, body.updates || []));
     if (body.action === 'set_ads') return out_(setAds_(sh, body.rows || []));
+    if (body.action === 'set_fields') return out_(setFields_(sh, body.rows || []));
     return out_(append_(sh, body.run_id, body.rows || []));
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -152,6 +156,30 @@ function setAds_(sh, items) {
     done++;
   });
   return { ok: true, set: done, not_found: notFound };
+}
+
+/** Changes single cells of existing rows (by Row key); never touches Approved, Feedback, Run ID or Row key. */
+function setFields_(sh, items) {
+  var last = sh.getLastRow();
+  if (last < 2) return { ok: true, set: 0, not_found: items.length };
+  var keys = sh.getRange(2, col_('Row key'), last - 1, 1).getValues().map(function (r) { return r[0]; });
+  var locked = { 'Approved': 1, 'Feedback': 1, 'Run ID': 1, 'Row key': 1, 'Image': 1 };
+  var done = 0, notFound = [], skipped = [];
+  items.forEach(function (it) {
+    var i = keys.indexOf(it['Row key']);
+    if (i < 0) { notFound.push(it['Row key']); return; }
+    var f = it.fields || {};
+    Object.keys(f).forEach(function (name) {
+      var c = col_(name);
+      if (c < 1 || locked[name]) { skipped.push(name); return; }
+      sh.getRange(i + 2, c).setValue(f[name] === null || f[name] === undefined ? '' : f[name]);
+      if (name === 'Products image link') {
+        sh.getRange(i + 2, col_('Image')).setValue(f[name] ? '=IMAGE("' + String(f[name]).replace(/"/g, '') + '")' : '');
+      }
+    });
+    done++;
+  });
+  return { ok: true, set: done, not_found: notFound, skipped_fields: skipped };
 }
 
 function rows_(sh) {

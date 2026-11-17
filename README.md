@@ -49,7 +49,7 @@ The older test rows (12 November) are kept in the tab **"Auto PR (test 1)"** wit
 | `gethookd_sweep.py` | Searches GetHookd (second ad source) for ads from shops that use Funnelish, delivered in our countries, EU reach ≥ 20k, ≥ 8 days, duplicate creative variants collapsed, and re-checks each landing page for Funnelish code. Writes `data/<run>/gethookd.jsonl`. About 0.01 credit per ad (a full sweep of ~1,350 ads costs ~14 credits). |
 | `meta_search.py` | Searches the Meta Ad Library API by competitor page or keyword without hitting Meta's limit: reads Meta's usage % after every lookup, slows down from 80%, pauses at 85% until the hour frees up. Caches every ad (`data/meta_cache.jsonl`), refreshes running ads, skips stopped ads it already has. `resolve` finds a shop's Facebook pages. Writes `meta_ads.jsonl` and `meta_report.json` (lookups, highest usage %, seconds paused). |
 | `sweep.py` | Searches AdTruffle for Funnelish ads under the ad rules. It slices by niche and reach band to get past the 200-result limit, opens every passing ad in full, and writes `data/<run>/` (`sweep.jsonl`, `pass_ids.txt`, `details.jsonl`, `sweep_report.json`). Options: `--max-new`, `--status active\|any` (any = also ads that stopped), `--seen-days`. |
-| `auto_pr_receiver.gs` | The Google Apps Script web app inside the sheet (version 5). See "Sheet receiver" below. |
+| `auto_pr_receiver.gs` | The Google Apps Script web app inside the sheet (version 6). See "Sheet receiver" below. |
 | `keys.py` | Reads a secret from the environment (cloud) or the macOS keychain (Mac). |
 | `docs/owner_feedback_rules.md` | The owner's rules, learned from his feedback. Read before every run. |
 | `docs/product_research_automation_prd.md` | The design document (PRD): how the full automation will be built, the decisions behind it, and the open items. |
@@ -69,6 +69,7 @@ Every request is a JSON POST to `AUTO_PR_URL` with `"secret": AUTO_PR_SECRET`.
 | `rows` | Returns every row of a tab (default "Auto PR"), including Approved and Feedback. |
 | `update` | Adds ads to the empty ad slots of an existing row. Never touches Approved or Feedback. |
 | `set_ads` | Rewrites the ads of an existing row in a given order. Never touches Approved or Feedback. |
+| `set_fields` | Changes single cells of an existing row (e.g. Kind, SKU, product picture). Never touches Approved, Feedback, Run ID or Row key. (Version 6.) |
 | `setup` | Builds the tab layout: tick boxes, green colour, dropdowns, column order. It never repaints a header the owner has styled. |
 | `used_ads` | Returns every ad link in the three research tabs (the used-ad record): about 18,000 Meta ad ids and 3,950 Afterlib links. |
 | `inspect` | A read-only look at Mary Ann's tab layout. Slow on her very large tab. |

@@ -61,6 +61,13 @@ _Every run reads this file and follows it. Last change: 2026-11-17 (Ad 1 may go 
 ## 9. Run size
 35. **Test phase: at least 8 rows per run, at most 10–12.** Look for the best products.
 
+## 10. Gadget shops and repeat products (owner, 17 Nov)
+36. **Gadget-shop competitors** (the Gluschwein network and similar: kaufjoy, jolietoile, rheinwing, lavonde, finebay, freiwing, lunesouri, vollstern): what counts is how long the ads ran, not so much reach. **Ad 1 must have run at least 40 days**, and the shop should run several strong ads. Their single-piece (1 pc) offer must be a bit more expensive than a cheap gadget (row 19).
+37. **The same product from the same competitor in another market** (e.g. Velodent = Orelisse/Elvori/Veloren/Valmora): treat it as the same row. Compare the ads of both: when an ad exists in German, use the German version (no translation needed), even with less reach; add every other different ad too (row 20).
+38. **Products image link must show the product itself** (packaging or the product in use), never a logo, banner or icon (row 20).
+39. **The ads' audience must match ours** (rule 14): young-influencer ads for a product we sell to 45+ don't fit (row 21).
+40. **Do not reuse a ClickUp SKU unless it is the same product and funnel**; when unsure, call it a new funnel and explain in the Match note (row 22).
+
 ## Products that did not work for us (do not offer)
 - Pillowdaddy's neck therapy pillow ("Das Nacken-Therapiekissen") — owner, 17 Nov, row 15.
 
