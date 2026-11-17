@@ -20,8 +20,9 @@ _Every run reads this file and follows it. Last change: 2026-11-17 (Ad 1 may go 
 11. **If good fillers are scarce,** use more of the same competitor's ads for the funnel instead (still at least 650 reach per day).
 12. **Order:** the funnel's own competitor's ads first, then the fillers; within each group, most total reach first.
 13a. **The ad's angle must fit our funnel's angle:** no comparison ads ("the 5 best products", one winner among competitors) when our funnel is not a comparison (owner, 17 Nov, row 13).
-13b. **"Very similar" means the same kind of product, not the same problem:** an eye cream is not an eyelid-lifting serum (owner, 17 Nov, row 14).
-13c. **A filler product must work the same way AND look alike** (same mechanism, similar shape and colour) when the product is visible in a video: a dark-blue pen for our white pen is too hard to edit (row 13); anti-choking devices with a different mechanism (electric one-button, different pump) don't fit our plunger-and-mask device (row 17).
+13b. **Video fillers: the same kind of product**, not just the same problem: an eye cream is not an eyelid-lifting serum (owner, 17 Nov, row 14).
+13c. **Video fillers must show a product that works the same way AND looks alike** (same mechanism, similar shape and colour): a dark-blue pen for our white pen is too hard to edit (row 13); anti-choking devices with a different mechanism (electric one-button, different pump) don't fit our plunger-and-mask device (row 17).
+13d. **Image fillers are looser** (owner, 17 Nov): an image is easy to edit, so the product shown may differ in type, mechanism, shape or colour, as long as the ad sells the same result to the same audience and its angle fits our funnel (rule 13a still applies). The strict product checks (10, 13b, 13c) are for video ads.
 13. **Look at every ad before adding it** (never trust a tool's product label). No duplicates and no translations of another ad in the row.
 14. **The ad must fit our funnel's audience.** Every ad must be one we could sell this product with, to the people our advertorial speaks to. Example: for a black-packaged product with an advertorial about the pain points of men over 45, do not use an ad starring an 18-year-old girl.
 
