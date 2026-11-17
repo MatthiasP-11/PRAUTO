@@ -67,7 +67,7 @@ _Every run reads this file and follows it. Last change: 2026-11-17 (Ad 1 may go 
 37. **The same product from the same competitor in another market** (e.g. Velodent = Orelisse/Elvori/Veloren/Valmora): treat it as the same row. Compare the ads of both: when an ad exists in German, use the German version (no translation needed), even with less reach; add every other different ad too (row 20).
 38. **Products image link must show the product itself** (packaging or the product in use), never a logo, banner or icon (row 20).
 39. **The ads' audience must match ours** (rule 14): young-influencer ads for a product we sell to 45+ don't fit (row 21).
-40. **Do not reuse a ClickUp SKU unless it is the same product and funnel**; when unsure, call it a new funnel and explain in the Match note (row 22).
+40. **The SKU column is only for a real relaunch.** Fill in a ClickUp SKU only when that ClickUp card is the same product we are offering in the row (same product, same or similar funnel), so the row is a relaunch of that card. If the ClickUp product only solves the same problem (e.g. another nail-fungus product), leave SKU empty, set Kind to "New funnel", and mention the similar SKU in the Match note as information only. When unsure, do the same and say why (row 22: CHP626 was another nail-fungus product, not Myko).
 
 ## Products that did not work for us (do not offer)
 - Pillowdaddy's neck therapy pillow ("Das Nacken-Therapiekissen") — owner, 17 Nov, row 15.
