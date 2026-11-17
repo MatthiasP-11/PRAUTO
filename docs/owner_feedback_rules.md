@@ -3,7 +3,7 @@
 _Every run reads this file and follows it. Last change: 2026-11-17 (Ad 1 may go straight to a Funnelish order page). Last full update: 2026-11-16, after the owner went through the rule list point by point. Sources: the Feedback column of "Auto PR (test 1)" (12–13 Nov), "Auto PR" rows (13–14 Nov), his chat messages and his Slack note of 13 Nov. The owner's newest words win._
 
 ## 1. Where to look
-1. **Sources:** AdTruffle and GetHookd. The winning ad (Ad 1) must land on a **Funnelish** page: an advertorial or listicle (ADV/LIS) **or straight on a Funnelish order page (PP)** — both are fine (owner, 17 Nov). Check the page code yourself (`img.funnelish.com`), not only the tool's label.
+1. **Sources:** AdTruffle and GetHookd. The winning ad (Ad 1) must land on a **Funnelish** page: an advertorial or listicle (ADV/LIS) **or straight on a Funnelish order page (PP)** — both are fine (owner, 17 Nov). Check the page code yourself (`img.funnelish.com`), not only the tool's label. A Shopify advertorial or product page is never allowed for Ad 1, however strong the product (owner, 17 Nov).
 2. **Countries:** the ad ran in FR, BE, NL, GB, IE, DE, DK, SE, FI, AT or CH. An ad shown only in CH or NO has no reach figure and cannot be Ad 1.
 3. **Proven competitors first:** the 76 shops in `docs/winning_funnels_seed.csv` (competitors we copied a funnel from that became a winner for us) are proven for us. **Look specifically at what they are running now** (their store and page ads on AdTruffle and GetHookd), not only at the general search.
 
@@ -17,6 +17,7 @@ _Every run reads this file and follows it. Last change: 2026-11-17 (Ad 1 may go 
 8. **At least 5 ads per row, at most 6.** Each ad has its own "active since" (days) and "reach".
 9. **Next come the same competitor's other ads for that funnel:** the ones with the **highest reach**, with at least **650 reach per day**. How many days they have run hardly matters. The more good ads the competitor runs on the funnel, the bigger the winner it probably was.
 10. **Then, if needed, filler ads from other competitors:** the **exact same product** when the video or image is hard to edit, or a **very similar product** when it is easy to swap in ours. Never another kind of product, never clearly different packaging in a video that is hard to cut. Filler ads also need at least 650 reach per day.
+11a. A funnel with fewer than 5 different own creatives may be filled with other shops' ads only when their product is the same or very similar (owner, 17 Nov); otherwise the funnel is dropped.
 11. **If good fillers are scarce,** use more of the same competitor's ads for the funnel instead (still at least 650 reach per day).
 12. **Order:** the funnel's own competitor's ads first, then the fillers; within each group, most total reach first.
 13a. **The ad's angle must fit our funnel's angle:** no comparison ads ("the 5 best products", one winner among competitors) when our funnel is not a comparison (owner, 17 Nov, row 13).
