@@ -6,7 +6,7 @@ funnel pages (what they run on). Each row is written to the sheet as soon as 5 a
 in data/competitors/bulk_state.json, so a restart continues where it stopped.
 Rules agreed with the owner:
   - shops from the proven competitor tabs are always listed (marked "Not Funnelish" when they are not);
-  - shops found anywhere else are only listed when Funnelish is confirmed;
+  - shops found anywhere else are only listed when Funnelish is confirmed or probable (site could not be checked);
   - "Active" = Meta shows at least one running ad to the shop AND its funnel still loads.
 Usage: python3 bulk_competitors.py proven_domains.json [--discover domains.json] [--limit N]
 """
@@ -234,7 +234,7 @@ def main():
             for t, _, _ in idx.get(D, []):
                 if t not in found: found.append(t)
             r, status = row(P, found)
-            if is_proven or status == "Funnelish confirmed":
+            if is_proven or status in ("Funnelish confirmed", "Probably Funnelish (can't check)"):
                 buf.append(r); state["done"][D] = status + " / " + r["Active / not active"]
             else:
                 state["done"][D] = "not listed: " + status
