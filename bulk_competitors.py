@@ -15,6 +15,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from adheart import shop_ads, page_ads
+from niche import niches
 from build_competitors import root, host_of, OWN, sheets_index
 from meta_status import statuses
 from meta_pages_check import running_links
@@ -177,7 +178,9 @@ def profile(D):
     if not proof and dns_fun: proof = f"DNS: {dns_fun[0]} points to Funnelish's servers (domains.funnelish.com)"
     loads = any(c["code"] == 200 and (root(host_of(u)) == D) and not c["cf"] and not c["parked"]
                 for u, c in checks.items() if u in run_links[:2] or u in cands)
-    return {"domain": D, "ads": len(ads), "on_shop": on_shop, "active_ads": len(act), "pages": pages, "pg_ads": pg_ads, "pg_act": pg_act,
+    shop_niches = niches([a for a in ads if root(host_of(link(a).get("uri", ""))) == D],
+                         lambda a: product_name(link(a).get("uri", "").split("?")[0]))
+    return {"domain": D, "niches": shop_niches, "ads": len(ads), "on_shop": on_shop, "active_ads": len(act), "pages": pages, "pg_ads": pg_ads, "pg_act": pg_act,
             "hosts": hosts, "host_kind": host_kind, "products": prods, "caps": caps, "langs": langs, "countries": countries,
             "vert": vert, "same": same, "maybe": maybe, "meta_cmp": meta_cmp, "page_running": page_running,
             "page_read": page_read, "checks": checks, "proof": proof, "dns_fun": dns_fun, "loads": loads, "style": style}
@@ -231,7 +234,7 @@ def row(P, found):
             "Other stores (same competitor)": ", ".join(r for r, _ in P["same"].most_common(10)),
             "Found in": ", ".join(found + ["Adheart"]),
             "Markets / languages": (", ".join(mk) or "?") + " / " + (", ".join(lg) or "?"),
-            "Main niches": ", ".join(v for v, _ in P["vert"].most_common(3)),
+            "Main niches": P.get("niches", ""),
             "Notes": " ".join(notes)}, status
 
 
@@ -242,7 +245,10 @@ def main():
     limit = int(args[args.index("--limit") + 1]) if "--limit" in args else 10 ** 9
     state = json.loads(STATE.read_text()) if STATE.exists() else {"done": {}}
     existing = {"selure.de", "besque.co", "oylani.com", "evolve-paris.fr", "treduce.com",     # hand-checked test rows: not overwritten
-                "lavira-shop.com", "morgeskin.com", "helior-france.com", "getnuvie.com"}
+                "lavira-shop.com", "morgeskin.com", "helior-france.com", "getnuvie.com",
+                # marked Funnelish by the owner (2026-11-18): never re-checked
+                "kylariblog.com", "zelevoria.com", "veltana.com", "miselorablog.com", "zelinablog.com",
+                "amaliablog.com", "lorantia.com", "elverrashop.com", "calira-shop.com"}
     idx = sheets_index()
     po = Path("data/competitors/proven_other.json")           # other stores of proven shops count as proven (owner's rule)
     extra = set(json.loads(po.read_text())) if po.exists() else set()
