@@ -238,6 +238,9 @@ def row(P, found):
             "Notes": " ".join(notes)}, status
 
 
+KEEP_COLS = ["Facebook page names", "Facebook page IDs", "Top product names", "Other stores (same competitor)", "Found in"]
+
+
 def main():
     args = sys.argv[1:]
     proven = json.load(open(args[0]))
@@ -279,22 +282,34 @@ def main():
             r["Proven competitor"] = "Proven competitor" if is_proven else "Not proven competitor"
             old = listed.get(D)
             if old is not None:
+                # existing row: refresh Status / Active / proof / hosts / date; list columns (shops, pages, page IDs,
+                # products, other stores, sources) only get new items added, nothing already there is removed
+                upd = {"Shop domain": D, "Checked on": r["Checked on"], "Status": status,
+                       "Active / not active": r["Active / not active"], "Funnel hosts": r["Funnel hosts"] or old.get("Funnel hosts", ""),
+                       "Funnelish proof (example link)": r["Funnelish proof (example link)"] or old.get("Funnelish proof (example link)", "")}
+                for col in KEEP_COLS:
+                    have = [x.strip() for x in (old.get(col) or "").split(",") if x.strip()]
+                    low = {x.lower() for x in have}
+                    add = [x.strip() for x in (r.get(col) or "").split(",") if x.strip() and x.strip().lower() not in low]
+                    if add: upd[col] = ", ".join(have + add)
+                changes = []
                 if old.get("Status") != status:
                     why = "DNS shows the shop's address points to Funnelish's servers" if P.get("dns_fun") else \
                           "the site now shows a parked or different page, so it can't be checked" if status.startswith("Probably") else \
-                          "Funnelish found on the pages"
-                    buf.append({"Shop domain": D, "Status": status,
-                                "Funnelish proof (example link)": r["Funnelish proof (example link)"] or old.get("Funnelish proof (example link)", ""),
-                                "Notes": (old.get("Notes", "") + f" Rechecked {TODAY}: status changed from \"{old.get('Status')}\" to \"{status}\" ({why}).").strip()})
-                    state["done"][D] = f"status changed: {old.get('Status')} -> {status}"
-                else:
-                    state["done"][D] = "status unchanged: " + status
+                          "Funnelish found on the pages" if status == "Funnelish confirmed" else "another shop platform found on the pages"
+                    changes.append(f"status changed from \"{old.get('Status')}\" to \"{status}\" ({why})")
+                if old.get("Active / not active") and old.get("Active / not active") != r["Active / not active"]:
+                    changes.append(f"activity changed from \"{old.get('Active / not active')}\" to \"{r['Active / not active']}\"")
+                if changes:
+                    upd["Notes"] = (old.get("Notes", "") + f" Rechecked {TODAY}: " + "; ".join(changes) + ".").strip()
+                buf.append(upd)
+                state["done"][D] = "updated: " + ("; ".join(changes) or "no change")
             elif is_proven or status in ("Funnelish confirmed", "Probably Funnelish (can't check)"):
                 buf.append(r); state["done"][D] = status + " / " + r["Active / not active"]
             else:
                 state["done"][D] = "not listed: " + status + (" (v2 rule)" if status == "Not Funnelish" else "")
             print(f"{D}: {state['done'][D]} ({time.time() - t0:.0f}s)", flush=True)
-        if len(buf) >= 5:
+        if buf:                      # written right away, so a stopped run never loses a finished shop
             print("  sheet:", rx({"action": "comp_write", "rows": buf}), flush=True); buf = []
         STATE.write_text(json.dumps(state, indent=0))
     if buf: print("  sheet:", rx({"action": "comp_write", "rows": buf}), flush=True)
