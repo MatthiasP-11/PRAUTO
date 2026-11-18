@@ -40,7 +40,7 @@ def link(a): return a.get("funnel", {}).get("link", {}) or {}
 
 def fetch(u):
     """-> dict(code, funnelish markers, shopify, heyflow, cloudflare). Reads error pages too."""
-    r = {"code": 0, "fun": 0, "shopify": False, "heyflow": False, "cf": False, "parked": False}
+    r = {"code": 0, "fun": 0, "shopify": False, "heyflow": False, "cf": False, "parked": False, "size": 0}
     try:
         resp = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=25)
         r["code"], h = resp.status, resp.read().decode("utf8", "ignore")
@@ -52,7 +52,10 @@ def fetch(u):
     r["shopify"] = "cdn.shopify" in h or "Shopify.theme" in h
     r["heyflow"] = "heyflow" in h.lower()
     r["cf"] = "Performing security verification" in h or "challenge-platform" in h
-    r["parked"] = bool(PARKED.search(h[:20000]))
+    r["size"] = len(h)
+    title = (re.search(r"<title[^>]*>(.*?)</title>", h, re.S | re.I) or [None, ""])[1].strip().lower()
+    # parked, for sale, or an empty placeholder page (registrars often serve a near-empty page that loads by script)
+    r["parked"] = bool(PARKED.search(h[:20000])) or len(h) < 3000 or title in ("loading...", "") and len(h) < 8000
     return r
 
 
@@ -188,10 +191,10 @@ def profile(D):
 
 def decide(P):
     any_fun = bool(P["proof"])
-    # "Not Funnelish" only with proof of another platform on the shop's own pages; a parked, resold or
-    # unknown site says nothing about how the shop was built, so it counts as "can't check"
-    other_platform = any(c["code"] == 200 and (c["shopify"] or c["heyflow"]) and root(host_of(u)) == P["domain"]
-                         for u, c in P["checks"].items())
+    # "Not Funnelish" when the shop's own pages load as a real site without Funnelish (and DNS doesn't point to
+    # Funnelish); only offline, bot-checked, parked or empty placeholder pages count as "can't check"
+    other_platform = any(c["code"] and c["code"] < 500 and not c["cf"] and not c["parked"] and root(host_of(u)) == P["domain"]
+                         and (c["shopify"] or c["heyflow"] or c["size"] >= 3000) for u, c in P["checks"].items())
     if any_fun: status = "Funnelish confirmed"
     elif not other_platform: status = "Probably Funnelish (can't check)" if P["style"] >= 0.3 * max(P["on_shop"], 1) else "Probably not Funnelish (can't check)"
     else: status = "Not Funnelish"

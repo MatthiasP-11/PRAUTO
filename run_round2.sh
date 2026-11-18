@@ -3,7 +3,7 @@
 # then the "Proven competitor" column. Does not follow the other stores of round-2 shops.
 cd "$(dirname "$0")"
 export COMP_URL="${COMP_URL:-https://script.google.com/macros/s/AKfycbzHzvWGRglO9WsgNuKs0TKlYdlsOnBhGMRLUiR2mTN1YwYMY4G0Bo_S8YWUfb2zZR6h4A/exec}"
-while pgrep -f run_recheck.sh >/dev/null; do sleep 30; done
+while pgrep -f "run_recheck.sh|fix_recheck.py" >/dev/null; do sleep 30; done
 python3 -u round2.py
 for k in 0 1 2; do
   [ -f data/competitors/r3_state$k.json ] || echo '{"done": {}}' > data/competitors/r3_state$k.json
