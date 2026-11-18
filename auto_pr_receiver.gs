@@ -26,12 +26,13 @@
  *   read_tab  -> { book, tab, start, n } rows start..start+n-1 of a tab as text; links hidden behind cell text
  *                (rich-text links, HYPERLINK formulas) are added to the cell text.            writes nothing
  *   comp_setup-> creates the "Funnelish Competitors" tab right of "Auto PR" (safe to call again).
+ *   comp_add_cols -> { cols: [{name, after}] } adds columns to "Funnelish Competitors" by name;
  *   comp_write-> { rows: [{<COMP_HEADER name>: value}] } adds or updates competitors by "Shop domain";
  *                never touches the "Owner notes" column.
  *
  * After pasting a new version: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 7;
+var VERSION = 8;
 var TAB = 'Auto PR';
 var OLD_TAB = 'Auto PR (test 1)';
 var MARY_TAB = 'Prod research B&H';
@@ -69,6 +70,7 @@ function doPost(e) {
     if (body.action === 'setup') return out_(setup_(body.green));
     if (body.action === 'comp_setup') return out_(compSetup_());
     if (body.action === 'comp_write') return out_(compWrite_(body.rows || []));
+    if (body.action === 'comp_add_cols') return out_(compAddCols_(body.cols || []));
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     if (body.action === 'rows') return out_(rows_(ss.getSheetByName(body.tab || TAB)));
     var sh = ss.getSheetByName(TAB);
@@ -354,7 +356,7 @@ function usedAds_() {
 
 /* ---------- version 7: reading every tab, and the Funnelish competitor list ---------- */
 var COMP_TAB = 'Funnelish Competitors';
-var COMP_HEADER = ['Shop domain', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
+var COMP_HEADER = ['Shop domain', 'Active / not active', 'Other stores (same competitor)', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
                    'Facebook page names', 'Top product names', 'Markets / languages', 'Main niches', 'Found in',
                    'Status', 'Notes', 'Owner notes'];
 
@@ -400,11 +402,30 @@ function compSetup_() {
     var pr = ss.getSheetByName(TAB);
     sh = ss.insertSheet(COMP_TAB, pr ? pr.getIndex() : ss.getSheets().length); // index is 0-based: right of Auto PR
   }
-  sh.getRange(1, 1, 1, COMP_HEADER.length).setValues([COMP_HEADER]).setFontWeight('bold').setBackground('#d9e2f3').setWrap(true);
-  sh.setFrozenRows(1); sh.setFrozenColumns(1);
-  var widths = [190, 220, 320, 95, 210, 230, 260, 140, 170, 200, 110, 260, 260];
-  widths.forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
+  if (sh.getLastRow() === 0) {  // only on a brand-new tab: never undo the owner's column order
+    sh.getRange(1, 1, 1, COMP_HEADER.length).setValues([COMP_HEADER]).setFontWeight('bold').setBackground('#d9e2f3').setWrap(true);
+    sh.setFrozenRows(1); sh.setFrozenColumns(1);
+    var widths = [190, 220, 320, 95, 210, 230, 260, 140, 170, 200, 110, 260, 260];
+    widths.forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
+  }
   return { ok: true, tab: COMP_TAB, index: sh.getIndex(), url: ss.getUrl() + '#gid=' + sh.getSheetId() };
+}
+
+// cols: [{name, after}] inserts a new column right after the column named `after` (or at the end); skips names that exist.
+function compAddCols_(cols) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(COMP_TAB);
+  if (!sh) return { ok: false, error: 'call comp_setup first' };
+  var added = [];
+  cols.forEach(function (c) {
+    var header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+    if (header.indexOf(c.name) >= 0) return;
+    var j = header.indexOf(c.after), at;
+    if (j >= 0) { sh.insertColumnAfter(j + 1); at = j + 2; } else { at = header.length + 1; }
+    sh.getRange(1, at).setValue(c.name).setFontWeight('bold').setBackground('#d9e2f3').setWrap(true);
+    sh.setColumnWidth(at, c.width || 160);
+    added.push(c.name);
+  });
+  return { ok: true, added: added, header: sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] };
 }
 
 function compWrite_(items) {
