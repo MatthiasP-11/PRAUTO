@@ -1,5 +1,6 @@
 #!/bin/bash
 # Recheck with the DNS proof rule (old "Not Funnelish"/"Probably not" rows + new shops from the winning-funnels page),
+export COMP_URL="${COMP_URL:-https://script.google.com/macros/s/AKfycbzHzvWGRglO9WsgNuKs0TKlYdlsOnBhGMRLUiR2mTN1YwYMY4G0Bo_S8YWUfb2zZR6h4A/exec}"
 # fill "Main niches" for the other rows, then the "Proven competitor" column. Round 2 waits for the owner.
 cd "$(dirname "$0")"
 for k in 0 1 2; do
