@@ -39,7 +39,7 @@ def link(a): return a.get("funnel", {}).get("link", {}) or {}
 
 def fetch(u):
     """-> dict(code, funnelish markers, shopify, heyflow, cloudflare). Reads error pages too."""
-    r = {"code": 0, "fun": 0, "shopify": False, "heyflow": False, "cf": False}
+    r = {"code": 0, "fun": 0, "shopify": False, "heyflow": False, "cf": False, "parked": False}
     try:
         resp = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=25)
         r["code"], h = resp.status, resp.read().decode("utf8", "ignore")
@@ -51,7 +51,22 @@ def fetch(u):
     r["shopify"] = "cdn.shopify" in h or "Shopify.theme" in h
     r["heyflow"] = "heyflow" in h.lower()
     r["cf"] = "Performing security verification" in h or "challenge-platform" in h
+    r["parked"] = bool(PARKED.search(h[:20000]))
     return r
+
+
+PARKED = re.compile(r"for sale|buy this domain|parkingcrew|sedoparking|bodis\.com|afternic|dan\.com/|domain is parked|parked free", re.I)
+
+
+def dns_funnelish(h):
+    """True if the host (or its www. version) points to Funnelish's servers (CNAME domains.funnelish.com)."""
+    for n in dict.fromkeys([h, h if h.startswith("www.") else "www." + h]):
+        try:
+            j = json.load(urllib.request.urlopen(f"https://dns.google/resolve?name={n}&type=CNAME", timeout=15))
+        except Exception:
+            continue
+        if any("funnelish" in a.get("data", "").lower() for a in j.get("Answer", [])): return True
+    return False
 
 
 def path_parts(u):
@@ -157,18 +172,25 @@ def profile(D):
         if k and (host_kind.get(h) in (None, "offline", "bot check") or k == "Funnelish"): host_kind[h] = k
     proof = next((u for u, c in checks.items() if c["fun"] >= 5 and c["code"] == 200), "") or \
             next((u for u, c in checks.items() if c["fun"] >= 5), "")
-    loads = any(c["code"] == 200 and (root(host_of(u)) == D) and not c["cf"] for u, c in checks.items() if u in run_links[:2] or u in cands)
+    dns_fun = [h for h, _ in hosts.most_common(3) if dns_funnelish(h)]
+    for h in dns_fun: host_kind[h] = "Funnelish"
+    if not proof and dns_fun: proof = f"DNS: {dns_fun[0]} points to Funnelish's servers (domains.funnelish.com)"
+    loads = any(c["code"] == 200 and (root(host_of(u)) == D) and not c["cf"] and not c["parked"]
+                for u, c in checks.items() if u in run_links[:2] or u in cands)
     return {"domain": D, "ads": len(ads), "on_shop": on_shop, "active_ads": len(act), "pages": pages, "pg_ads": pg_ads, "pg_act": pg_act,
             "hosts": hosts, "host_kind": host_kind, "products": prods, "caps": caps, "langs": langs, "countries": countries,
             "vert": vert, "same": same, "maybe": maybe, "meta_cmp": meta_cmp, "page_running": page_running,
-            "page_read": page_read, "checks": checks, "proof": proof, "loads": loads, "style": style}
+            "page_read": page_read, "checks": checks, "proof": proof, "dns_fun": dns_fun, "loads": loads, "style": style}
 
 
 def decide(P):
     any_fun = bool(P["proof"])
-    reachable = any(c["code"] and c["code"] < 500 and not c["cf"] for c in P["checks"].values())
+    # "Not Funnelish" only with proof of another platform on the shop's own pages; a parked, resold or
+    # unknown site says nothing about how the shop was built, so it counts as "can't check"
+    other_platform = any(c["code"] == 200 and (c["shopify"] or c["heyflow"]) and root(host_of(u)) == P["domain"]
+                         for u, c in P["checks"].items())
     if any_fun: status = "Funnelish confirmed"
-    elif not reachable: status = "Probably Funnelish (can't check)" if P["style"] >= 0.3 * max(P["on_shop"], 1) else "Probably not Funnelish (can't check)"
+    elif not other_platform: status = "Probably Funnelish (can't check)" if P["style"] >= 0.3 * max(P["on_shop"], 1) else "Probably not Funnelish (can't check)"
     else: status = "Not Funnelish"
     meta_active = sum(1 for a, m in P["meta_cmp"] if m == "ACTIVE")
     meta_read = any(m in ("ACTIVE", "INACTIVE", "GONE") for _, m in P["meta_cmp"])
@@ -192,7 +214,12 @@ def row(P, found):
     elif active == "Not active" and (meta_active or P["page_running"]): notes.append("Meta shows running ads, but the funnel does not load.")
     elif active == "Not active": notes.append("Meta: no running ads to the shop found.")
     else: notes.append("Meta could not be read, so activity is unclear.")
-    if status.startswith("Probably"): notes.append("The funnel pages could not be opened (offline or bot check).")
+    if P.get("dns_fun") and not any(c["fun"] >= 5 for c in P["checks"].values()):
+        notes.append("Funnelish proven by DNS: the shop's address points to Funnelish's servers.")
+    if status.startswith("Probably"):
+        parked = any(c["parked"] for c in P["checks"].values())
+        notes.append("The domain is now parked or for sale, so the old funnel can't be checked." if parked else
+                     "The funnel pages could not be checked (offline, removed, bot check or the domain now shows another site).")
     if P["caps"]: notes.append("Ads show other addresses: " + ", ".join(c for c, _ in P["caps"].most_common(6)) + ".")
     if P["maybe"]: notes.append("Shared page(s) also advertise " + ", ".join(r for r, _ in P["maybe"].most_common(6)) +
                                 "; that looks like an agency page, so not listed as the same owner.")
@@ -222,7 +249,8 @@ def main():
     todo = [(d, True) for d in proven] + [(d, d in extra) for d in disc if d not in proven]
     buf, n = [], 0
     for D, is_proven in todo:
-        if D in state["done"] and not (is_proven and state["done"][D].startswith("not listed")): continue
+        prev = state["done"].get(D)
+        if prev and not (is_proven and prev.startswith("not listed")) and prev != "not listed: Not Funnelish": continue
         if D in existing or D in OWN or n >= limit: continue
         n += 1
         t0 = time.time()
@@ -241,7 +269,7 @@ def main():
             if is_proven or status in ("Funnelish confirmed", "Probably Funnelish (can't check)"):
                 buf.append(r); state["done"][D] = status + " / " + r["Active / not active"]
             else:
-                state["done"][D] = "not listed: " + status
+                state["done"][D] = "not listed: " + status + (" (v2 rule)" if status == "Not Funnelish" else "")
             print(f"{D}: {state['done'][D]} ({time.time() - t0:.0f}s)", flush=True)
         if len(buf) >= 5:
             print("  sheet:", rx({"action": "comp_write", "rows": buf}), flush=True); buf = []
