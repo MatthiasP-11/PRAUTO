@@ -26,7 +26,11 @@ for f in glob.glob("data/*/gethookd.jsonl"):
         if (a.get("_funnelish") or 0) > 0: gh.add(root(host_of(a.get("landing_page") or "")))
 done = set()
 for f in glob.glob("data/competitors/bulk_state*.json"): done |= set(json.load(open(f))["done"])
-order = list(dict.fromkeys(other + sorted(at) + sorted(gh) + sorted(cu)))
+for f in glob.glob("data/competitors/r2_state*.json") + glob.glob("data/competitors/recheck_state*.json"):
+    # shops checked before; the ones skipped as "Not Funnelish" under the old rule are checked again
+    done |= {d for d, v in json.load(open(f))["done"].items() if v != "not listed: Not Funnelish"}
+# owner's order: other stores of proven shops, then ClickUp, then AdTruffle, then GetHookd
+order = list(dict.fromkeys(other + sorted(cu) + sorted(at) + sorted(gh)))
 todo = [d for d in order if d and "." in d and d not in proven and d not in listed and d not in OWN and d not in done]
 print(f"other stores {len(set(other))}, clickup {len(cu)}, adtruffle {len(at)}, gethookd {len(gh)} -> {len(todo)} to check")
 json.dump(todo, open("data/competitors/round2_domains.json", "w"))
