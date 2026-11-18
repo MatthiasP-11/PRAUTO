@@ -250,6 +250,11 @@ def main():
                 "kylariblog.com", "zelevoria.com", "veltana.com", "miselorablog.com", "zelinablog.com",
                 "amaliablog.com", "lorantia.com", "elverrashop.com", "calira-shop.com"}
     idx = sheets_index()
+    # rows already in the tab are never overwritten: for those only a changed Status (with its proof) is written,
+    # and a sentence is added to the end of the Notes
+    sh = rx({"action": "read_tab", "book": "main", "tab": "Funnelish Competitors", "start": 1, "n": 5000})["rows"]
+    hd = sh[0]
+    listed = {r[0].split()[0].lower(): dict(zip(hd, r)) for r in sh[1:] if r and r[0]}
     po = Path("data/competitors/proven_other.json")           # other stores of proven shops count as proven (owner's rule)
     extra = set(json.loads(po.read_text())) if po.exists() else set()
     todo = [(d, True) for d in proven] + [(d, d in extra) for d in disc if d not in proven]
@@ -272,7 +277,19 @@ def main():
                 if t not in found: found.append(t)
             r, status = row(P, found)
             r["Proven competitor"] = "Proven competitor" if is_proven else "Not proven competitor"
-            if is_proven or status in ("Funnelish confirmed", "Probably Funnelish (can't check)"):
+            old = listed.get(D)
+            if old is not None:
+                if old.get("Status") != status:
+                    why = "DNS shows the shop's address points to Funnelish's servers" if P.get("dns_fun") else \
+                          "the site now shows a parked or different page, so it can't be checked" if status.startswith("Probably") else \
+                          "Funnelish found on the pages"
+                    buf.append({"Shop domain": D, "Status": status,
+                                "Funnelish proof (example link)": r["Funnelish proof (example link)"] or old.get("Funnelish proof (example link)", ""),
+                                "Notes": (old.get("Notes", "") + f" Rechecked {TODAY}: status changed from \"{old.get('Status')}\" to \"{status}\" ({why}).").strip()})
+                    state["done"][D] = f"status changed: {old.get('Status')} -> {status}"
+                else:
+                    state["done"][D] = "status unchanged: " + status
+            elif is_proven or status in ("Funnelish confirmed", "Probably Funnelish (can't check)"):
                 buf.append(r); state["done"][D] = status + " / " + r["Active / not active"]
             else:
                 state["done"][D] = "not listed: " + status + (" (v2 rule)" if status == "Not Funnelish" else "")
