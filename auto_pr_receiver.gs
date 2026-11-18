@@ -33,7 +33,7 @@
  *
  * After pasting a new version: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 10;
+var VERSION = 9;
 var TAB = 'Auto PR';
 var OLD_TAB = 'Auto PR (test 1)';
 var MARY_TAB = 'Prod research B&H';
@@ -66,7 +66,7 @@ function doPost(e) {
     if (body.action === 'used_ads') return out_(usedAds_());
     if (body.action === 'inspect') return out_(inspect_());
     if (body.action === 'tabs') return out_(tabs_(book_(body.book)));
-    if (body.action === 'read_tab') return out_(readTab_(body.tab === COMP_TAB ? compBook_() : book_(body.book), body.tab, body.start || 1, body.n || 1000));
+    if (body.action === 'read_tab') return out_(readTab_(book_(body.book), body.tab, body.start || 1, body.n || 1000));
     lock.waitLock(30000);
     if (body.action === 'setup') return out_(setup_(body.green));
     if (body.action === 'comp_setup') return out_(compSetup_());
@@ -358,8 +358,6 @@ function usedAds_() {
 
 /* ---------- version 7: reading every tab, and the Funnelish competitor list ---------- */
 var COMP_TAB = 'Funnelish Competitors';
-var COMP_BOOK_ID = '15MCTDOAxN85Pg2FSfe4-JJ4WPkXX6xbKmerLOh4uiqE';   // the competitor list lives in its own spreadsheet (since v10)
-function compBook_() { return SpreadsheetApp.openById(COMP_BOOK_ID); }
 var COMP_HEADER = ['Shop domain', 'Active / not active', 'Other stores (same competitor)', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
                    'Facebook page names', 'Top product names', 'Markets / languages', 'Main niches', 'Found in',
                    'Status', 'Notes', 'Owner notes'];
@@ -400,7 +398,7 @@ function readTab_(ss, tab, start, n) {
 }
 
 function compSetup_() {
-  var ss = compBook_();
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(COMP_TAB);
   if (!sh) {
     var pr = ss.getSheetByName(TAB);
@@ -417,7 +415,7 @@ function compSetup_() {
 
 // cols: [{name, after}] inserts a new column right after the column named `after` (or at the end); skips names that exist.
 function compAddCols_(cols) {
-  var sh = compBook_().getSheetByName(COMP_TAB);
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(COMP_TAB);
   if (!sh) return { ok: false, error: 'call comp_setup first' };
   var added = [];
   cols.forEach(function (c) {
@@ -434,7 +432,7 @@ function compAddCols_(cols) {
 
 // Turns the column named `col` (row 2 down) into a dropdown with `values`; other text is shown as a warning, not refused.
 function compDropdown_(col, values) {
-  var sh = compBook_().getSheetByName(COMP_TAB);
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(COMP_TAB);
   if (!sh) return { ok: false, error: 'call comp_setup first' };
   var header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
   var j = header.indexOf(col);
@@ -445,7 +443,7 @@ function compDropdown_(col, values) {
 }
 
 function compWrite_(items) {
-  var sh = compBook_().getSheetByName(COMP_TAB);
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(COMP_TAB);
   if (!sh) return { ok: false, error: 'call comp_setup first' };
   var header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
   var keyCol = header.indexOf('Shop domain'), own = header.indexOf('Owner notes');
