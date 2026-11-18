@@ -43,11 +43,13 @@ def windows():
 
 
 def _search_window(query, max_pages):
-    try:
-        return _search_window1(query, max_pages)
-    except Exception as e:                     # keep the other windows; the gap is reported
-        print(f"  adheart window failed: {query[-60:]} {str(e)[:80]}", flush=True)
-        return []
+    for k in range(3):                         # a page token expires after 2 idle minutes: start the window again
+        try:
+            return _search_window1(query, max_pages)
+        except Exception as e:
+            if k == 2 or "PAGE_TOKEN_EXPIRED" not in str(e) and "pageToken" not in str(e):
+                print(f"  adheart window failed: {query[-60:]} {str(e)[:80]}", flush=True)   # keep the other windows
+                return []
 
 
 def _search_window1(query, max_pages):

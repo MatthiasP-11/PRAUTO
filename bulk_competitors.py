@@ -129,7 +129,12 @@ def profile(D):
     sample = act[:4] + stopped
     ms = statuses([a["metaAdId"] for a in sample])
     meta_cmp = [(a["activity"]["status"], ms.get(a["metaAdId"], "UNKNOWN")) for a in sample]
-    chk_pages = sorted(top_pages, key=lambda p: (-pg_act[p], -pg_ads[p]))[:3]
+    newest = {}                                 # Meta page check: the pages with the newest ads to the shop
+    for a in ads:
+        pid = a.get("page", {}).get("metaPageId")
+        if pid and root(host_of(link(a).get("uri", ""))) == D:
+            newest[pid] = max(newest.get(pid, ""), a.get("activity", {}).get("lastActiveDate") or a.get("startDate", ""))
+    chk_pages = sorted(newest, key=lambda p: (pg_act[p] > 0, newest[p]), reverse=True)[:4]
     pr = running_links(chk_pages)
     page_running = sum(1 for v in pr.values() for l in v["links"] if root(host_of(l)) == D)
     page_read = any(v["count"] is not None for v in pr.values())
@@ -209,7 +214,8 @@ def main():
     disc = json.load(open(args[args.index("--discover") + 1])) if "--discover" in args else []
     limit = int(args[args.index("--limit") + 1]) if "--limit" in args else 10 ** 9
     state = json.loads(STATE.read_text()) if STATE.exists() else {"done": {}}
-    existing = {r[0].split()[0].lower() for r in rx({"action": "read_tab", "book": "main", "tab": "Funnelish Competitors", "start": 2, "n": 5000})["rows"] if r and r[0]}
+    existing = {"selure.de", "besque.co", "oylani.com", "evolve-paris.fr", "treduce.com",     # hand-checked test rows: not overwritten
+                "lavira-shop.com", "morgeskin.com", "helior-france.com", "getnuvie.com"}
     idx = sheets_index()
     todo = [(d, True) for d in proven] + [(d, False) for d in disc if d not in proven]
     buf, n = [], 0
