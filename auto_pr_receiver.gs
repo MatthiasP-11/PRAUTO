@@ -27,12 +27,13 @@
  *                (rich-text links, HYPERLINK formulas) are added to the cell text.            writes nothing
  *   comp_setup-> creates the "Funnelish Competitors" tab right of "Auto PR" (safe to call again).
  *   comp_add_cols -> { cols: [{name, after}] } adds columns to "Funnelish Competitors" by name;
+ *   comp_dropdown -> { col, values } makes a column of "Funnelish Competitors" a dropdown;
  *   comp_write-> { rows: [{<COMP_HEADER name>: value}] } adds or updates competitors by "Shop domain";
  *                never touches the "Owner notes" column.
  *
  * After pasting a new version: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 8;
+var VERSION = 9;
 var TAB = 'Auto PR';
 var OLD_TAB = 'Auto PR (test 1)';
 var MARY_TAB = 'Prod research B&H';
@@ -71,6 +72,7 @@ function doPost(e) {
     if (body.action === 'comp_setup') return out_(compSetup_());
     if (body.action === 'comp_write') return out_(compWrite_(body.rows || []));
     if (body.action === 'comp_add_cols') return out_(compAddCols_(body.cols || []));
+    if (body.action === 'comp_dropdown') return out_(compDropdown_(body.col, body.values || []));
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     if (body.action === 'rows') return out_(rows_(ss.getSheetByName(body.tab || TAB)));
     var sh = ss.getSheetByName(TAB);
@@ -426,6 +428,18 @@ function compAddCols_(cols) {
     added.push(c.name);
   });
   return { ok: true, added: added, header: sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] };
+}
+
+// Turns the column named `col` (row 2 down) into a dropdown with `values`; other text is shown as a warning, not refused.
+function compDropdown_(col, values) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(COMP_TAB);
+  if (!sh) return { ok: false, error: 'call comp_setup first' };
+  var header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  var j = header.indexOf(col);
+  if (j < 0 || !values.length) return { ok: false, error: 'unknown column or no values', header: header };
+  var rule = SpreadsheetApp.newDataValidation().requireValueInList(values, true).setAllowInvalid(true).build();
+  sh.getRange(2, j + 1, sh.getMaxRows() - 1, 1).setDataValidation(rule);
+  return { ok: true, col: col, values: values };
 }
 
 function compWrite_(items) {
