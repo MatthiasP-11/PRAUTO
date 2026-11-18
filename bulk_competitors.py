@@ -217,10 +217,13 @@ def main():
     existing = {"selure.de", "besque.co", "oylani.com", "evolve-paris.fr", "treduce.com",     # hand-checked test rows: not overwritten
                 "lavira-shop.com", "morgeskin.com", "helior-france.com", "getnuvie.com"}
     idx = sheets_index()
-    todo = [(d, True) for d in proven] + [(d, False) for d in disc if d not in proven]
+    po = Path("data/competitors/proven_other.json")           # other stores of proven shops count as proven (owner's rule)
+    extra = set(json.loads(po.read_text())) if po.exists() else set()
+    todo = [(d, True) for d in proven] + [(d, d in extra) for d in disc if d not in proven]
     buf, n = [], 0
     for D, is_proven in todo:
-        if D in state["done"] or D in existing or D in OWN or n >= limit: continue
+        if D in state["done"] and not (is_proven and state["done"][D].startswith("not listed")): continue
+        if D in existing or D in OWN or n >= limit: continue
         n += 1
         t0 = time.time()
         try:
@@ -234,6 +237,7 @@ def main():
             for t, _, _ in idx.get(D, []):
                 if t not in found: found.append(t)
             r, status = row(P, found)
+            r["Proven competitor"] = "Proven competitor" if is_proven else "Not proven competitor"
             if is_proven or status in ("Funnelish confirmed", "Probably Funnelish (can't check)"):
                 buf.append(r); state["done"][D] = status + " / " + r["Active / not active"]
             else:
