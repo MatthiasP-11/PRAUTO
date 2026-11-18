@@ -1,0 +1,245 @@
+"""Fill the "Funnelish Competitors" tab in bulk.
+
+For each shop domain: Adheart (all ads to the shop, the shop's pages and what else they advertise),
+Meta's Ad Library (status of the newest ads + the running ads of the biggest pages), and a visit to the
+funnel pages (what they run on). Each row is written to the sheet as soon as 5 are ready; progress is saved
+in data/competitors/bulk_state.json, so a restart continues where it stopped.
+Rules agreed with the owner:
+  - shops from the proven competitor tabs are always listed (marked "Not Funnelish" when they are not);
+  - shops found anywhere else are only listed when Funnelish is confirmed;
+  - "Active" = Meta shows at least one running ad to the shop AND its funnel still loads.
+Usage: python3 bulk_competitors.py proven_domains.json [--discover domains.json] [--limit N]
+"""
+import json, re, sys, time, glob, urllib.request, urllib.error, urllib.parse, datetime as dt
+from collections import Counter, defaultdict
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from adheart import shop_ads, page_ads
+from build_competitors import root, host_of, OWN, sheets_index
+from meta_status import statuses
+from meta_pages_check import running_links
+
+SCRATCH_RX = "/tmp/claude-0/-home-user-PRAUTO/330fae8b-0d82-54bc-8b2f-e197d555e61d/scratchpad"
+sys.path.insert(0, SCRATCH_RX)
+from rx import rx
+
+STATE = Path(next((a.split("=",1)[1] for a in sys.argv if a.startswith("--state=")), "data/competitors/bulk_state.json"))
+TODAY = dt.date.today().isoformat()
+SKIP_ROOTS = {"facebook.com", "fb.me", "instagram.com", "fb.com", "messenger.com", "whatsapp.com", "wa.me", "google.com",
+              "bit.ly", "linktr.ee", "youtube.com", "tiktok.com", "apple.com", "amazon.com", "shopify.com", "myshopify.com"}
+SHOP_PATHS = ("products", "pages", "collections", "blogs", "cart", "checkouts", "search", "account")
+GENERIC = re.compile(r"^(adv\d*|advertorial|lander\d*|landing|sales|page|sales-page|salespage|blog|listicle|quiz|v\d+|pp|"
+                     r"offer|checkout|upsell|thank-you|thankyou|ty|home|index|presell|vsl|lp\d*|sl|sls|art|article|ppage|"
+                     r"fr|de|nl|en|uk|es|it|be|ch|at|dk|se|no|fi|pl|pt|ie|eng|ger|test|new|copy|\d+)$")
+SEO = {"products", "collections", "pages"}
+
+
+def link(a): return a.get("funnel", {}).get("link", {}) or {}
+
+
+def fetch(u):
+    """-> dict(code, funnelish markers, shopify, heyflow, cloudflare). Reads error pages too."""
+    r = {"code": 0, "fun": 0, "shopify": False, "heyflow": False, "cf": False}
+    try:
+        resp = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=25)
+        r["code"], h = resp.status, resp.read().decode("utf8", "ignore")
+    except urllib.error.HTTPError as e:
+        r["code"], h = e.code, e.read().decode("utf8", "ignore")
+    except Exception:
+        return r
+    r["fun"] = h.lower().count("funnelish")
+    r["shopify"] = "cdn.shopify" in h or "Shopify.theme" in h
+    r["heyflow"] = "heyflow" in h.lower()
+    r["cf"] = "Performing security verification" in h or "challenge-platform" in h
+    return r
+
+
+def path_parts(u):
+    return [p for p in urllib.parse.urlparse(u).path.split("/") if p]
+
+
+def funnel_style(u):
+    p = path_parts(u)
+    return bool(p) and p[0].lower() not in SHOP_PATHS and not re.fullmatch(r"[a-z]{2}", p[0].lower()) or \
+        (len(p) > 1 and re.fullmatch(r"[a-z]{2}", p[0].lower()) and p[1].lower() not in SHOP_PATHS)
+
+
+def product_name(u):
+    p = path_parts(u)
+    if p and p[0].lower() in SEO and len(p) > 1: cand = p[1]
+    else: cand = next((x for x in p if not GENERIC.match(x.lower())), "")
+    words = [re.sub(r"\d+$", "", w) for w in cand.replace("_", "-").split("-")]
+    words = [w for w in words if w and not GENERIC.match(w.lower())]
+    if not words or len(words) > 4 or len("".join(words)) < 5: return ""   # long SEO slugs say little; skip
+    return " ".join(w if w != w.lower() else w.capitalize() for w in words)
+
+
+def stem(D):
+    s = D.split(".")[0]
+    for pre in ("try-", "my-", "get", "shop-", "the"):
+        if s.startswith(pre) and len(s) - len(pre) >= 4: s = s[len(pre):]
+    return s if len(s) >= 4 else None
+
+
+def profile(D):
+    ads = shop_ads(D)
+    if not ads: return {"domain": D, "ads": 0}
+    pages, pg_ads, pg_act = {}, Counter(), Counter()
+    hosts, prods, caps, langs, countries, vert = Counter(), Counter(), Counter(), Counter(), Counter(), Counter()
+    host_urls = defaultdict(Counter); style = 0; on_shop = 0
+    for a in ads:
+        p = a.get("page", {}); pid = p.get("metaPageId")
+        act = a.get("activity", {}).get("status") == "ACTIVE"
+        if pid: pages[pid] = p.get("title", ""); pg_ads[pid] += 1; pg_act[pid] += act
+        u = link(a).get("uri", "").split("?")[0]; h = host_of(u)
+        if root(h) != D: continue
+        on_shop += 1; hosts[h] += 1; host_urls[h][u] += 1 + 3 * act
+        style += bool(funnel_style(u))
+        n = product_name(u)
+        if n: prods[n] += 1 + 3 * act
+        c = (link(a).get("caption") or "").lower().strip().strip("/")
+        if c and "." in c and root(c) != D: caps[c.replace("www.", "")] += 1
+        lc = a.get("content", {}).get("languageCode")
+        if lc: langs[lc] += 1
+        for c2 in a.get("placement", {}).get("countries", []): countries[c2] += 1
+        for v in a.get("verticals", []): vert[v] += 1
+
+    # other shops advertised by the same pages; a page that sends traffic to many unrelated shops is treated as an agency page
+    top_pages = [p for p, _ in pg_ads.most_common(8)]
+    per_page = {}
+    for pid in top_pages:
+        c = Counter()
+        for a in page_ads(pid):
+            r = root(host_of(link(a).get("uri", "")))
+            if r and r != D and r not in SKIP_ROOTS and r not in OWN: c[r] += 1
+        per_page[pid] = c
+    st = stem(D)
+    same, maybe = Counter(), Counter()
+    for pid, c in per_page.items():
+        big = {r: n for r, n in c.items() if n >= 10}
+        unrelated = [r for r in big if not (st and st in r)]
+        agency = len(unrelated) > 5
+        for r, n in big.items():
+            (maybe if agency and not (st and st in r) else same)[r] += n
+
+    # Meta checks
+    act = sorted([a for a in ads if a.get("activity", {}).get("status") == "ACTIVE" and root(host_of(link(a).get("uri", ""))) == D],
+                 key=lambda a: a.get("startDate", ""), reverse=True)
+    stopped = [a for a in ads if a.get("activity", {}).get("status") != "ACTIVE"][:2]
+    sample = act[:4] + stopped
+    ms = statuses([a["metaAdId"] for a in sample])
+    meta_cmp = [(a["activity"]["status"], ms.get(a["metaAdId"], "UNKNOWN")) for a in sample]
+    chk_pages = sorted(top_pages, key=lambda p: (-pg_act[p], -pg_ads[p]))[:3]
+    pr = running_links(chk_pages)
+    page_running = sum(1 for v in pr.values() for l in v["links"] if root(host_of(l)) == D)
+    page_read = any(v["count"] is not None for v in pr.values())
+    run_links = [l.split("?")[0] for v in pr.values() for l in v["links"] if root(host_of(l)) == D]
+
+    # funnel pages: per host its most-used link (running ones first), plus a running link from Meta
+    cands = []
+    for h, _ in hosts.most_common(4):
+        u = next((x for x, _ in host_urls[h].most_common() if funnel_style(x)), host_urls[h].most_common(1)[0][0])
+        cands.append(u)
+    cands = list(dict.fromkeys(run_links[:2] + cands))[:5]
+    checks = {u: fetch(u) for u in cands}
+    if not any(c["fun"] >= 5 for c in checks.values()):           # one more try per host: its home page
+        for h, _ in hosts.most_common(2):
+            checks[f"https://{h}/"] = fetch(f"https://{h}/")
+    host_kind = {}
+    for u, c in checks.items():
+        h = host_of(u); k = ("Funnelish" if c["fun"] >= 5 else "Heyflow" if c["heyflow"] else "Shopify" if c["shopify"]
+                             else "bot check" if c["cf"] else "offline" if not c["code"] or c["code"] >= 500 else None)
+        if k and (host_kind.get(h) in (None, "offline", "bot check") or k == "Funnelish"): host_kind[h] = k
+    proof = next((u for u, c in checks.items() if c["fun"] >= 5 and c["code"] == 200), "") or \
+            next((u for u, c in checks.items() if c["fun"] >= 5), "")
+    loads = any(c["code"] == 200 and (root(host_of(u)) == D) and not c["cf"] for u, c in checks.items() if u in run_links[:2] or u in cands)
+    return {"domain": D, "ads": len(ads), "on_shop": on_shop, "active_ads": len(act), "pages": pages, "pg_ads": pg_ads, "pg_act": pg_act,
+            "hosts": hosts, "host_kind": host_kind, "products": prods, "caps": caps, "langs": langs, "countries": countries,
+            "vert": vert, "same": same, "maybe": maybe, "meta_cmp": meta_cmp, "page_running": page_running,
+            "page_read": page_read, "checks": checks, "proof": proof, "loads": loads, "style": style}
+
+
+def decide(P):
+    any_fun = bool(P["proof"])
+    reachable = any(c["code"] and c["code"] < 500 and not c["cf"] for c in P["checks"].values())
+    if any_fun: status = "Funnelish confirmed"
+    elif not reachable: status = "Probably Funnelish (can't check)" if P["style"] >= 0.3 * max(P["on_shop"], 1) else "Probably not Funnelish (can't check)"
+    else: status = "Not Funnelish"
+    meta_active = sum(1 for a, m in P["meta_cmp"] if m == "ACTIVE")
+    meta_read = any(m in ("ACTIVE", "INACTIVE", "GONE") for _, m in P["meta_cmp"])
+    running = meta_active > 0 or P["page_running"] > 0
+    if running and P["loads"]: active = "Active"
+    elif running and not P["loads"]: active = "Not active"
+    elif meta_read or P["page_read"] or not P["active_ads"]: active = "Not active"
+    else: active = "Unclear"
+    return status, active, meta_active
+
+
+def row(P, found):
+    D = P["domain"]; status, active, meta_active = decide(P)
+    pids = [p for p, n in P["pg_ads"].most_common() if n >= 3][:25] or [p for p, _ in P["pg_ads"].most_common(5)]
+    hk = P["host_kind"]
+    hosts = ", ".join(f"{h} ({hk.get(h, 'not checked')})" for h, _ in P["hosts"].most_common(5))
+    prods = ", ".join(n for n, _ in P["products"].most_common(5))
+    mk = [c for c, _ in P["countries"].most_common(7)]; lg = [l for l, _ in P["langs"].most_common(4)]
+    notes = [f"Adheart: {P['ads']:,} ads to this shop on {len(P['pages'])} Facebook pages ({P['active_ads']} running by Adheart)."]
+    if active == "Active": notes.append(f"Meta: {max(meta_active, P['page_running'])} running ad(s) to the shop confirmed; funnel loads.")
+    elif active == "Not active" and (meta_active or P["page_running"]): notes.append("Meta shows running ads, but the funnel does not load.")
+    elif active == "Not active": notes.append("Meta: no running ads to the shop found.")
+    else: notes.append("Meta could not be read, so activity is unclear.")
+    if status.startswith("Probably"): notes.append("The funnel pages could not be opened (offline or bot check).")
+    if P["caps"]: notes.append("Ads show other addresses: " + ", ".join(c for c, _ in P["caps"].most_common(6)) + ".")
+    if P["maybe"]: notes.append("Shared page(s) also advertise " + ", ".join(r for r, _ in P["maybe"].most_common(6)) +
+                                "; that looks like an agency page, so not listed as the same owner.")
+    if len(pids) < len(P["pages"]): notes.append(f"Pages with fewer than 3 ads are left out.")
+    return {"Shop domain": D, "Checked on": TODAY, "Status": status, "Active / not active": active,
+            "Funnel hosts": hosts, "Funnelish proof (example link)": P["proof"],
+            "Facebook page names": ", ".join(P["pages"][p] for p in pids if P["pages"][p]),
+            "Facebook page IDs": ", ".join(pids), "Top product names": prods,
+            "Other stores (same competitor)": ", ".join(r for r, _ in P["same"].most_common(10)),
+            "Found in": ", ".join(found + ["Adheart"]),
+            "Markets / languages": (", ".join(mk) or "?") + " / " + (", ".join(lg) or "?"),
+            "Main niches": ", ".join(v for v, _ in P["vert"].most_common(3)),
+            "Notes": " ".join(notes)}, status
+
+
+def main():
+    args = sys.argv[1:]
+    proven = json.load(open(args[0]))
+    disc = json.load(open(args[args.index("--discover") + 1])) if "--discover" in args else []
+    limit = int(args[args.index("--limit") + 1]) if "--limit" in args else 10 ** 9
+    state = json.loads(STATE.read_text()) if STATE.exists() else {"done": {}}
+    existing = {r[0].split()[0].lower() for r in rx({"action": "read_tab", "book": "main", "tab": "Funnelish Competitors", "start": 2, "n": 5000})["rows"] if r and r[0]}
+    idx = sheets_index()
+    todo = [(d, True) for d in proven] + [(d, False) for d in disc if d not in proven]
+    buf, n = [], 0
+    for D, is_proven in todo:
+        if D in state["done"] or D in existing or D in OWN or n >= limit: continue
+        n += 1
+        t0 = time.time()
+        try:
+            P = profile(D)
+        except Exception as e:
+            print(f"{D}: failed {str(e)[:100]}", flush=True); state["done"][D] = "error"; continue
+        if not P["ads"]:
+            state["done"][D] = "no ads"; print(f"{D}: no ads in Adheart, skipped", flush=True)
+        else:
+            found = []
+            for t, _, _ in idx.get(D, []):
+                if t not in found: found.append(t)
+            r, status = row(P, found)
+            if is_proven or status == "Funnelish confirmed":
+                buf.append(r); state["done"][D] = status + " / " + r["Active / not active"]
+            else:
+                state["done"][D] = "not listed: " + status
+            print(f"{D}: {state['done'][D]} ({time.time() - t0:.0f}s)", flush=True)
+        if len(buf) >= 5:
+            print("  sheet:", rx({"action": "comp_write", "rows": buf}), flush=True); buf = []
+        STATE.write_text(json.dumps(state, indent=0))
+    if buf: print("  sheet:", rx({"action": "comp_write", "rows": buf}), flush=True)
+    STATE.write_text(json.dumps(state, indent=0))
+    print("finished", n, flush=True)
+
+
+if __name__ == "__main__":
+    main()
