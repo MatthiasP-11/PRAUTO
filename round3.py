@@ -31,7 +31,9 @@ while grow:
 json.dump(sorted(P - proven), open(C + "proven_other.json", "w"))
 done = set(r2)
 for f in glob.glob(C + "bulk_state*.json"): done |= set(json.load(open(f))["done"])
-for f in glob.glob(C + "r2_state*.json") + glob.glob(C + "recheck_state*.json"): done |= set(json.load(open(f))["done"])
+for f in glob.glob(C + "*state*.json"):          # every shop checked in any earlier round
+    try: done |= set(json.load(open(f))["done"])
+    except Exception: pass
 other = list(dict.fromkeys(x for d in sorted(r2_added) for x in sorted(links[d])))
 todo = [d for d in other if d and "." in d and d not in listed and d not in OWN and d not in done]
 print(f"round-2 shops in sheet {len(r2_added)}, their other stores {len(set(other))} -> {len(todo)} to check; "
