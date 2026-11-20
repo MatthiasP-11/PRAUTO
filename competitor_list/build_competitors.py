@@ -8,6 +8,7 @@ Usage: python3 build_competitors.py evidence.json domain [domain ...]
 import json, re, sys, glob, datetime as dt, urllib.request, urllib.parse, concurrent.futures as cf
 from collections import Counter, defaultdict
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "product_research"))  # sweep.py: the AdTruffle client
 from sweep import call as at_call, key as at_key
 
 TWO = {"co.uk", "com.au", "co.za", "com.br"}

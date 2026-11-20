@@ -19,7 +19,7 @@ FIELDS = {
     "Relaunch Tracker": "relaunch_tracker", "Type of FUNNEL": "funnel_kind",
 }
 NAME_RE = re.compile(r"^\s*(?:[A-Z]{1,3}\s*-\s*)?([A-Z]{2,4}P\d{2,5})\s*-\s*(.+?)\s*(?:-\s*(ADV|LIS|PP)\s*(\d*)\b.*)?$", re.I)
-OUT = Path(__file__).parent / "data" / "catalogue.json"
+OUT = Path(__file__).resolve().parent.parent / "data" / "catalogue.json"
 
 
 def token():

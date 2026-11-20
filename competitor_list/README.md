@@ -1,0 +1,41 @@
+# Competitor list automation ("Funnelish Competitors")
+
+One of the two automations in PRAUTO (the other is [`../product_research/`](../product_research/)). It builds and keeps up the **"Funnelish Competitors"** tab: every competitor shop that uses Funnelish, with its other stores, Facebook pages, funnel proof, top products, markets, niches and status. The owner writes in the "Owner notes" column; the code never changes or deletes a row that has an owner note.
+
+Run every command from the repo root: the scripts read and write the shared `data/` folder there (mostly `data/competitors/`). The run scripts (`run_*.sh`) change to the repo root themselves.
+
+## Files
+
+### Main steps
+
+| File | What it does |
+|---|---|
+| `competitors_at.py` | Step 1: collects Funnelish competitors from AdTruffle (every Funnelish ad in our 11 countries, by niche and reach band). Uses the AdTruffle client in `../product_research/sweep.py`. |
+| `build_competitors.py` | Gathers the evidence for each shop from every source: the dumped sheet tabs, ClickUp (`data/catalogue.json` from `../product_research/catalogue.py`), AdTruffle, GetHookd sweeps and resolved Ad Library pages. |
+| `bulk_competitors.py` | Fills the tab in bulk. For each shop it uses Adheart, Meta's Ad Library and a visit to the funnel, then writes the rows. `--discover` follows a list of new shops, and `--state` saves progress so a run can resume. |
+| `round2.py` | Round 2: shops that are not on the owner's proven tabs (other stores, ClickUp competitor links, AdTruffle, GetHookd). |
+| `round3.py` | The next rounds ("Following other stores"): the other stores of the shops added in the round before. `--from`, `--out`. |
+| `fill_proven.py` | Fills the "Proven competitor" column. |
+| `fill_niches.py` | Fills "Main niches" from the ad texts. |
+| `make_proven_other.py` | Writes `data/competitors/proven_other.json`: the other stores of proven shops, which count as proven too. |
+| `comp_receiver.gs` | The Apps Script web app bound to the competitor spreadsheet (version 2): `ping`, `read_tab`, `comp_setup`, `comp_add_cols`, `comp_dropdown`, `comp_write`, `comp_delete`. After any change the owner publishes it: Deploy → Manage deployments → pencil → Version: New version → Deploy. |
+
+### Helpers
+
+| File | What it does |
+|---|---|
+| `adheart.py` | Adheart API client (the proxy adds the key), cached in `data/competitors/adheart/`. |
+| `adheart_profile.py` | One competitor's profile from Adheart, checked against Meta's Ad Library and the live funnel. |
+| `meta_status.py` | Checks on the public Ad Library whether ads are still active (headless Chromium, no login). |
+| `meta_pages_check.py` | The links of the ads a Facebook page is running right now (Ad Library, no login). |
+| `resolve_ads.py` | Turns Meta ad IDs into page ID, page name and landing link. |
+| `niche.py` | Reads a shop's main niches from its ad texts, in the owner's format. |
+| `junk.py` | Spots throwaway ad, redirect and tracking domains, which stay out of the list. |
+
+### Run scripts (rounds so far)
+
+`run_recheck.sh`, `run_rounds.sh`, `run_round2.sh`, `resume_round2.sh`, `run_r2b.sh`, `run_r2c.sh`, `run_round3.sh`, `run_round4.sh` and `run_chain.sh`. Each one runs a round of `bulk_competitors.py` in 3 parallel parts and then `fill_proven.py`. `run_chain.sh` keeps following other stores round after round until a round finds no new shops. `fix_recheck.py` was a one-off repair of the first recheck (18 Nov).
+
+## Known gap
+
+`bulk_competitors.py`, `fill_niches.py`, `fill_proven.py`, `fix_recheck.py`, `make_proven_other.py`, `round2.py` and `round3.py` import `rx`, a small helper that sends requests to the receiver. `rx` was kept in an old session's scratch folder and is not in the repo, so these scripts don't run until it is added.

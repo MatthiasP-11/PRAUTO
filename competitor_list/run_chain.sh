@@ -2,7 +2,7 @@
 # Keeps following "Other stores" round after round (owner's OK, 2026-11-19) until a round finds no new shops.
 # Round N checks the other stores of the shops from round N-1 (round 1: of every shop in the sheet, file
 # rc0_shops.json). Progress is in rc{N}_state{k}.json, so this can be started again after a container restart.
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."   # repo root: data/ is there
 C=data/competitors
 N=1
 while true; do
@@ -17,16 +17,16 @@ for k in range(3):
 json.dump(d, open(f"data/competitors/rc{p}_shops.json", "w"))
 PY
   fi
-  [ -f $C/rc${N}_part0.json ] || python3 round3.py --from $C/rc${P}_shops.json --out rc$N
+  [ -f $C/rc${N}_part0.json ] || python3 competitor_list/round3.py --from $C/rc${P}_shops.json --out rc$N
   T=$(python3 -c "import json;print(sum(len(json.load(open('$C/rc${N}_part%d.json'%k))) for k in range(3)))")
   echo "round $N: $T to check"
   [ "$T" -eq 0 ] && break
   for k in 0 1 2; do
-    python3 -u bulk_competitors.py $C/empty.json --discover $C/rc${N}_part$k.json \
+    python3 -u competitor_list/bulk_competitors.py $C/empty.json --discover $C/rc${N}_part$k.json \
       --state=$C/rc${N}_state$k.json >> $C/rc${N}_$k.log 2>&1 &
   done
   wait
-  python3 -u fill_proven.py
+  python3 -u competitor_list/fill_proven.py
   echo "round $N finished"
   N=$((N+1))
 done

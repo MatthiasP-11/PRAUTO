@@ -11,6 +11,7 @@ Writes data/competitors/at_ads.jsonl (every ad seen) and data/competitors/at_pag
 """
 import json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "product_research"))  # sweep.py: the AdTruffle client
 from sweep import call, key, COUNTRIES, NICHES
 
 OUT = Path("data/competitors"); OUT.mkdir(parents=True, exist_ok=True)
