@@ -290,7 +290,9 @@ def main():
                        "Active / not active": r["Active / not active"], "Funnel hosts": r["Funnel hosts"] or old.get("Funnel hosts", ""),
                        "Funnelish proof (example link)": r["Funnelish proof (example link)"] or old.get("Funnelish proof (example link)", "")}
                 for col in KEEP_COLS:
-                    have = [x.strip() for x in (old.get(col) or "").split(",") if x.strip()]
+                    # read_tab adds a cell's hidden links to its text ("iselle.net http://iselle.net"): leave them out,
+                    # or the item looks new and is added a second time
+                    have = [x.strip() for x in re.sub(r"\s+https?://\S+", "", old.get(col) or "").split(",") if x.strip()]
                     low = {x.lower() for x in have}
                     add = [x.strip() for x in (r.get(col) or "").split(",") if x.strip() and x.strip().lower() not in low]
                     if add: upd[col] = ", ".join(have + add)
