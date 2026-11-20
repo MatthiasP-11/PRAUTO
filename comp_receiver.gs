@@ -135,6 +135,10 @@ function compWrite_(items) {
       at[key] = -1; added++;
     }
   });
+  if (appendRows.length) {                               // make room first: the tab doesn't grow by itself
+    var free = sh.getMaxRows() - sh.getLastRow();
+    if (free < appendRows.length) sh.insertRowsAfter(sh.getMaxRows(), appendRows.length - free + 500);
+  }
   if (appendRows.length) sh.getRange(sh.getLastRow() + 1, 1, appendRows.length, header.length).setValues(appendRows).setWrap(true).setVerticalAlignment('top');
   return { ok: true, added: added, updated: updated, rows: sh.getLastRow() - 1 };
 }
