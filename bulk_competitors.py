@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from adheart import shop_ads, page_ads
 from niche import niches
+from junk import is_junk
 from build_competitors import root, host_of, OWN, sheets_index
 from meta_status import statuses
 from meta_pages_check import running_links
@@ -307,6 +308,8 @@ def main():
                     upd["Notes"] = (old.get("Notes", "") + f" Rechecked {TODAY}: " + "; ".join(changes) + ".").strip()
                 buf.append(upd)
                 state["done"][D] = "updated: " + ("; ".join(changes) or "no change")
+            elif D not in listed and is_junk(D) and status != "Funnelish confirmed":   # owner: leave random-looking addresses out
+                state["done"][D] = "not listed: random-looking address"
             elif is_proven or status in ("Funnelish confirmed", "Probably Funnelish (can't check)"):
                 buf.append(r); state["done"][D] = status + " / " + r["Active / not active"]
             else:
