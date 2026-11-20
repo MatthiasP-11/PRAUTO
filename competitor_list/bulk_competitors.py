@@ -259,6 +259,8 @@ def main():
                 "kylariblog.com", "zelevoria.com", "veltana.com", "miselorablog.com", "zelinablog.com",
                 "amaliablog.com", "lorantia.com", "elverrashop.com", "calira-shop.com"}
     idx = sheets_index()
+    if not idx: print("no copies of the research tabs (data/competitors/sheets/): new rows get only \"Adheart\" in "
+                      "\"Found in\". Run competitor_list/dump_sheets.py first.", flush=True)
     # rows already in the tab are never overwritten: for those only a changed Status (with its proof) is written,
     # and a sentence is added to the end of the Notes
     sh = rx({"action": "read_tab", "tab": "Funnelish Competitors", "start": 1, "n": 5000})["rows"]
