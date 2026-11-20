@@ -78,6 +78,5 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 - **Mary Ann's tab is huge:** some sheet operations are slow; a call right after a write can wait ~5 min. Resends are safe (Row key).
 - **Receiver publishing is manual:** every `.gs` change needs the owner to deploy a new version.
 - **`data/` is lost with each container:** long runs need restartable state (the chain already is) or a durable place for run data.
-- **Docs out of date:** `product_research/README.md` says the receiver is version 6 (live is 9); the header comment in `auto_pr_receiver.gs` says version 2.
 - Open PRD assumptions not yet proven: V16 full sweep in the cloud, V26 Slack posting from a routine, V27 Row key format across runs, V28 routine runs without approval prompts.
 - Out of scope for v1: catching a competitor re-uploading an ad we used under a new ad id.
