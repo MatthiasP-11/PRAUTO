@@ -3,7 +3,6 @@ counted any site without Shopify/Heyflow as "can't check" (temu.com, wyo.gov ...
 tighter rule; rows that are "Not Funnelish" again get their old status back and the recheck sentence removed."""
 import json, re, sys
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0, "/tmp/claude-0/-home-user-PRAUTO/330fae8b-0d82-54bc-8b2f-e197d555e61d/scratchpad")
 from rx import rx
 from bulk_competitors import profile, decide, TODAY
 B = "data/competitors/"

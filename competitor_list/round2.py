@@ -8,7 +8,6 @@ AdTruffle stores with Funnelish, GetHookd ads with Funnelish landings. Writes da
 import json, glob, sys
 sys.path.insert(0, ".")
 from build_competitors import root, host_of, OWN
-sys.path.insert(0, "/tmp/claude-0/-home-user-PRAUTO/330fae8b-0d82-54bc-8b2f-e197d555e61d/scratchpad")
 from rx import rx
 
 proven = set(json.load(open("data/competitors/proven_domains.json")))

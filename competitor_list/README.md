@@ -30,12 +30,13 @@ Run every command from the repo root: the scripts read and write the shared `dat
 | `meta_pages_check.py` | The links of the ads a Facebook page is running right now (Ad Library, no login). |
 | `resolve_ads.py` | Turns Meta ad IDs into page ID, page name and landing link. |
 | `niche.py` | Reads a shop's main niches from its ad texts, in the owner's format. |
+| `rx.py` | Sends one request to `comp_receiver.gs` and returns its answer. Retries network errors and Google's busy answers, and stops with an error on a wrong secret or unknown tab. `python3 competitor_list/rx.py` pings the receiver. |
 | `junk.py` | Spots throwaway ad, redirect and tracking domains, which stay out of the list. |
 
 ### Run scripts (rounds so far)
 
 `run_recheck.sh`, `run_rounds.sh`, `run_round2.sh`, `resume_round2.sh`, `run_r2b.sh`, `run_r2c.sh`, `run_round3.sh`, `run_round4.sh` and `run_chain.sh`. Each one runs a round of `bulk_competitors.py` in 3 parallel parts and then `fill_proven.py`. `run_chain.sh` keeps following other stores round after round until a round finds no new shops. `fix_recheck.py` was a one-off repair of the first recheck (18 Nov).
 
-## Known gap
+## Secrets
 
-`bulk_competitors.py`, `fill_niches.py`, `fill_proven.py`, `fix_recheck.py`, `make_proven_other.py`, `round2.py` and `round3.py` import `rx`, a small helper that sends requests to the receiver. `rx` was kept in an old session's scratch folder and is not in the repo, so these scripts don't run until it is added.
+`COMP_URL` (the competitor spreadsheet's web app) and `AUTO_PR_SECRET` (the shared secret), read from the environment or the macOS keychain like the product research secrets. Never stored in this repository.

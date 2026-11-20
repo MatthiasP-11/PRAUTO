@@ -3,7 +3,6 @@ Leaves the hand-checked first test rows alone, and the rows in data/competitors/
 (the recheck writes their niches itself)."""
 import json, sys
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0, "/tmp/claude-0/-home-user-PRAUTO/330fae8b-0d82-54bc-8b2f-e197d555e61d/scratchpad")
 from rx import rx
 from adheart import shop_ads
 from niche import niches

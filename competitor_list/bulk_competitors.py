@@ -21,8 +21,6 @@ from build_competitors import root, host_of, OWN, sheets_index
 from meta_status import statuses
 from meta_pages_check import running_links
 
-SCRATCH_RX = "/tmp/claude-0/-home-user-PRAUTO/330fae8b-0d82-54bc-8b2f-e197d555e61d/scratchpad"
-sys.path.insert(0, SCRATCH_RX)
 from rx import rx
 
 STATE = Path(next((a.split("=",1)[1] for a in sys.argv if a.startswith("--state=")), "data/competitors/bulk_state.json"))
