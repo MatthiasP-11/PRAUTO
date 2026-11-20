@@ -4,6 +4,16 @@ One of the two automations in PRAUTO (the other is [`../product_research/`](../p
 
 Run every command from the repo root: the scripts read and write the shared `data/` folder there (mostly `data/competitors/`). The run scripts (`run_*.sh`) change to the repo root themselves.
 
+### What the automation remembers between sessions
+
+`data/` only lives in the session that made it, so nothing the next round needs is kept there any more (`sheet_state.py`):
+
+- **Shops already in the tab**, their "Other stores", Status, activity and Notes: read from the sheet at the start of every run.
+- **Proven competitors:** the domains in `product_research/docs/winning_funnels_seed.csv`, every shop the sheet marks "Proven competitor", and the "Other stores" of those, several links deep.
+- **Shops checked and left out of the tab** (not Funnelish, no ads, random-looking address): `competitor_list/not_listed.jsonl`, committed. `bulk_competitors.py` adds a line for each. **Commit and push it after every run**, or the next session checks those shops again.
+
+`python3 competitor_list/sheet_state.py` prints a summary (rows, proven shops, not-listed shops, other stores not checked yet) and writes nothing.
+
 ## Files
 
 ### Main steps
@@ -17,7 +27,9 @@ Run every command from the repo root: the scripts read and write the shared `dat
 | `round3.py` | The next rounds ("Following other stores"): the other stores of the shops added in the round before. `--from`, `--out`. |
 | `fill_proven.py` | Fills the "Proven competitor" column. |
 | `fill_niches.py` | Fills "Main niches" from the ad texts. |
-| `make_proven_other.py` | Writes `data/competitors/proven_other.json`: the other stores of proven shops, which count as proven too. |
+| `make_proven_other.py` | Writes `data/competitors/proven_other.json`, the other stores of proven shops, for a look at the list (no script needs it any more). |
+| `sheet_state.py` | What the list already knows, from the sheet and `not_listed.jsonl` (see above). |
+| `not_listed.jsonl` | Shops checked and left out of the tab, with the reason and date. |
 | `comp_receiver.gs` | The Apps Script web app bound to the competitor spreadsheet (version 2): `ping`, `read_tab`, `comp_setup`, `comp_add_cols`, `comp_dropdown`, `comp_write`, `comp_delete`. After any change the owner publishes it: Deploy → Manage deployments → pencil → Version: New version → Deploy. |
 
 ### Helpers

@@ -1,6 +1,6 @@
 # PRAUTO: current state
 
-_Last updated: 2026-11-20. Update this file at the end of every session: what changed, what is running, what is still open._
+_Last updated: 2026-11-20. Read this file and `README.md` at the start of every session. Update it at the end of every session and every working day, then commit and push (rule in `README.md`)._
 
 Two automations live here (see `README.md`): **product research ("Auto PR")** in `product_research/` and the **competitor list ("Funnelish Competitors")** in `competitor_list/`.
 
@@ -25,11 +25,12 @@ Two automations live here (see `README.md`): **product research ("Auto PR")** in
 - Junk filter (`junk.py`): throwaway/redirect/tracker domains and clickbank.net stay out.
 - `rx.py` receiver helper now in the repo (no longer in a scratch folder). Rechecks no longer repeat items in list columns.
 - 20 Nov: repo split into `product_research/` and `competitor_list/`.
+- 20 Nov: **the competitor list no longer depends on an old session's files.** `sheet_state.py` rebuilds what the rounds need from the sheet and the repo: shops already listed and their other stores (sheet), proven competitors (seed CSV + "Proven competitor" column + other stores, several links deep; matches the sheet's 1,272 proven rows exactly), and shops checked but left out (`competitor_list/not_listed.jsonl`, committed, filled by `bulk_competitors.py`). `round2.py`, `round3.py`, `fill_proven.py`, `make_proven_other.py`, `bulk_competitors.py` and `run_chain.sh` use it. Tested with reads only.
 
 ## 2. Running
 
 - **Nothing is running in this container** (checked 20 Nov: no processes, no `data/` folder).
-- `data/` is not committed and lives only in the container that made it. The last chain run (`run_chain.sh`, rc rounds) ran in an earlier session; its progress files (`data/competitors/rc*_state*.json`) are gone with that container. **Whether the chain finished is not confirmed.** To continue: rebuild `rc0_shops.json` from the sheet and start `run_chain.sh` again.
+- `data/` is not committed and lives only in the container that made it. The last chain run (`run_chain.sh`, rc rounds) ran in an earlier session; its progress files (`data/competitors/rc*_state*.json`) are gone with that container. **Whether the chain finished is not confirmed.** `run_chain.sh` can now start in a new session as it is: a dry run of round 1 from the sheet finds **1,098 other stores not yet in the tab** (814 of them other stores of proven shops). Some were probably checked and rejected before, but that record was lost with the old container, so they are checked once more.
 - No scheduled routine exists yet (planned, PRD W11). No Slack messages are sent.
 
 ## 3. Secrets and keys (names only, never values)
@@ -65,7 +66,7 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 - [ ] Reach the run target (at least 8, max 10–12 rows per run in the test phase).
 
 ### Competitor list
-- [ ] Confirm the chain run finished (a round that found no new shops); restart it if not.
+- [ ] Restart `run_chain.sh` (1,098 other stores to check), then commit and push `competitor_list/not_listed.jsonl`.
 - [ ] Keep rechecking status / activity of the 1,907 shops on a schedule (no schedule yet).
 - [ ] Remove the one-off scripts once no longer needed (`fix_recheck.py`, old `run_r2*.sh` / `resume_round2.sh`), owner's call.
 
@@ -77,6 +78,6 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 - **AdTruffle data defects:** age filter, reach sort and "live" flag are wrong; price unusable. Everything is re-checked locally (V13, V14).
 - **Mary Ann's tab is huge:** some sheet operations are slow; a call right after a write can wait ~5 min. Resends are safe (Row key).
 - **Receiver publishing is manual:** every `.gs` change needs the owner to deploy a new version.
-- **`data/` is lost with each container:** long runs need restartable state (the chain already is) or a durable place for run data.
+- **`data/` is lost with each container.** Competitor list: solved on 20 Nov (sheet + `not_listed.jsonl`), as long as `not_listed.jsonl` is committed after every run. Still in `data/` only: the dumped research tabs that fill "Found in" for new rows (`data/competitors/sheets/`, no script to rebuild them yet, so new rows get an empty "Found in"), and round 2's saved ClickUp/AdTruffle/GetHookd sources (round 2 leaves a missing source out). Product research: run folders and caches (`data/<run>/`, `meta_cache.jsonl`, `catalogue.json`) are rebuilt by running the scripts again.
 - Open PRD assumptions not yet proven: V16 full sweep in the cloud, V26 Slack posting from a routine, V27 Row key format across runs, V28 routine runs without approval prompts.
 - Out of scope for v1: catching a competitor re-uploading an ad we used under a new ad id.

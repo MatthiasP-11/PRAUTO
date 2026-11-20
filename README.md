@@ -12,3 +12,8 @@ The two folders share some pieces:
 - **`data/`** at the repo root holds the run data of both automations and is not committed. Run every command from the repo root.
 - **The competitor list uses code and data from product research:** the AdTruffle client (`product_research/sweep.py`), the ClickUp catalogue (`data/catalogue.json`) and saved AdTruffle and GetHookd sweeps.
 - **Secrets** are never stored in this repository (see `product_research/README.md`, "Secrets").
+
+## Rules for every session
+
+- **At the start of every session, read [`STATE.md`](STATE.md) and this README first.** They are the current record. Ignore notes, files or plans from an older workspace (scratch folders, an old `data/` folder, an earlier chat's memory): cloud workspaces expire, and anything not committed here is gone.
+- **At the end of every session, and at the end of every working day, update `STATE.md`** (done, running, secret names, open tasks, issues), **then commit and push it.**

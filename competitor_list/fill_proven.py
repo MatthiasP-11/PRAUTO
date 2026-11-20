@@ -1,9 +1,14 @@
 """Fills the "Proven competitor" column for every row of the Funnelish Competitors tab.
-Proven: on the owner's proven lists, or an "Other stores" shop of one of those. Everything else: not proven."""
-import json, sys
+Proven: on the owner's proven lists (winning_funnels_seed.csv, or marked proven in the sheet), or an "Other stores"
+shop of one of those, several links deep (sheet_state.py). Everything else: not proven."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rx import rx
-proven = set(json.load(open("data/competitors/proven_domains.json"))) | set(json.load(open("data/competitors/proven_other.json")))
-rows = rx({"action": "read_tab", "book": "main", "tab": "Funnelish Competitors", "start": 1, "n": 5000})["rows"]
+from sheet_state import read_rows, proven_sets
+
+rows = read_rows()
+core, other = proven_sets(rows)
+proven = core | other
 h = rows[0]; pc = h.index("Proven competitor")
 out = []
 for r in rows[1:]:
