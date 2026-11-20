@@ -11,10 +11,12 @@
  *   comp_dropdown -> { col, values } makes a column a dropdown
  *   comp_write    -> { rows: [{<column name>: value}] } adds or updates competitors by "Shop domain";
  *                    never touches the "Owner notes" column.
+ *   comp_delete   -> { domains: [...] } deletes the rows of these shop domains; a row with something in
+ *                    "Owner notes" is never deleted (it is reported as kept).
  *
  * After changing the code: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 1;
+var VERSION = 2;
 var COMP_TAB = 'Funnelish Competitors';
 var COMP_HEADER = ['Shop domain', 'Active / not active', 'Other stores (same competitor)', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
                    'Facebook page names', 'Top product names', 'Markets / languages', 'Main niches', 'Found in',
@@ -37,6 +39,7 @@ function doPost(e) {
     if (body.action === 'comp_setup') return out_(compSetup_());
     if (body.action === 'comp_write') return out_(compWrite_(body.rows || []));
     if (body.action === 'comp_add_cols') return out_(compAddCols_(body.cols || []));
+    if (body.action === 'comp_delete') return out_(compDelete_(body.domains || []));
     if (body.action === 'comp_dropdown') return out_(compDropdown_(body.col, body.values || []));
     return out_({ ok: false, error: 'unknown action ' + body.action });
   } catch (err) {
@@ -134,6 +137,24 @@ function compWrite_(items) {
   });
   if (appendRows.length) sh.getRange(sh.getLastRow() + 1, 1, appendRows.length, header.length).setValues(appendRows).setWrap(true).setVerticalAlignment('top');
   return { ok: true, added: added, updated: updated, rows: sh.getLastRow() - 1 };
+}
+
+function compDelete_(domains) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(COMP_TAB);
+  if (!sh) return { ok: false, error: 'no tab' };
+  var header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  var keyCol = header.indexOf('Shop domain'), own = header.indexOf('Owner notes');
+  var want = {}; domains.forEach(function (d) { want[String(d).trim().toLowerCase()] = true; });
+  var last = sh.getLastRow(); if (last < 2) return { ok: true, deleted: [], kept: [] };
+  var vals = sh.getRange(2, 1, last - 1, header.length).getValues();
+  var del = [], kept = [];
+  for (var i = vals.length - 1; i >= 0; i--) {           // bottom-up, so row numbers stay right
+    var d = String(vals[i][keyCol]).trim().toLowerCase().split(/\s+/)[0];
+    if (!want[d]) continue;
+    if (own >= 0 && String(vals[i][own]).trim()) { kept.push(d); continue; }
+    sh.deleteRow(i + 2); del.push(d);
+  }
+  return { ok: true, deleted: del, kept: kept, rows: sh.getLastRow() - 1 };
 }
 
 function out_(obj) {
