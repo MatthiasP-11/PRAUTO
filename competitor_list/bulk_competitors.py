@@ -9,6 +9,8 @@ Rules agreed with the owner:
   - shops found anywhere else are only listed when Funnelish is confirmed or probable (site could not be checked);
   - "Active" = Meta shows at least one running ad to the shop AND its funnel still loads.
 Usage: python3 bulk_competitors.py proven_domains.json [--discover domains.json] [--limit N]
+A missing proven_domains.json counts as an empty list. Which shops are proven, and which were checked before,
+comes from the sheet and competitor_list/not_listed.jsonl (sheet_state.py), so a new session can carry on.
 """
 import json, re, sys, time, glob, urllib.request, urllib.error, urllib.parse, datetime as dt
 from collections import Counter, defaultdict
@@ -22,6 +24,7 @@ from meta_status import statuses
 from meta_pages_check import running_links
 
 from rx import rx
+from sheet_state import proven_sets, not_listed, note_not_listed, listed as listed_rows
 
 STATE = Path(next((a.split("=",1)[1] for a in sys.argv if a.startswith("--state=")), "data/competitors/bulk_state.json"))
 TODAY = dt.date.today().isoformat()
@@ -245,9 +248,10 @@ KEEP_COLS = ["Facebook page names", "Facebook page IDs", "Top product names", "O
 
 def main():
     args = sys.argv[1:]
-    proven = json.load(open(args[0]))
+    proven = json.load(open(args[0])) if Path(args[0]).exists() else []
     disc = json.load(open(args[args.index("--discover") + 1])) if "--discover" in args else []
     limit = int(args[args.index("--limit") + 1]) if "--limit" in args else 10 ** 9
+    STATE.parent.mkdir(parents=True, exist_ok=True)
     state = json.loads(STATE.read_text()) if STATE.exists() else {"done": {}}
     existing = {"selure.de", "besque.co", "oylani.com", "evolve-paris.fr", "treduce.com",     # hand-checked test rows: not overwritten
                 "lavira-shop.com", "morgeskin.com", "helior-france.com", "getnuvie.com",
@@ -255,19 +259,22 @@ def main():
                 "kylariblog.com", "zelevoria.com", "veltana.com", "miselorablog.com", "zelinablog.com",
                 "amaliablog.com", "lorantia.com", "elverrashop.com", "calira-shop.com"}
     idx = sheets_index()
+    if not idx: print("no copies of the research tabs (data/competitors/sheets/): new rows get only \"Adheart\" in "
+                      "\"Found in\". Run competitor_list/dump_sheets.py first.", flush=True)
     # rows already in the tab are never overwritten: for those only a changed Status (with its proof) is written,
     # and a sentence is added to the end of the Notes
-    sh = rx({"action": "read_tab", "book": "main", "tab": "Funnelish Competitors", "start": 1, "n": 5000})["rows"]
-    hd = sh[0]
-    listed = {r[0].split()[0].lower(): dict(zip(hd, r)) for r in sh[1:] if r and r[0]}
-    po = Path("data/competitors/proven_other.json")           # other stores of proven shops count as proven (owner's rule)
-    extra = set(json.loads(po.read_text())) if po.exists() else set()
+    sh = rx({"action": "read_tab", "tab": "Funnelish Competitors", "start": 1, "n": 5000})["rows"]
+    listed = listed_rows(sh)
+    core, extra = proven_sets(sh)       # other stores of proven shops count as proven (owner's rule)
+    extra |= core
+    skipped = not_listed()              # checked in an earlier run and left out: not checked again (unless proven)
     todo = [(d, True) for d in proven] + [(d, d in extra) for d in disc if d not in proven]
     buf, n = [], 0
     for D, is_proven in todo:
         prev = state["done"].get(D)
         if prev and not (is_proven and prev.startswith("not listed")) and prev != "not listed: Not Funnelish": continue
         if D in existing or D in OWN or n >= limit: continue
+        if not prev and D in skipped and D not in listed and not is_proven: continue
         n += 1
         t0 = time.time()
         try:
@@ -275,7 +282,7 @@ def main():
         except Exception as e:
             print(f"{D}: failed {str(e)[:100]}", flush=True); state["done"][D] = "error"; continue
         if not P["ads"]:
-            state["done"][D] = "no ads"; print(f"{D}: no ads in Adheart, skipped", flush=True)
+            state["done"][D] = "no ads"; note_not_listed(D, "no ads"); print(f"{D}: no ads in Adheart, skipped", flush=True)
         else:
             found = []
             for t, _, _ in idx.get(D, []):
@@ -309,11 +316,12 @@ def main():
                 buf.append(upd)
                 state["done"][D] = "updated: " + ("; ".join(changes) or "no change")
             elif D not in listed and is_junk(D) and status != "Funnelish confirmed":   # owner: leave random-looking addresses out
-                state["done"][D] = "not listed: random-looking address"
+                state["done"][D] = "not listed: random-looking address"; note_not_listed(D, state["done"][D])
             elif is_proven or status in ("Funnelish confirmed", "Probably Funnelish (can't check)"):
                 buf.append(r); state["done"][D] = status + " / " + r["Active / not active"]
             else:
                 state["done"][D] = "not listed: " + status + (" (v2 rule)" if status == "Not Funnelish" else "")
+                note_not_listed(D, state["done"][D])
             print(f"{D}: {state['done'][D]} ({time.time() - t0:.0f}s)", flush=True)
         if buf:                      # written right away, so a stopped run never loses a finished shop
             print("  sheet:", rx({"action": "comp_write", "rows": buf}), flush=True); buf = []

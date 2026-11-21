@@ -1,5 +1,5 @@
 /**
- * Auto PR receiver (version 2): Apps Script web app bound to the "Product & Creative Research" sheet.
+ * Auto PR receiver (version 9, see VERSION below): Apps Script web app bound to the "Product & Creative Research" sheet.
  * The product research run POSTs here. Every request is JSON with the shared secret:
  *   { "secret": "<AUTO_PR_SECRET>", "action": "...", ... }
  *
