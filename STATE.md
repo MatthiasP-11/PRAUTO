@@ -1,6 +1,6 @@
 # PRAUTO: current state
 
-_Last updated: 2026-11-20. Read this file and `README.md` at the start of every session. Update it at the end of every session and every working day, then commit and push (rule in `README.md`)._
+_Last updated: 2026-11-21. This file on `main` is the current record. Read it and `README.md` at the start of every session. Update it at the end of every session and every working day, then commit, push and merge into `main` (rules in `README.md` and `CLAUDE.md`)._
 
 Two automations live here (see `README.md`): **product research ("Auto PR")** in `product_research/` and the **competitor list ("Funnelish Competitors")** in `competitor_list/`.
 
