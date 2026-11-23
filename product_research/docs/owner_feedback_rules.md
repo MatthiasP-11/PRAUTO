@@ -44,7 +44,7 @@ _Every run reads this file and follows it. Last change: 2026-11-17 (Ad 1 may go 
 24. **Shoes, clothing, bras, insoles and similar are allowed** when the funnel is fully Funnelish (ADV/LIS and/or PP) and has at most 2 variants (rule 17).
 
 ## 6. Used ads and repeats
-25. **Never an ad we already used:** the three research tabs (Creative Source Tracker, Creative research B&H, Prod research B&H), ClickUp's "FB/Spy Advertisement Links" field, and the ads already in "Auto PR" and "Auto PR (test 1)".
+25. **Never an ad we already used:** the three research tabs (Creative Source Tracker, Creative research B&H, Prod research B&H), ClickUp's "FB/Spy Advertisement Links" field, and the ads already in "Auto PR".
 26. **The same product may come back in a later run, but never twice in the same run.** Do not skip shops: any shop may come back with any product.
 
 ## 7. Links and columns
