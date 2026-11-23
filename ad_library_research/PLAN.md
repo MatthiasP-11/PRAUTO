@@ -30,6 +30,8 @@ Why: flow A found too few new winning ads, because it searched AdTruffle and Get
 
 AdTruffle and GetHookd are not used by flow C (they will be removed soon).
 
+**Research order (owner, 23 Nov): Meta Ad Library first, then Adheart.** Meta finds the strong ads and gives their reach (only Meta has reach: Adheart had it for under 3% of ads). Adheart then gives each ad's real landing link and creative, matched by the Meta ad ID (it found them for 148 of 184 candidates, 116 of them taken down by Meta). The public Ad Library page is the fallback for visible ads Adheart doesn't know. Tested 23 Nov on 38 pages: Adheart misses 61 of the 286 ads with 20,000+ reach; most ads only Adheart has are older than 200 days or have no reach.
+
 ## 4. Tiers
 
 The tier is worked out from the list at the start of each run:
