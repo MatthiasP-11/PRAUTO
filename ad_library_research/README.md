@@ -6,8 +6,8 @@ Finds winning products by pulling the ads of the shops on the competitor list (f
 
 | Step | What | State |
 |---|---|---|
-| 1 | Receiver: `competitor_list/comp_receiver.gs` version 3 (results tab, activity log, colour for new shops) | Code written and tested on a fake sheet (23 Nov). **Waits for the owner to publish it.** |
-| 2 | Flow B: "Added on" and "Tier" columns (`competitor_list/tier.py`, `fill_added_tier.py`, hooks in `bulk_competitors.py` and `run_chain.sh`) | Code written; dry run on the live tab: 1,907 "Added on" cells to fill, tiers A 153, B 233, C 189, D 1,332. **Writes after the receiver is published and the owner says go.** |
+| 1 | Receiver: `competitor_list/comp_receiver.gs` version 3 (results tab, activity log, colour for new shops) | Done: published by the owner on 23 Nov; both tabs created (empty). |
+| 2 | Flow B: "Added on" and "Tier" columns (`competitor_list/tier.py`, `fill_added_tier.py`, hooks in `bulk_competitors.py` and `run_chain.sh`) | Done 23 Nov with the owner's go: "Added on" (column C) and "Tier" (column G) filled for all 1,907 rows; tiers A 153, B 233, C 189, D 1,332. |
 | 3 | Page picker | Not started |
 | 4 | Ad puller (builds on `product_research/meta_search.py`) | Not started |
 | 5 | Ad checker (public Ad Library page, Adheart) | Not started |
