@@ -1,4 +1,4 @@
-# Flow C: plan (draft, waiting for the owner's OK)
+# Flow C: Ad Library Research, plan (approved by the owner on 23 Nov 2026)
 
 _Written 2026-11-23 from the owner's decisions in chat that day; open questions answered the same evening (section 9). Nothing in this plan is built yet. Nothing is built and no sheet is changed until the owner approves it. The owner's newest words win._
 
@@ -161,4 +161,4 @@ A schedule and Slack messages come only when the owner decides.
 
 ## 10. Still waiting for
 
-- The owner's OK on this plan as a whole. Then building starts in the order of section 8.
+- Nothing: the owner approved this plan on 23 Nov. Building starts in the order of section 8.

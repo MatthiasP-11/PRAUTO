@@ -1,11 +1,12 @@
 # PRAUTO
 
-PRAUTO is the name of the repo and the project. It holds two automations, called **flow A (Product Research)** and **flow B (Funnelish Competitors)**. The old name "Auto PR" for flow A is no longer used, because it sounded too much like PRAUTO. (The sheet tab is still called "Auto PR", and the script and secrets keep their `auto_pr` / `AUTO_PR_` names until they are renamed together.) Each one has its own folder with its own code, docs and README.
+PRAUTO is the name of the repo and the project. It holds two automations, called **flow A (Product Research)** and **flow B (Funnelish Competitors)**, and a third one being built, **flow C (Ad Library Research)**. The old name "Auto PR" for flow A is no longer used, because it sounded too much like PRAUTO. (The sheet tab is still called "Auto PR", and the script and secrets keep their `auto_pr` / `AUTO_PR_` names until they are renamed together.) Each one has its own folder with its own code, docs and README.
 
 | Folder | Automation | Writes to |
 |---|---|---|
 | [`product_research/`](product_research/) | **Flow A: Product Research**: finds proven competitor funnels and their ads, checks them against the owner's rules and writes rows for approval. The PRD, memo and owner's rules are in `product_research/docs/`. | "Auto PR" tab of the *Product & Creative Research* sheet (`auto_pr_receiver.gs`) |
 | [`competitor_list/`](competitor_list/) | **Flow B: Funnelish Competitors**: builds the list of competitor shops that use Funnelish, with their pages, other stores, proof, niches and status. | "Funnelish Competitors" tab of the competitor spreadsheet (`comp_receiver.gs`) |
+| [`ad_library_research/`](ad_library_research/) | **Flow C: Ad Library Research** (approved 23 Nov, being built): finds winning products by pulling the ads of the shops on the competitor list from the Meta Ad Library (Adheart when needed), checks them against the owner's rules and writes rows for approval. Reads the competitor list, never changes it. Plan: [`ad_library_research/PLAN.md`](ad_library_research/PLAN.md). | "Ad Library Research" and "Activity log" tabs of the competitor spreadsheet (`comp_receiver.gs`, new version needed) |
 
 The two folders share some pieces:
 

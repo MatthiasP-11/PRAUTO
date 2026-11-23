@@ -1,6 +1,6 @@
 # PRAUTO: instructions for Claude sessions
 
-PRAUTO is the repo and project name. It holds two automations: **flow A, "Product Research"** (`product_research/`) and **flow B, "Funnelish Competitors"** (`competitor_list/`). Never call flow A "Auto PR" (too close to PRAUTO); only the sheet tab, `auto_pr_receiver.gs` and the `AUTO_PR_` secrets still carry that name until they are renamed together. `README.md` explains both; each folder has its own README.
+PRAUTO is the repo and project name. It holds two automations: **flow A, "Product Research"** (`product_research/`) and **flow B, "Funnelish Competitors"** (`competitor_list/`), plus **flow C, "Ad Library Research"** (`ad_library_research/`), approved 23 Nov and being built (plan: `ad_library_research/PLAN.md`). Never call flow A "Auto PR" (too close to PRAUTO); only the sheet tab, `auto_pr_receiver.gs` and the `AUTO_PR_` secrets still carry that name until they are renamed together. `README.md` explains both; each folder has its own README.
 
 ## Rules for every session
 
@@ -77,7 +77,7 @@ _Last updated: 2026-11-23 (evening). Update this part at the end of every sessio
 - All cloud dependencies proven (PRD §11), except Afterlib (blocked in the cloud on purpose).
 
 #### Flow C (planned): research from the competitor list ("Ad Library Research")
-- 23 Nov: plan written with the owner, `ad_library_research/PLAN.md`: Meta Ad Library first, Adheart when needed, based on the competitor list; tiers A/B/C/D (A = Funnelish confirmed + proven + active), rechecks after 7/7/14/30 days, test run stops at 10 rows, activity log with run IDs, results tab next to "Funnelish Competitors", rule changes (1, 3, 21, 22 dropped except Ad 1 on Funnelish; 10, 27, 30 changed). Open questions answered 23 Nov (plan section 9). **Waiting for the owner's OK on the whole plan. Nothing built yet.**
+- 23 Nov: plan written with the owner, `ad_library_research/PLAN.md`: Meta Ad Library first, Adheart when needed, based on the competitor list; tiers A/B/C/D (A = Funnelish confirmed + proven + active), rechecks after 7/7/14/30 days, test run stops at 10 rows, activity log with run IDs, results tab next to "Funnelish Competitors", rule changes (1, 3, 21, 22 dropped except Ad 1 on Funnelish; 10, 27, 30 changed). Open questions answered 23 Nov (plan section 9). **Plan approved by the owner on 23 Nov. Nothing built yet; building starts in a new chat.**
 - 23 Nov: `meta_search.py` now includes GB and adds UK reach from Meta's per-country breakdown (checked on 242 ads: no double counting).
 
 #### Flow B: Funnelish Competitors
@@ -133,7 +133,8 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 - [ ] Reach the run target (at least 8, max 10–12 rows per run in the test phase).
 
 #### Flow C (planned)
-- [ ] Owner approves `ad_library_research/PLAN.md` (questions answered 23 Nov). Then build in the order of the plan's section 8.
+- [x] Owner approved `ad_library_research/PLAN.md` (23 Nov).
+- [ ] Build in the order of the plan's section 8. First step: new `comp_receiver.gs` version (tabs "Ad Library Research" and "Activity log", automatic colour for "Added on"); the owner publishes it.
 
 #### Flow B: Funnelish Competitors
 - [ ] **Waits for the owner's go:** next round of `run_chain.sh` ("Found in" now works in a new session through `find_shops`) (one round per go; 1,098 other stores not checked yet), then commit and push `competitor_list/not_listed.jsonl`.
