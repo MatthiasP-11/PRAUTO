@@ -76,8 +76,8 @@ _Last updated: 2026-11-23 (evening). Update this part at the end of every sessio
 - "Auto PR" tab: **18 rows** (ping, 20 Nov).
 - All cloud dependencies proven (PRD §11), except Afterlib (blocked in the cloud on purpose).
 
-#### Flow C (planned): research from the competitor list
-- 23 Nov: plan written with the owner, `ad_library_research/PLAN.md`: Meta Ad Library first, Adheart when needed, based on the competitor list; tiers A/B/C, rechecks after 7/14/30 days, activity log with run IDs, results tab next to "Funnelish Competitors", rule changes (1, 3, 21, 22 dropped except Ad 1 on Funnelish; 10, 27, 30 changed). **Waiting for the owner's OK and the open questions in the plan (section 9). Nothing built yet.**
+#### Flow C (planned): research from the competitor list ("Ad Library Research")
+- 23 Nov: plan written with the owner, `ad_library_research/PLAN.md`: Meta Ad Library first, Adheart when needed, based on the competitor list; tiers A/B/C/D (A = Funnelish confirmed + proven + active), rechecks after 7/7/14/30 days, test run stops at 10 rows, activity log with run IDs, results tab next to "Funnelish Competitors", rule changes (1, 3, 21, 22 dropped except Ad 1 on Funnelish; 10, 27, 30 changed). Open questions answered 23 Nov (plan section 9). **Waiting for the owner's OK on the whole plan. Nothing built yet.**
 - 23 Nov: `meta_search.py` now includes GB and adds UK reach from Meta's per-country breakdown (checked on 242 ads: no double counting).
 
 #### Flow B: Funnelish Competitors
@@ -133,7 +133,7 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 - [ ] Reach the run target (at least 8, max 10–12 rows per run in the test phase).
 
 #### Flow C (planned)
-- [ ] Owner approves `ad_library_research/PLAN.md` and answers its open questions (name, "Added on" for old rows, tier A order, run limit). Then build in the order of the plan's section 8.
+- [ ] Owner approves `ad_library_research/PLAN.md` (questions answered 23 Nov). Then build in the order of the plan's section 8.
 
 #### Flow B: Funnelish Competitors
 - [ ] **Waits for the owner's go:** next round of `run_chain.sh` ("Found in" now works in a new session through `find_shops`) (one round per go; 1,098 other stores not checked yet), then commit and push `competitor_list/not_listed.jsonl`.

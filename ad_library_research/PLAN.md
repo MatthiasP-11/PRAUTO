@@ -1,8 +1,8 @@
 # Flow C: plan (draft, waiting for the owner's OK)
 
-_Written 2026-11-23 from the owner's decisions in chat that day. Nothing in this plan is built yet. Nothing is built and no sheet is changed until the owner approves it. The owner's newest words win._
+_Written 2026-11-23 from the owner's decisions in chat that day; open questions answered the same evening (section 9). Nothing in this plan is built yet. Nothing is built and no sheet is changed until the owner approves it. The owner's newest words win._
 
-Working name of the folder: `ad_library_research/`. The flow's name is the owner's call (see "Open questions").
+Name (owner, 23 Nov): **flow C, "Ad Library Research"**. Folder `ad_library_research/`. Tabs: **"Ad Library Research"** (results) and **"Activity log"**.
 
 ## 1. What flow C does
 
@@ -34,18 +34,19 @@ AdTruffle and GetHookd are not used by flow C (they will be removed soon).
 
 The tier is worked out from the list at the start of each run:
 
-- **A** = Proven competitor and Active.
-- **B** = Active, Funnelish confirmed or Probably Funnelish, not proven.
-- **C** = everything else.
+- **A** = Funnelish confirmed, Proven competitor and Active (the first tier, owner 23 Nov).
+- **B** = Proven competitor and Active, but not Funnelish confirmed.
+- **C** = Active, Funnelish confirmed or Probably Funnelish, not proven.
+- **D** = everything else.
 
-Today (23 Nov): **A 386 shops** (153 Funnelish confirmed, 233 proven but not Funnelish), **B 189**, **C 1,332**. A proven shop that isn't Funnelish can't give Ad 1 (rule 1), but its ads can still serve as fillers.
+Today (23 Nov): **A 153 shops**, **B 233**, **C 189**, **D 1,332**. A shop that isn't Funnelish can't give Ad 1 (rule 1), but its ads can still serve as fillers.
 
 The owner's decision was to show the tiers in the competitor list. Because flow C never writes to that tab, the **Tier column is written by flow B** (see section 6).
 
 ## 5. One run, step by step
 
 1. **Run ID.** Each run gets an ID, for example `C-2026-11-24-1`.
-2. **Pick the pages.** Read the list and the activity log. A page is due when it was never checked, or its last check was at least **7 days ago (tier A), 14 days (tier B) or 30 days (tier C)**. Order: tier A first, then B, then C. Until every A and B page has been checked once, no C page is checked. A run that stops halfway carries on from the log next time. A run can be aimed at one category through "Main niches" (for example only winter products).
+2. **Pick the pages.** Read the list and the activity log. A page is due when it was never checked, or its last check was at least **7 days ago (tiers A and B), 14 days (tier C) or 30 days (tier D)**. Order: A, then B, then C, then D. Until every A, B and C page has been checked once, no D page is checked. A run that stops halfway carries on from the log next time. A run can be aimed at one category through "Main niches" (for example only winter products).
 3. **Pull the ads** from the Meta Ad Library, 10 pages per lookup, with the existing speed control (`meta_search.py`) so Meta's hourly limit is never hit. First check of a page: the last 200 days. Later checks: only ads that ran since the last check.
 4. **Find Ad 1 candidates:** at least 8 days running, at least 20,000 reach, at least 1,000 reach per day, in one of our countries (rules 2 and 5).
 5. **Open each candidate** on the public Ad Library page: available or not, creative, landing link (Adheart if Meta doesn't show it). Ad 1 must land on a Funnelish page (rule 1).
@@ -57,17 +58,17 @@ The owner's decision was to show the tiers in the competitor list. Because flow 
 11. **Write each row** to the results tab as soon as it is done, and **write each page** to the activity log as soon as it is checked, so a stopped run loses nothing.
 12. **Short summary** for the owner: pages checked per tier, ads pulled, rows written, what dropped out and why.
 
-Run size during the test phase: at least 8 rows, at most 10–12 (rule 35).
+Run size: **the test run stops at 10 rows** (owner, 23 Nov). Later runs: at least 8, at most 10–12 (rule 35).
 
 ## 6. Sheet changes (all in the "Funnelish Competitors" spreadsheet)
 
-**New tab: results** (next to "Funnelish Competitors"). Same columns as the "Auto PR" tab (Run date, Approved, Feedback, Kind, Market(s), SKU, Product name, Category, Products image link, Image, Proven competitor, Competitor domain, Original country, Competitor price, ADV/LIS link, PP link, Ad 1–6 each with "active since" and "reach", Why it passed, Match note, Run ID, Row key), plus **Tier**. Tick box, green colour and dropdowns as in "Auto PR".
+**New tab "Ad Library Research"** (next to "Funnelish Competitors"). **Same layout as the "Auto PR" tab** in the Product & Creative Research spreadsheet (owner, 23 Nov): same columns (Run date, Approved, Feedback, Kind, Market(s), SKU, Product name, Category, Products image link, Image, Proven competitor, Competitor domain, Original country, Competitor price, ADV/LIS link, PP link, Ad 1–6 each with "active since" and "reach", Why it passed, Match note, Run ID, Row key), plus **Tier**. Tick box, green colour and dropdowns as in "Auto PR".
 
-**New tab: activity log.** One line per page checked: Run ID, date, shop domain, Facebook page ID, tier, ads pulled, Ad 1 candidates, rows written, result note, next check due.
+**New tab "Activity log".** One line per page checked: Run ID, date, shop domain, Facebook page ID, tier, ads pulled, Ad 1 candidates, rows written, result note, next check due.
 
 **Competitor list tab, written by flow B (not by flow C):**
-- **Added on**: the date a shop first came into the list; never changes. Rows added in the last 7 days get a light colour automatically, based on that date.
-- **Tier**: A, B or C, by the rule in section 4, updated whenever flow B updates a row.
+- **Added on**: the date a shop first came into the list; never changes. For the 1,907 rows already in the list it is filled with their "Checked on" date (owner, 23 Nov). Rows added in the last 7 days get a light colour automatically, based on that date.
+- **Tier**: A, B, C or D, by the rule in section 4, updated whenever flow B updates a row.
 
 **Receiver:** `comp_receiver.gs` today writes only to the "Funnelish Competitors" tab. It needs a new version that can set up and write the two new tabs and set the automatic colour. The owner publishes it (short steps will be given).
 
@@ -147,13 +148,17 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 6. **Funnel checker:** Funnelish proof, price, variants, picture.
 7. **Judged step** (Claude, following section 7): product rules, used ads, relaunch or new, fillers, row building.
 8. **Writer and summary:** rows and log written as they are done; a short summary at the end.
-9. **Test run** with a small number of tier A pages, rows shown to the owner before any full run.
+9. **Test run:** tier A pages first, stops at 10 rows; the rows are shown to the owner before any further run.
 
 A schedule and Slack messages come only when the owner decides.
 
-## 9. Open questions for the owner
+## 9. Answers to the open questions (owner, 23 Nov)
 
-1. **Name** of flow C, of its folder and of the two new tabs. Suggestion: "Ad Library Research", tabs "Ad Library Research" and "Activity log".
-2. **"Added on" for the 1,907 rows already in the list:** leave it empty, or fill it with the date in "Checked on"?
-3. **Tier A is large** (386 shops, about 4,350 Facebook pages). Should a run start with the 153 Funnelish confirmed shops of tier A, because only they can give Ad 1, and check the 233 proven but not Funnelish shops later or only for fillers?
-4. **Limit per run:** how many pages a run checks at most (for example 300 pages, then stop and continue next run), or until it has 10–12 rows?
+1. **Name:** flow C is "Ad Library Research"; tabs "Ad Library Research" (same layout as "Auto PR") and "Activity log".
+2. **"Added on" for existing rows:** their "Checked on" date.
+3. **Tiers:** a new first tier for shops that are Funnelish confirmed, proven and active (now A to D, section 4).
+4. **Run limit:** the test run stops at 10 rows.
+
+## 10. Still waiting for
+
+- The owner's OK on this plan as a whole. Then building starts in the order of section 8.
