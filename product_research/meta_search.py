@@ -21,7 +21,7 @@ Modes (searches run in this order of value when combined in one plan file):
   python3 meta_search.py plan   <out_dir> plan.json                    {"pages":[...], "terms":[...], "fillers":[...]}
   python3 meta_search.py resolve <out_dir> "<domain>[=Page name|Page name]" ...   find the Facebook pages that advertise a shop
                                                                        (saved in data/meta_pages.json)
-Options: --countries FR,BE,... (default our 11 EU countries; GB is not in Meta's EU data)
+Options: --countries FR,BE,... (default our 10 countries with reach data: 9 EU countries plus GB; CH has none)
          --since YYYY-MM-DD (default: 200 days ago) --min-reach 12000 --min-per-day 650 --max-pages 20
 Writes <out_dir>/meta_ads.jsonl (ads passing the reach rules) and <out_dir>/meta_report.json
 (lookups, highest usage %, seconds paused).
@@ -30,8 +30,8 @@ import datetime as dt, json, os, sys, time, urllib.error, urllib.parse, urllib.r
 from pathlib import Path
 
 API = "https://graph.facebook.com/v21.0/ads_archive"
-COUNTRIES = "FR,BE,NL,DE,DK,SE,FI,AT,IE"
-FIELDS = ("id,page_id,page_name,ad_delivery_start_time,ad_delivery_stop_time,eu_total_reach,"
+COUNTRIES = "FR,BE,NL,DE,DK,SE,FI,AT,IE,GB"
+FIELDS = ("id,page_id,page_name,ad_delivery_start_time,ad_delivery_stop_time,eu_total_reach,age_country_gender_reach_breakdown,"
           "ad_creative_link_captions,ad_creative_bodies,ad_creative_link_titles,languages")
 SLOW_AT, PAUSE_AT = 80, 85
 CACHE = Path("data/meta_cache.jsonl")
@@ -110,6 +110,14 @@ def load_cache():
     return c
 
 
+def total_reach(a):
+    """EU reach plus UK reach. Meta's eu_total_reach leaves the UK out (and is empty for UK-only ads);
+    the UK number is the sum of the GB part of the age/gender breakdown."""
+    gb = sum(v for c in a.get("age_country_gender_reach_breakdown") or [] if c.get("country") == "GB"
+             for g in c.get("age_gender_breakdowns") or [] for k, v in g.items() if k != "age_range")
+    return (a.get("eu_total_reach") or 0) + gb
+
+
 def run_query(base, key, opt, cache, state, keep):
     """Page through one query. Running ads are always fetched again (their reach keeps growing);
     stopped ads are only asked for if they started after what we saw last time (minus a week)."""
@@ -137,11 +145,11 @@ def run_query(base, key, opt, cache, state, keep):
         if key not in a.get("_queries", []):
             continue
         start = a["ad_delivery_start_time"][:10]
-        reach = a.get("eu_total_reach") or 0
+        reach = total_reach(a)
         stop = (a.get("ad_delivery_stop_time") or today.isoformat())[:10]
         days = max((dt.date.fromisoformat(stop) - dt.date.fromisoformat(start)).days, 1)
         if start >= opt["since"] and reach >= opt["min_reach"] and reach / days >= opt["min_per_day"]:
-            keep[a["id"]] = dict(a, _days=days, _per_day=reach // days, _query=key)
+            keep[a["id"]] = dict(a, _reach=reach, _days=days, _per_day=reach // days, _query=key)
 
 
 def main():
@@ -209,7 +217,7 @@ def save(cache, state, keep, out):
             f.write(json.dumps(a, ensure_ascii=False) + "\n")
     STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False))
     with (out / "meta_ads.jsonl").open("w") as f:
-        for a in sorted(keep.values(), key=lambda a: -(a.get("eu_total_reach") or 0)):
+        for a in sorted(keep.values(), key=lambda a: -a.get("_reach", 0)):
             f.write(json.dumps(a, ensure_ascii=False) + "\n")
 
 
