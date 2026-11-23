@@ -12,7 +12,7 @@ Two automations live here (see `README.md`): **flow A, "Product Research"** in `
 - Memo (Checkpoint 1) and PRD written (`product_research/docs/`). PRD status: **Draft, waiting for the owner's approval**.
 - Owner's rule list agreed point by point, last update 16–17 Nov (`docs/owner_feedback_rules.md`).
 - Working code: `catalogue.py` (ClickUp, ~2,091 tasks), `sweep.py` (AdTruffle), `gethookd_sweep.py` (GetHookd), `meta_search.py` (Meta Ad Library API with usage pacing), `keys.py`.
-- Sheet receiver `auto_pr_receiver.gs` **version 9** is live (actions: ping, append, rows, update, set_ads, set_fields, setup, used_ads, inspect, tabs, …).
+- Sheet receiver `auto_pr_receiver.gs` **version 10** is live (23 Nov: `find_shops` added) (actions: ping, append, rows, update, set_ads, set_fields, setup, used_ads, inspect, tabs, …).
 - Test run 1 (12 Nov, 47 rows) kept in tab "Auto PR (test 1)" with feedback. Run 2026-11-13-a and later fixes delivered.
 - "Auto PR" tab: **18 rows** (ping, 20 Nov).
 - All cloud dependencies proven (PRD §11), except Afterlib (blocked in the cloud on purpose).
@@ -24,7 +24,7 @@ Two automations live here (see `README.md`): **flow A, "Product Research"** in `
 - Chain runner `run_chain.sh`: follows "Other stores" one round per run (owner's go needed for each round), restartable from the sheet (rc rounds).
 - Junk filter (`junk.py`): throwaway/redirect/tracker domains and clickbank.net stay out. 20 Nov: the owner removed 151 random-looking rows + clickbank.net (none had owner notes; only 2 were active, owner: not relevant). They are in `not_listed.jsonl`. teethcaredirect.com was removed by mistake and put back (row 1907).
 - 23 Nov: owner's rules written into `CLAUDE.md`.
-- 23 Nov: "Found in" without copying tabs: new receiver step `find_shops` (version 10, waiting to be published) and `competitor_list/found_in.py`. Live check of the tab names in "Found in": Adheart 1,900, Prod research B&H 369, Tracker: Creative Source Tracker 349, Proven Competitors 95, and smaller tabs. The tabs "Auto PR (test 1)" and the old "Funnelish Competitors" backup no longer exist in the Product & Creative Research spreadsheet.
+- 23 Nov: "Found in" without copying tabs: new receiver step `find_shops` (version 10, live) and `competitor_list/found_in.py`. Live check of the tab names in "Found in": Adheart 1,900, Prod research B&H 369, Tracker: Creative Source Tracker 349, Proven Competitors 95, and smaller tabs. Owner published version 10 the same day. Test: the new way (`find_shops`) and the old copy gave exactly the same tabs for all 268 shops tested (150 random + 118 where the column and the copy differ); 0 missed. About 3 s per shop. The old copy took about 21 min after the owner deleted the empty rows of "Prod research B&H" (now 3,999 rows). `find_shops` is the main way from now on. The tabs "Auto PR (test 1)" and the old "Funnelish Competitors" backup no longer exist in the Product & Creative Research spreadsheet.
 - **"Found in" is filled** for 1,905 of the 1,907 rows (checked 20 Nov). The two empty ones are elverrashop.com and calira-shop.com, which the owner added by hand on 18 Nov without a full check. A recheck never removes items from "Found in". It only adds new ones. In a new session, a newly found shop gets "Adheart" only, not the research-tab names, because the copies of the research tabs (`data/competitors/sheets/`) are gone. `dump_sheets.py` (20 Nov) makes them again but is far too slow: "Prod research B&H" (~52,000 rows) copies at ~2,000 rows per 6–7 min, so 3+ hours, and Google cut the connection. It is not run automatically.
 - `rx.py` receiver helper now in the repo (no longer in a scratch folder). Rechecks no longer repeat items in list columns.
 - 20 Nov: repo split into `product_research/` and `competitor_list/`.
@@ -71,7 +71,7 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 - [ ] Reach the run target (at least 8, max 10–12 rows per run in the test phase).
 
 ### Flow B: Funnelish Competitors
-- [ ] **Owner publishes version 10 of `auto_pr_receiver.gs`** (owner chose option (a) on 23 Nov). The new step `find_shops` finds which research tabs mention a shop, for "Found in". Code is ready (`competitor_list/found_in.py`, used by `bulk_competitors.py`). After publishing: test it against the "Found in" of existing rows, then the next round can run. Until then `bulk_competitors.py` stops with a message instead of writing new shops with "Adheart" only.
+- [ ] **Waits for the owner's OK:** add the missing research tabs to "Found in" of **116 rows** (only adds; found by the test on 23 Nov, list in this session's report). 3 rows (10 getnuvie.com, 350 purepawlabs.com, 577 funnelish.com) have "Meta_ad_keywords_V2" that the tab no longer mentions: kept, nothing is removed.
 - [ ] **Waits for the owner's go:** next round of `run_chain.sh` (one round per go; 1,098 other stores not checked yet), then commit and push `competitor_list/not_listed.jsonl`.
 - [ ] Keep rechecking status / activity of the 1,907 shops on a schedule (no schedule yet).
 - [ ] Remove the one-off scripts once no longer needed (`fix_recheck.py`, old `run_r2*.sh` / `resume_round2.sh`), owner's call.
