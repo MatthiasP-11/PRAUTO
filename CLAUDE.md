@@ -139,9 +139,11 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 - [x] Owner published `comp_receiver.gs` version 3; tabs created; "Added on" and "Tier" filled (23 Nov).
 - [x] Build step 3, page picker `ad_library_research/pick_pages.py` (23 Nov, reads only; owner's decisions in PLAN.md section 5, step 2).
 - [x] Build step 4, ad puller `ad_library_research/pull_ads.py` (23 Nov; test on 6 tier A shops, see the folder README).
-- [ ] **Owner decides:** may ads taken down by Meta be Ad 1 (152 of the 184 candidates of the first 6 shops)?
-- [ ] Build steps 5–9 (ad checker next). For the test run the judged step (step 7) is done by Claude in the session, like flow A's test run 1.
-- [ ] Ask the owner: 12 rows have Adheart's "ecomm, nutra, novel" in "Main niches" (against the rule) and 381 rows have it empty; refill them with `niche.py`? (Corrected count 23 Nov: 381 empty + 58 with Adheart words = 439 rows; about 1–1.5 hours.)
+- [x] Owner decided 23 Nov: ads taken down by Meta may be Ad 1, through Adheart (PLAN.md rules 7 and 27).
+- [x] Build step 5, ad checker `ad_library_research/check_ads.py` (23 Nov). Real landing links always from Adheart by Meta ad ID, never the display link (owner).
+- [ ] Owner gives an example Adheart ad link (web address format for the row's Ad link).
+- [ ] Build steps 6–9 (funnel checker next). For the test run the judged step (step 7) is done by Claude in the session, like flow A's test run 1.
+- [ ] Ask the owner: 12 rows have Adheart's "ecomm, nutra, novel" in "Main niches" (against the rule) and 381 rows have it empty; Owner said 23 Nov: let it run. `competitor_list/refill_niches.py` works out a proposal for **455 rows** (empty or with Adheart words) into `data/competitors/niche_proposal.json` (saved after every shop; restart continues), writes nothing. About 1 shop per minute (~7–8 hours). Show the owner the list, then `--write` only after their OK.
 - [ ] **Ask the owner** when the first pages are still empty after their 90-day check (no ads in 30 + 90 days): should such pages be skipped from then on? Not before. The Python package `playwright` is missing in a fresh cloud session (needed by steps 5–6 and by `competitor_list/meta_status.py`); Chromium itself is at `/opt/pw-browsers/chromium`.
 
 #### Flow B: Funnelish Competitors

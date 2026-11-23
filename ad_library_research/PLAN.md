@@ -90,7 +90,7 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 - **4.** Ad 1 is the winning ad, and the funnel in the row is always Ad 1's funnel.
 - **5.** Ad 1: at least 8 days running, at least 20,000 reach, at least 1,000 reach per day.
 - **6.** If Ad 1's funnel page is offline, switch to the competitor with the next-best winning ad for the same product whose Funnelish page still works.
-- **7.** Ads don't have to be live; a strong stopped ad still proves the funnel.
+- **7.** Ads don't have to be live; a strong stopped ad still proves the funnel. **An ad taken down by Meta may also be Ad 1, through Adheart** (owner, 23 Nov): Meta's API still gives its dates, reach and countries; Adheart gives its creative and real landing link.
 
 **The other ads in the row**
 - **8.** At least 5, at most 6 ads, each with "active since" (days) and reach.
@@ -125,7 +125,7 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 - **26.** A product may come back in a later run, never twice in one run.
 
 **Links and columns**
-- **27. (changed)** If the ad is still **available** in the Meta Ad Library (live or stopped, and the creative still shows when the link is opened), use the Meta Ad Library link. If not, use another tool we have at that moment: **Adheart**.
+- **27. (changed)** If the ad is still **available** in the Meta Ad Library (live or stopped, and the creative still shows when the link is opened), use the Meta Ad Library link. If not, use another tool we have at that moment: **Adheart**. Ads taken down by Meta are never available (the public page shows only a removal notice), so they always get the Adheart link. The real landing link always comes from Adheart (matched by the Meta ad ID), or the public page when Adheart has no record; never from the display link (owner, 23 Nov).
 - **28.** PP link is the order page; ADV/LIS link is the advertorial or listicle (empty if none).
 - **29, 38.** Products image link: a real product picture, looked at before adding.
 - **30. (changed)** Proven competitor: taken from the competitor list's **"Proven competitor" column**.
