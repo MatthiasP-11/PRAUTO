@@ -490,5 +490,191 @@
 "old": "nutra, ecomm",
 "new": "Digestion (gut / bloating)",
 "ads": 172
+},
+{
+"shop": "temu.com",
+"old": "ecomm, novel, nutra",
+"new": "",
+"ads": 5000
+},
+{
+"shop": "ravism.com",
+"old": "ecomm, nutra, novel",
+"new": "Joints & pain (joints, knees), Eyes / vision",
+"ads": 2335
+},
+{
+"shop": "healthytil.com",
+"old": "novel, nutra, ecomm",
+"new": "Joints & pain (pain relief), Digestion (gut / bloating), Feet & nails (nail fungus)",
+"ads": 392
+},
+{
+"shop": "zeravelle.com",
+"old": "",
+"new": "",
+"ads": 109
+},
+{
+"shop": "morgeskin-uk.com",
+"old": "ecomm, nutra, novel",
+"new": "Joints & pain",
+"ads": 1170
+},
+{
+"shop": "shop-morgeskin.com",
+"old": "ecomm, novel",
+"new": "Skin care (wrinkles, eye bags, pigment / spots)",
+"ads": 612
+},
+{
+"shop": "nuvieskin.shop",
+"old": "",
+"new": "",
+"ads": 13
+},
+{
+"shop": "forumdergesundheit.com",
+"old": "nutra, edu",
+"new": "Weight loss, Hair (hair loss / growth)",
+"ads": 139
+},
+{
+"shop": "ketoboost-original.com",
+"old": "nutra",
+"new": "Weight loss",
+"ads": 122
+},
+{
+"shop": "hofer-berlin.com",
+"old": "ecomm",
+"new": "",
+"ads": 53
+},
+{
+"shop": "dk-morgeskin.com",
+"old": "",
+"new": "",
+"ads": 88
+},
+{
+"shop": "somnia-fr.com",
+"old": "",
+"new": "",
+"ads": 33
+},
+{
+"shop": "daily-med.online",
+"old": "nutra, novel, ecomm",
+"new": "Digestion (gut / bloating)",
+"ads": 184
+},
+{
+"shop": "schlangen-salbe.de",
+"old": "",
+"new": "Skin care (wrinkles, anti-aging)",
+"ads": 34
+},
+{
+"shop": "aveny-boutique.com",
+"old": "dating, novel, ecomm",
+"new": "",
+"ads": 85
+},
+{
+"shop": "produkt-check.online",
+"old": "",
+"new": "Hair (hair loss / growth), Weight loss",
+"ads": 81
+},
+{
+"shop": "zavelle-boutique.com",
+"old": "",
+"new": "",
+"ads": 13
+},
+{
+"shop": "loenora.com",
+"old": "ecomm, nutra, novel",
+"new": "Pets",
+"ads": 2498
+},
+{
+"shop": "modehaus-strauss.de",
+"old": "ecomm",
+"new": "Hair (hair loss / growth)",
+"ads": 699
+},
+{
+"shop": "forceskin.de",
+"old": "ecomm, nutra",
+"new": "Skin care (wrinkles, anti-aging, eye bags)",
+"ads": 356
+},
+{
+"shop": "rubelena.com",
+"old": "nutra, ecomm, novel",
+"new": "Skin care (anti-aging, acne / skin issues, pigment / spots), Joints & pain (joints, nerve pain), Dental (teeth / gums)",
+"ads": 3038
+},
+{
+"shop": "myvitalcure.com",
+"old": "ecomm, nutra",
+"new": "Digestion (gut / bloating), Joints & pain (pain relief)",
+"ads": 98
+},
+{
+"shop": "buhlex.com",
+"old": "novel, nutra, ecomm",
+"new": "Joints & pain (joints, nerve pain), Home & gadgets (home / gadgets)",
+"ads": 3000
+},
+{
+"shop": "kasztans.com",
+"old": "ecomm, nutra, edu",
+"new": "Pets, Feet & nails",
+"ads": 2829
+},
+{
+"shop": "lasceltaintelligente.it",
+"old": "nutra, novel, ecomm",
+"new": "Skin care (anti-aging, wrinkles), Men's health (prostate), Eyes / vision",
+"ads": 1697
+},
+{
+"shop": "lunocare.com",
+"old": "",
+"new": "",
+"ads": 125
+},
+{
+"shop": "vollstern.de",
+"old": "ecomm, nutra, edu",
+"new": "Home & gadgets (home / gadgets), Joints & pain, Skin care (anti-aging, eye bags, wrinkles)",
+"ads": 5000
+},
+{
+"shop": "braivya.com",
+"old": "",
+"new": "",
+"ads": 12
+},
+{
+"shop": "miselorablog.com",
+"old": "",
+"new": "",
+"ads": 1000
+},
+{
+"shop": "lorantia.com",
+"old": "",
+"new": "",
+"ads": 279
+},
+{
+"shop": "garyfx.com",
+"old": "",
+"new": "",
+"ads": 23
 }
 ]
