@@ -1,0 +1,69 @@
+"""Flow C, build step 8: writes a run's finished rows and its activity-log lines to the sheet (PLAN.md section 5,
+steps 11-12), through comp_receiver.gs (version 3).
+
+Input, in data/ad_library/<run id>/:
+  rows.json   the judged rows: a list of {<"Ad Library Research" column>: value, ..., "ads": [{link, active_since,
+              reach}, ...]} (best ad first; at most 6). "Row key" is required; a row whose key is already in the tab
+              is skipped by the receiver, so a resend is safe.
+  pages.json  one line per page checked (made by pull_ads.py). "Rows written" is filled in here per shop.
+
+Dry run by default: shows what would be written and writes nothing. --write sends the rows (alr_append) and the
+log lines (log_append; a line with the same Run ID and page ID is never added twice).
+    python3 ad_library_research/write_rows.py --run-id C-2026-11-24-1 [--write] [--rows-only | --log-only]
+"""
+import json, sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "competitor_list"))
+from rx import rx                                      # noqa: E402
+
+N_ADS = 6
+
+
+def sheet_row(r):
+    out = {k: v for k, v in r.items() if k != "ads" and not k.startswith("_")}
+    for i, ad in enumerate((r.get("ads") or [])[:N_ADS], 1):
+        out[f"Ad {i}"] = ad.get("link", "")
+        out[f"Ad {i}: active since"] = ad.get("active_since", "")
+        out[f"Ad {i}: reach"] = round(ad["reach"] / 1000) if ad.get("reach") else ""   # the tab shows reach in k
+    return out
+
+
+def main():
+    a = sys.argv[1:]
+    run_id = a[a.index("--run-id") + 1] if "--run-id" in a else sys.exit(__doc__)
+    write = "--write" in a
+    d = ROOT / "data" / "ad_library" / run_id
+    rows = json.loads((d / "rows.json").read_text()) if (d / "rows.json").exists() else []
+    pages = json.loads((d / "pages.json").read_text()) if (d / "pages.json").exists() else []
+    missing = [i for i, r in enumerate(rows, 1) if not r.get("Row key")]
+    if missing:
+        sys.exit(f"rows without a Row key: {missing}")
+    keys = Counter(r["Row key"] for r in rows)
+    if any(v > 1 for v in keys.values()):
+        sys.exit(f"Row key used twice: {[k for k, v in keys.items() if v > 1]}")
+    per_shop = Counter(r.get("Competitor domain", "") for r in rows)
+    for p in pages:                                    # rows written for this shop, on the shop's first page only
+        p["Rows written"] = per_shop.pop(p["Shop domain"], 0) if p["Shop domain"] in per_shop else 0
+    print(f"{run_id}: {len(rows)} rows, {len(pages)} log lines")
+    for i, r in enumerate(rows, 1):
+        ads = r.get("ads") or []
+        print(f"  {i:2}. {r.get('Product name', '?')} | {r.get('Competitor domain', '?')} | {r.get('Kind', '?')} "
+              f"{r.get('Market(s)', '')} | {r.get('Competitor price', '')} | {len(ads)} ads, Ad 1 "
+              f"{ads[0].get('active_since', '?') if ads else '?'} days / {ads[0].get('reach', 0) if ads else 0:,} reach")
+    if not write:
+        print("dry run: nothing written (add --write)")
+        return
+    if "--log-only" not in a and rows:
+        res = rx({"action": "alr_append", "run_id": run_id, "rows": [sheet_row(r) for r in rows]})
+        print("rows:", {k: res.get(k) for k in ("appended", "skipped", "first_row")})
+    if "--rows-only" not in a and pages:
+        for i in range(0, len(pages), 200):
+            res = rx({"action": "log_append", "rows": pages[i:i + 200]})
+            print("log:", {k: res.get(k) for k in ("appended", "skipped", "rows")})
+
+
+if __name__ == "__main__":
+    main()

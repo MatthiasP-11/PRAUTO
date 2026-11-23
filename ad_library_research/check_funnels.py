@@ -13,7 +13,7 @@ For every funnel (real landing link from check_ads.py, data/ad_library/<run id>/
   - Quiz (rule 18): "quiz" in the address, or many answer buttons before any price.
   - Product picture (rule 29): the order page's share picture (og:image), else its largest picture.
 Writes data/ad_library/<run id>/funnels.jsonl. Writes nothing to the sheet. Run from the repo root:
-    python3 ad_library_research/check_funnels.py --run-id C-2026-11-24-1
+    python3 ad_library_research/check_funnels.py --run-id C-2026-11-24-1 [--all]   (--all: also the fillers' funnels)
 """
 import asyncio, json, re, sys, urllib.error, urllib.request
 from collections import Counter
@@ -31,7 +31,7 @@ CTA = ("a[href*='next-step'], a:has-text('order'), a:has-text('commander'), a:ha
        "a:has-text('bestellen'), a:has-text('kaufen'), a:has-text('Angebot'), a:has-text('bestel'), a:has-text('beställ'), "
        "a:has-text('bestil'), a:has-text('tilaa'), a:has-text('availability'), a:has-text('claim'), a:has-text('shop now'), "
        "a:has-text('verfügbar'), a:has-text('beschikbaar'), a:has-text('rabatt'), a:has-text('korting'), button:has-text('order')")
-ARTICLE = re.compile(r"/(adv|advertorial|article|art|blog|listicle|pre|presell|lp-adv)(/|$|[-_])", re.I)
+ARTICLE = re.compile(r"/(adv|advertorial|article|art|blog|listicle|pre|presell|lp-adv|ontdek-nu|entdecken|decouvrir|découvrir|discover|lees-meer|mehr-erfahren)(/|$|[-_])", re.I)
 CUR = {"€": "EUR", "eur": "EUR", "chf": "CHF", "£": "GBP", "gbp": "GBP", "kr": "kr", "kr.": "kr", "sek": "SEK", "dkk": "DKK", "nok": "NOK"}
 
 
@@ -150,7 +150,7 @@ def main():
     run_id = a[a.index("--run-id") + 1] if "--run-id" in a else sys.exit(__doc__)
     d = ROOT / "data" / "ad_library" / run_id
     kept = [json.loads(l) for l in open(d / "checked.jsonl")]
-    kept = [k for k in kept if not k.get("drop")]
+    kept = [k for k in kept if not k.get("drop") and (k.get("candidate") or "--all" in a)]   # Ad 1 funnels only, unless --all
     ads = Counter(k["landing"].split("?")[0].split("#")[0].rstrip("/") for k in kept)
     print(f"{run_id}: {len(ads)} funnels from {len(kept)} ads", flush=True)
     res = asyncio.run(run(list(ads)))

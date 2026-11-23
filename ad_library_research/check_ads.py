@@ -115,7 +115,9 @@ def main():
                  in_adheart=bool(h), adheart_id=(h or {}).get("advertisementId", ""),
                  format=((h or {}).get("content") or {}).get("displayFormat", ""),
                  creative_preview=(media[0].get("previewUri") if media else ""),
-                 adheart_status=((h or {}).get("activity") or {}).get("status", ""))
+                 adheart_status=((h or {}).get("activity") or {}).get("status", ""),
+                 # copies of one creative share a group in Adheart ("this creative in 4 ads"): count once (rule 13)
+                 creative_group=str(((h or {}).get("collation") or {}).get("id") or (media[0].get("originalRef") if media else "") or x["ad_id"]))
         if not row_link:
             r["drop"] = "taken down by Meta and not in Adheart"
         elif not landing:
