@@ -19,7 +19,8 @@ from adheart import shop_ads
 from niche import niches
 from bulk_competitors import product_name, link, root, host_of
 
-OUT = Path(__file__).resolve().parent / "niche_proposal.json"   # in the repo: pushed regularly, survives a wiped computer
+REPO = Path(__file__).resolve().parent / "niche_proposal.json"   # in the repo: push_niches.sh copies the work file here
+OUT = Path("data/competitors/niche_proposal.json")                 # work file, saved after every shop (not committed)
 BAD = re.compile(r"\b(ecomm|nutra|novel)\b", re.I)
 
 
@@ -35,7 +36,7 @@ def one(item):
 
 def main():
     if "--write" in sys.argv:
-        prop = json.loads(OUT.read_text())
+        prop = json.loads((OUT if OUT.exists() else REPO).read_text())
         rows = [{"Shop domain": p["shop"], "Main niches": p["new"]} for p in prop if p["new"] and p["new"] != p["old"]]
         for i in range(0, len(rows), 50):
             print(rx({"action": "comp_write", "rows": rows[i:i + 50]}), flush=True)
@@ -44,7 +45,8 @@ def main():
     L = listed(read_rows())
     todo = [(d, r.get("Main niches") or "") for d, r in L.items()
             if not (r.get("Main niches") or "").strip() or BAD.search(r.get("Main niches") or "")]
-    done = {p["shop"]: p for p in json.loads(OUT.read_text())} if OUT.exists() else {}
+    src = OUT if OUT.exists() and (not REPO.exists() or OUT.stat().st_size >= REPO.stat().st_size) else REPO
+    done = {p["shop"]: p for p in json.loads(src.read_text())} if src.exists() else {}   # a new session carries on from the repo
     todo = [t for t in todo if t[0] not in done or done[t[0]].get("error")]
     print(len(todo), "rows to work out", flush=True)
     OUT.parent.mkdir(parents=True, exist_ok=True)
