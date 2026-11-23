@@ -12,7 +12,7 @@ Run every command from the repo root: the scripts read and write the shared `dat
 - **Proven competitors:** the domains in `product_research/docs/winning_funnels_seed.csv`, every shop the sheet marks "Proven competitor", and the "Other stores" of those, several links deep.
 - **Shops checked and left out of the tab** (not Funnelish, no ads, random-looking address): `competitor_list/not_listed.jsonl`, committed. `bulk_competitors.py` adds a line for each. **Commit and push it after every run**, or the next session checks those shops again.
 
-- **Copies of the research tabs** (for "Found in"): not kept. `dump_sheets.py` can make them again, but it is too slow for now (STATE.md). Without them, new shops get "Adheart" only in "Found in".
+- **Copies of the research tabs** (for "Found in"): not kept. Instead, `found_in.py` asks the sheet which research tabs mention a shop (receiver step `find_shops`, version 10 of `auto_pr_receiver.gs`), so the big tabs are never copied. `bulk_competitors.py` stops with a clear message if that step is not published yet.
 
 `python3 competitor_list/sheet_state.py` prints a summary (rows, proven shops, not-listed shops, other stores not checked yet) and writes nothing.
 
@@ -30,6 +30,7 @@ Run every command from the repo root: the scripts read and write the shared `dat
 | `fill_proven.py` | Fills the "Proven competitor" column. |
 | `fill_niches.py` | Fills "Main niches" from the ad texts. |
 | `make_proven_other.py` | Writes `data/competitors/proven_other.json`, the other stores of proven shops, for a look at the list (no script needs it any more). |
+| `found_in.py` | Which research tabs mention a shop, for "Found in" (asks the sheet, reads only). Test: `python3 competitor_list/found_in.py shop.com`. |
 | `dump_sheets.py` | Copies the research tabs of both spreadsheets into `data/competitors/sheets/` (reads only), so new shops get every tab that mentions them in "Found in". **Too slow for now**: "Prod research B&H" takes 3+ hours (see STATE.md). |
 | `sheet_state.py` | What the list already knows, from the sheet and `not_listed.jsonl` (see above). |
 | `not_listed.jsonl` | Shops checked and left out of the tab, with the reason and date. |

@@ -20,6 +20,7 @@ from adheart import shop_ads, page_ads
 from niche import niches
 from junk import is_junk
 from build_competitors import root, host_of, OWN, sheets_index
+from found_in import found_in
 from meta_status import statuses
 from meta_pages_check import running_links
 
@@ -259,8 +260,13 @@ def main():
                 "kylariblog.com", "zelevoria.com", "veltana.com", "miselorablog.com", "zelinablog.com",
                 "amaliablog.com", "lorantia.com", "elverrashop.com", "calira-shop.com"}
     idx = sheets_index()
-    if not idx: print("no copies of the research tabs (data/competitors/sheets/): new rows get only \"Adheart\" in "
-                      "\"Found in\". Run competitor_list/dump_sheets.py first.", flush=True)
+    if not idx:
+        # no copies of the research tabs: ask the sheet which tabs mention each shop (receiver step "find_shops")
+        try:
+            found_in(["example.com"])
+        except RuntimeError as e:
+            sys.exit(f"\"Found in\" cannot be filled: {e}")
+        print("no copies of the research tabs: \"Found in\" comes from the sheet's own search (find_shops)", flush=True)
     # rows already in the tab are never overwritten: for those only a changed Status (with its proof) is written,
     # and a sentence is added to the end of the Notes
     sh = rx({"action": "read_tab", "tab": "Funnelish Competitors", "start": 1, "n": 5000})["rows"]
@@ -285,8 +291,11 @@ def main():
             state["done"][D] = "no ads"; note_not_listed(D, "no ads"); print(f"{D}: no ads in Adheart, skipped", flush=True)
         else:
             found = []
-            for t, _, _ in idx.get(D, []):
-                if t not in found: found.append(t)
+            if idx:
+                for t, _, _ in idx.get(D, []):
+                    if t not in found: found.append(t)
+            else:
+                found = found_in([D]).get(D, [])     # stops the run on failure; it restarts from the sheet
             r, status = row(P, found)
             r["Proven competitor"] = "Proven competitor" if is_proven else "Not proven competitor"
             old = listed.get(D)

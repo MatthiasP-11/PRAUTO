@@ -1,5 +1,5 @@
 /**
- * Auto PR receiver (version 9, see VERSION below): Apps Script web app bound to the "Product & Creative Research" sheet.
+ * Auto PR receiver (version 10, see VERSION below): Apps Script web app bound to the "Product & Creative Research" sheet.
  * The product research run POSTs here. Every request is JSON with the shared secret:
  *   { "secret": "<AUTO_PR_SECRET>", "action": "...", ... }
  *
@@ -25,6 +25,12 @@
  *   tabs      -> { book: "main"|"tracker" } every tab of that spreadsheet with its size (version 7). writes nothing
  *   read_tab  -> { book, tab, start, n } rows start..start+n-1 of a tab as text; links hidden behind cell text
  *                (rich-text links, HYPERLINK formulas) are added to the cell text.            writes nothing
+ *   find_shops-> { domains: ["shop.com", ...] } for each shop, the research tabs of both spreadsheets that mention it
+ *                (version 10). Uses the sheet's own search, so the big tabs are not copied out. Tab names as in
+ *                "Found in" (tracker tabs start with "Tracker: "); skips "Auto PR", "Auto PR (test 1)",
+ *                "Funnelish Competitors", hidden tabs and header rows. Stops after about 4.5 minutes and returns
+ *                the shops it did not reach in "left", to be sent again.     writes nothing
+ *                -> { ok, found: {domain: [tab, ...]}, left: [domain, ...] }
  *   comp_setup-> creates the "Funnelish Competitors" tab right of "Auto PR" (safe to call again).
  *   comp_add_cols -> { cols: [{name, after}] } adds columns to "Funnelish Competitors" by name;
  *   comp_dropdown -> { col, values } makes a column of "Funnelish Competitors" a dropdown;
@@ -33,7 +39,7 @@
  *
  * After pasting a new version: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 9;
+var VERSION = 10;
 var TAB = 'Auto PR';
 var OLD_TAB = 'Auto PR (test 1)';
 var MARY_TAB = 'Prod research B&H';
@@ -66,6 +72,7 @@ function doPost(e) {
     if (body.action === 'used_ads') return out_(usedAds_());
     if (body.action === 'inspect') return out_(inspect_());
     if (body.action === 'tabs') return out_(tabs_(book_(body.book)));
+    if (body.action === 'find_shops') return out_(findShops_(body.domains || []));
     if (body.action === 'read_tab') return out_(readTab_(book_(body.book), body.tab, body.start || 1, body.n || 1000));
     lock.waitLock(30000);
     if (body.action === 'setup') return out_(setup_(body.green));
@@ -467,4 +474,66 @@ function compWrite_(items) {
 
 function out_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------- version 10: which research tabs mention a shop ("Found in") ---------- */
+var FIND_SKIP = { 'Auto PR': 1, 'Auto PR (test 1)': 1, 'Funnelish Competitors': 1 };
+var TWO_PART = { 'co.uk': 1, 'com.au': 1, 'co.za': 1, 'com.br': 1 };
+var URL_RE = /https?:\/\/[^\s"'<>,]+|(?<![\w.@])(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s"'<>,]*)?/gi;
+
+function rootOf_(host) {
+  var p = String(host || '').toLowerCase().split(':')[0].replace(/^\.+|\.+$/g, '').split('.');
+  var two = p.slice(-2).join('.');
+  return TWO_PART[two] ? p.slice(-3).join('.') : two;
+}
+
+function rootsIn_(text) {
+  var roots = {}, m;
+  URL_RE.lastIndex = 0;
+  while ((m = URL_RE.exec(String(text))) !== null) {
+    var host = m[0].replace(/^[a-z][a-z0-9+.-]*:\/\//i, '').replace(/^\/\//, '').split(/[\/?#]/)[0].toLowerCase();
+    host = host.split('@').pop();
+    if (host.indexOf('facebook.com') >= 0 || host.indexOf('.') < 0) continue;
+    roots[rootOf_(host)] = 1;
+  }
+  return roots;
+}
+
+function findShops_(domains) {
+  var t0 = Date.now(), found = {}, left = [];
+  var books = [{ ss: SpreadsheetApp.getActiveSpreadsheet(), prefix: '' }, { ss: SpreadsheetApp.openById(TRACKER_ID), prefix: 'Tracker: ' }];
+  books.forEach(function (b) {
+    b.order = {};
+    b.ss.getSheets().forEach(function (sh, i) { b.order[sh.getName()] = sh.isSheetHidden() || FIND_SKIP[sh.getName()] ? -1 : i; });
+  });
+  domains.forEach(function (d) {
+    d = String(d || '').toLowerCase().trim();
+    if (!d) return;
+    if (Date.now() - t0 > 270000) { left.push(d); return; }
+    var tabs = [];
+    books.forEach(function (b) {
+      var seen = {}, hits = [];
+      [false, true].forEach(function (formulas) {
+        hits = hits.concat(b.ss.createTextFinder(d).matchCase(false).matchFormulaText(formulas).findAll());
+      });
+      var mine = [];
+      hits.forEach(function (rg) {
+        var sh = rg.getSheet(), name = sh.getName();
+        if (seen[name] || b.order[name] === undefined || b.order[name] < 0 || rg.getRow() < 2) return;
+        var text = rg.getDisplayValue() + ' ' + rg.getFormula();
+        var rt = rg.getRichTextValue();
+        if (rt) {
+          if (rt.getLinkUrl()) text += ' ' + rt.getLinkUrl();
+          rt.getRuns().forEach(function (r) { if (r.getLinkUrl()) text += ' ' + r.getLinkUrl(); });
+        }
+        if (!rootsIn_(text)[d]) return;           // "myshop.com" is not "shop.com"
+        seen[name] = 1;
+        mine.push(name);
+      });
+      mine.sort(function (x, y) { return b.order[x] - b.order[y]; });
+      mine.forEach(function (name) { tabs.push(b.prefix + name.trim()); });
+    });
+    found[d] = tabs;
+  });
+  return { ok: true, version: VERSION, found: found, left: left, seconds: Math.round((Date.now() - t0) / 1000) };
 }
