@@ -1,4 +1,5 @@
 """Copies the research tabs of both spreadsheets into data/competitors/sheets/, so new shops get the full "Found in".
+Not needed any more since find_shops (found_in.py); kept as a fallback: bulk_competitors.py uses these copies when they exist.
 
 bulk_competitors.py writes in "Found in" every research tab that mentions a shop (sheets_index() in
 build_competitors.py). It looks in these copies, and data/ only lives in the session that made it, so
