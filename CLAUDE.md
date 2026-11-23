@@ -4,10 +4,10 @@ PRAUTO is the repo and project name. It holds two automations: **flow A, "Produc
 
 ## Rules for every session
 
-- **`main` is the single source of truth.** Work on `main`, or merge your branch into `main` before ending the session. `STATE.md` on `main` is the current record.
-- **At the start of every session, read `STATE.md` and `README.md` first.** Ignore notes, files or plans from an older workspace (scratch folders, an old `data/` folder, an earlier chat's memory): cloud workspaces expire, and anything not committed here is gone.
-- **At the end of every session, and at the end of every working day, update `STATE.md`** (done, running, secret names, open tasks, issues), **then commit and push it**, and merge it into `main`.
-- **Secrets are never written to the repo**, not even in `STATE.md`: names only, never values (see `product_research/README.md`, "Secrets").
+- **`main` is the single source of truth.** Work on `main`, or merge your branch into `main` before ending the session. This file (`CLAUDE.md`) on `main` is the current record: the rules first, then the "Current state" part at the end.
+- **At the start of every session, read this file and `README.md` first.** Ignore notes, files or plans from an older workspace (scratch folders, an old `data/` folder, an earlier chat's memory): cloud workspaces expire, and anything not committed here is gone.
+- **At the end of every session, and at the end of every working day, update the "Current state" part of this file** (done, running, secret names, open tasks, issues), **then commit and push it**, and merge it into `main`.
+- **Secrets are never written to the repo**, not even in this file: names only, never values (see `product_research/README.md`, "Secrets").
 - Run every command from the repo root (the shared `data/` folder is there and is not committed).
 - Competitor list: after a run, commit and push `competitor_list/not_listed.jsonl`, or the next session checks those shops again.
 
@@ -53,8 +53,95 @@ PRAUTO is the repo and project name. It holds two automations: **flow A, "Produc
 - "Following other stores" (the other stores of the newest shops) is **one round per owner's go**. `run_chain.sh` stops after one round by default.
 - Write each shop to the sheet as soon as it is checked, so a stopped run loses nothing. After a run, give the owner a short summary: shops added, Funnelish and Active counts, proven vs not proven, what was skipped and why.
 
-**Sheet scripts:** the competitor list writes only through `comp_receiver.gs` (the "Funnelish Competitors" spreadsheet, `COMP_URL`). Product Research uses `auto_pr_receiver.gs` (old spreadsheet, `AUTO_PR_URL`). The old "Funnelish Competitors" tab in the Product & Creative Research spreadsheet is only a backup and is not updated. Any `.gs` change needs the owner to publish a new version; give them short steps.
+**Sheet scripts:** the competitor list writes only through `comp_receiver.gs` (the "Funnelish Competitors" spreadsheet, `COMP_URL`). Product Research uses `auto_pr_receiver.gs` (Product & Creative Research spreadsheet, `AUTO_PR_URL`). The competitor list only reads from that spreadsheet, through the `find_shops` step of `auto_pr_receiver.gs`, to fill "Found in" (`competitor_list/found_in.py`). The old "Funnelish Competitors" backup tab in the Product & Creative Research spreadsheet no longer exists. Any `.gs` change needs the owner to publish a new version; give them short steps.
 
 ## Git
 
 - Commit and push to `main`. Never put model names or identifiers in commits, code or docs.
+
+---
+
+## Current state
+
+_Last updated: 2026-11-23. Update this part at the end of every session and every working day (see "Rules for every session")._
+
+### 1. Done
+
+#### Flow A: Product Research
+- Memo (Checkpoint 1) and PRD written (`product_research/docs/`). PRD status: **Draft, waiting for the owner's approval**.
+- Owner's rule list agreed point by point, last update 16–17 Nov (`docs/owner_feedback_rules.md`).
+- Working code: `catalogue.py` (ClickUp, ~2,091 tasks), `sweep.py` (AdTruffle), `gethookd_sweep.py` (GetHookd), `meta_search.py` (Meta Ad Library API with usage pacing), `keys.py`.
+- Sheet receiver `auto_pr_receiver.gs` **version 12** is live (23 Nov: `find_shops` added) (actions: ping, append, rows, update, set_ads, set_fields, setup, used_ads, inspect, tabs, …).
+- Test run 1 (12 Nov, 47 rows), run 2026-11-13-a and later fixes delivered.
+- "Auto PR" tab: **18 rows** (ping, 20 Nov).
+- All cloud dependencies proven (PRD §11), except Afterlib (blocked in the cloud on purpose).
+
+#### Flow B: Funnelish Competitors
+- Own spreadsheet with its own Apps Script receiver `comp_receiver.gs` **version 2** (ping, read_tab, comp_setup, comp_add_cols, comp_dropdown, comp_write, comp_delete; grows the tab when full).
+- Tab has **1,907 shop rows**, 16 columns (ping, 20 Nov).
+- Done rounds: AdTruffle collection (`competitors_at.py`), evidence builder, bulk fill (Adheart + Meta + funnel visit), recheck (18 Nov), round 2 (+ resume, r2b, r2c), round 3, round 4, Proven competitor column, Main niches from ad texts.
+- Chain runner `run_chain.sh`: follows "Other stores" one round per run (owner's go needed for each round), restartable from the sheet (rc rounds).
+- Junk filter (`junk.py`): throwaway/redirect/tracker domains and clickbank.net stay out. 20 Nov: the owner removed 151 random-looking rows + clickbank.net (none had owner notes; only 2 were active, owner: not relevant). They are in `not_listed.jsonl`. teethcaredirect.com was removed by mistake and put back (row 1907).
+- 23 Nov: owner's rules written into `CLAUDE.md`.
+- 23 Nov: "Found in" without copying tabs: new receiver step `find_shops` (live) and `competitor_list/found_in.py`. Live check of the tab names in "Found in": Adheart 1,900, Prod research B&H 369, Tracker: Creative Source Tracker 349, Proven Competitors 95, and smaller tabs. Owner published the new version the same day. Test: the new way (`find_shops`) and the old copy gave exactly the same tabs for all 268 shops tested (150 random + 118 where the column and the copy differ); 0 missed. About 3 s per shop. The old copy took about 24 min after the owner deleted the empty rows of "Prod research B&H" (now 3,999 rows). `find_shops` is the main way from now on. The tabs "Auto PR (test 1)" and the old "Funnelish Competitors" backup no longer exist in the Product & Creative Research spreadsheet.
+- **"Found in" is filled** for 1,905 of the 1,907 rows (checked 20 Nov). The two empty ones are elverrashop.com and calira-shop.com, which the owner added by hand on 18 Nov without a full check. A recheck never removes items from "Found in". It only adds new ones.
+- `rx.py` receiver helper now in the repo (no longer in a scratch folder). Rechecks no longer repeat items in list columns.
+- 20 Nov: repo split into `product_research/` and `competitor_list/`.
+- 20 Nov: **the competitor list no longer depends on an old session's files.** `sheet_state.py` rebuilds what the rounds need from the sheet and the repo: shops already listed and their other stores (sheet), proven competitors (seed CSV + "Proven competitor" column + other stores, several links deep; matches the sheet's 1,272 proven rows exactly), and shops checked but left out (`competitor_list/not_listed.jsonl`, committed, filled by `bulk_competitors.py`). `round2.py`, `round3.py`, `fill_proven.py`, `make_proven_other.py`, `bulk_competitors.py` and `run_chain.sh` use it. Tested with reads only.
+
+### 2. Running
+
+- `data/` is not committed and lives only in the container that made it. The last chain run (`run_chain.sh`, rc rounds) ran in an earlier session; its progress files (`data/competitors/rc*_state*.json`) are gone with that container. **The owner stopped the chain on 20 Nov** (they only wanted the round of the 516 shops' other stores; that round, round 4, finished). `run_chain.sh` can now start in a new session as it is: a dry run of round 1 from the sheet finds **1,098 other stores not yet in the tab** (814 of them other stores of proven shops). Some were probably checked and rejected before, but that record was lost with the old container, so they are checked once more.
+- No scheduled routine exists yet (planned, PRD W11). No Slack messages are sent.
+
+### 3. Secrets and keys (names only, never values)
+
+| Name | Kind | Used by |
+|---|---|---|
+| `ADTRUFFLE_KEY` | env variable (cloud) / macOS keychain | `product_research/sweep.py`, `competitor_list/competitors_at.py` |
+| `CLICKUP_TOKEN` | env variable / keychain | `product_research/catalogue.py` |
+| `AUTO_PR_URL` | env variable / keychain | Product Research receiver web app address |
+| `AUTO_PR_SECRET` | env variable / keychain; also the **script property** `AUTO_PR_SECRET` in both Apps Script projects | both receivers |
+| `COMP_URL` | env variable / keychain | competitor list receiver web app address (`rx.py`) |
+| GetHookd token | network secret of the cloud environment (proxy adds it for `app.gethookd.ai`); optional env override `GETHOOKD_TOKEN` | `gethookd_sweep.py` |
+| Meta Ad Library token | network secret (proxy adds it for `graph.facebook.com`, saved 17 Nov); optional env override `META_TOKEN` | `meta_search.py`, `resolve_ads.py` |
+| Adheart API key | network secret (proxy adds the `apikey` header for `api.adheart.me`) | `competitor_list/adheart.py` |
+
+Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (plus Gmail, Calendar available).
+
+### 4. Open tasks
+
+- [ ] **Owner decides** whether to also rename the "Auto PR" sheet tab, `auto_pr_receiver.gs` and the `AUTO_PR_URL` / `AUTO_PR_SECRET` secrets to the new name "Product Research" (one step together: tab, new script version, secrets in the cloud and on the Mac, code).
+
+#### Flow A: Product Research (PRD §12 work items)
+- [ ] Owner approves the PRD and `judge_instructions.md` (W6, not written yet).
+- [ ] W1 Afterlib backfill on the owner's Mac → `docs/afterlib_cache.json` + how-to.
+- [ ] W2 `used_ads.py` (used-ad record from receiver, catalogue, Afterlib cache, "Auto PR" tab rows).
+- [ ] W3 tests per rule in `tests/`.
+- [ ] W4 `rules.py`; `sweep.py` survives a failing store and stops at its budget.
+- [ ] W5 `pages.py` (Funnelish markers, order page, prices).
+- [ ] W7 `run.py` (gather / deliver / report, dry run by default).
+- [ ] W9 add the 25 extra ads to 13 batch-1 rows (file is on the Mac; needs owner's OK).
+- [ ] W10 owner approves the Slack note text.
+- [ ] W11 `routine_prompt.md` and the scheduled routine (owner confirms schedule).
+- [ ] W12 end-to-end dry run in the cloud, then first delivered run with owner's OK.
+- [ ] W13 README update; fold `docs/prd_working_notes.md` into the PRD and remove it (owner's call).
+- [ ] Reach the run target (at least 8, max 10–12 rows per run in the test phase).
+
+#### Flow B: Funnelish Competitors
+- [ ] **Waits for the owner's OK:** add the missing research tabs to "Found in" of **116 rows** (only adds; found by the test on 23 Nov, list in this session's report). 3 rows (10 getnuvie.com, 350 purepawlabs.com, 577 funnelish.com) have "Meta_ad_keywords_V2" that the tab no longer mentions: kept, nothing is removed.
+- [ ] **Waits for the owner's go:** next round of `run_chain.sh` (one round per go; 1,098 other stores not checked yet), then commit and push `competitor_list/not_listed.jsonl`.
+- [ ] Keep rechecking status / activity of the 1,907 shops on a schedule (no schedule yet).
+- [ ] Remove the one-off scripts once no longer needed (`fix_recheck.py`, old `run_r2*.sh` / `resume_round2.sh`), owner's call.
+
+### 5. Issues pending / to solve
+
+- **Pool too small (PRD pre-mortem 1):** fresh, rule-passing Funnelish ads run out fast; most candidates fail on sizes, price, pills or products we already run. GetHookd and the Meta API widened the pool; still to prove over several runs (V31).
+- **Afterlib blocks the cloud:** used-ad check relies on Meta ad ids until the Mac cache exists (V10, V11). Ads from shops with unresolved Afterlib links get a warning.
+- **ClickUp "launched" status is unreliable:** such matches are added as relaunch with a warning until we can read the ad accounts.
+- **AdTruffle data defects:** age filter, reach sort and "live" flag are wrong; price unusable. Everything is re-checked locally (V13, V14).
+- **Mary Ann's tab is huge:** some sheet operations are slow; a call right after a write can wait ~5 min. Resends are safe (Row key).
+- **Receiver publishing is manual:** every `.gs` change needs the owner to deploy a new version.
+- **`data/` is lost with each container.** Competitor list: solved on 20 Nov (sheet + `not_listed.jsonl`), as long as `not_listed.jsonl` is committed after every run. Still in `data/` only: round 2's saved ClickUp/AdTruffle/GetHookd sources (round 2 leaves a missing source out). Product research: run folders and caches (`data/<run>/`, `meta_cache.jsonl`, `catalogue.json`) are rebuilt by running the scripts again.
+- Open PRD assumptions not yet proven: V16 full sweep in the cloud, V26 Slack posting from a routine, V27 Row key format across runs, V28 routine runs without approval prompts.
+- Out of scope for v1: catching a competitor re-uploading an ad we used under a new ad id.

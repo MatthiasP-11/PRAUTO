@@ -31,7 +31,7 @@ Run every command from the repo root: the scripts read and write the shared `dat
 | `fill_niches.py` | Fills "Main niches" from the ad texts. |
 | `make_proven_other.py` | Writes `data/competitors/proven_other.json`, the other stores of proven shops, for a look at the list (no script needs it any more). |
 | `found_in.py` | Which research tabs mention a shop, for "Found in" (asks the sheet, reads only). Test: `python3 competitor_list/found_in.py shop.com`. |
-| `dump_sheets.py` | Copies the research tabs of both spreadsheets into `data/competitors/sheets/` (reads only), so new shops get every tab that mentions them in "Found in". **Too slow for now**: "Prod research B&H" takes 3+ hours (see STATE.md). |
+| `dump_sheets.py` | Copies the research tabs of both spreadsheets into `data/competitors/sheets/` (reads only), so new shops get every tab that mentions them in "Found in". Replaced by `found_in.py`, which is the main way since 23 Nov. |
 | `sheet_state.py` | What the list already knows, from the sheet and `not_listed.jsonl` (see above). |
 | `not_listed.jsonl` | Shops checked and left out of the tab, with the reason and date. |
 | `comp_receiver.gs` | The Apps Script web app bound to the competitor spreadsheet (version 2): `ping`, `read_tab`, `comp_setup`, `comp_add_cols`, `comp_dropdown`, `comp_write`, `comp_delete`. After any change the owner publishes it: Deploy → Manage deployments → pencil → Version: New version → Deploy. |

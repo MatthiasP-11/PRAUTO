@@ -15,6 +15,6 @@ The two folders share some pieces:
 
 ## Rules for every session
 
-- **`main` is the single source of truth.** Work on `main`, or merge your branch into `main` before ending the session. `STATE.md` on `main` is the current record.
-- **At the start of every session, read [`STATE.md`](STATE.md) and this README first.** They are the current record. Ignore notes, files or plans from an older workspace (scratch folders, an old `data/` folder, an earlier chat's memory): cloud workspaces expire, and anything not committed here is gone.
-- **At the end of every session, and at the end of every working day, update `STATE.md`** (done, running, secret names, open tasks, issues), **then commit and push it.**
+- **`main` is the single source of truth.** Work on `main`, or merge your branch into `main` before ending the session. [`CLAUDE.md`](CLAUDE.md) on `main` is the current record (rules and current state).
+- **At the start of every session, read [`CLAUDE.md`](CLAUDE.md) and this README first.** They are the current record. Ignore notes, files or plans from an older workspace (scratch folders, an old `data/` folder, an earlier chat's memory): cloud workspaces expire, and anything not committed here is gone.
+- **At the end of every session, and at the end of every working day, update the "Current state" part of `CLAUDE.md`** (done, running, secret names, open tasks, issues), **then commit and push it.**
