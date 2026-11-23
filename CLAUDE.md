@@ -162,7 +162,7 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 
 - **Pool too small (PRD pre-mortem 1):** fresh, rule-passing Funnelish ads run out fast; most candidates fail on sizes, price, pills or products we already run. GetHookd and the Meta API widened the pool; still to prove over several runs (V31).
 - **Afterlib blocks the cloud:** used-ad check relies on Meta ad ids until the Mac cache exists (V10, V11). Ads from shops with unresolved Afterlib links get a warning.
-- 23 Nov (owner): of the "launched" matches in test run C-2026-11-23-1 only **BHP959 FuelMax (ZA) is really active**; CHP994 PowerSaver, BHP582 ClearVision, BHP1438 GuardCam and CH FuelSaver are not. Ask the owner which matches are active until the ad accounts can be read.
+- 23 Nov (owner): of the "launched" matches in test run C-2026-11-23-1 only **BHP959 FuelMax (ZA) is really active**; owner added 24 Nov: **CHP994 (PowerSaver) is also live in CH** (asked whether that affects row 2 OptiWatt or row 3 FuelSync); CHP994 PowerSaver, BHP582 ClearVision, BHP1438 GuardCam and CH FuelSaver are not. Ask the owner which matches are active until the ad accounts can be read.
 - **ClickUp "launched" status is unreliable:** such matches are added as relaunch with a warning until we can read the ad accounts.
 - **AdTruffle data defects:** age filter, reach sort and "live" flag are wrong; price unusable. Everything is re-checked locally (V13, V14).
 - **Mary Ann's tab is huge:** some sheet operations are slow; a call right after a write can wait ~5 min. Resends are safe (Row key).
