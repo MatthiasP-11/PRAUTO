@@ -6,7 +6,8 @@ For every candidate the puller found (data/ad_library/<run id>/ads.jsonl), and o
     often invented) and funnel.link.uri (the real landing page). Only when Adheart has no record of the ad, the
     landing link is read from the ad's public Ad Library page in a headless browser. The display link is never used.
   - Shop: the domain of the real landing link (may differ from the shop the puller guessed).
-  - Available on Meta: not taken down by Meta (the public page then still shows the creative, live or stopped).
+  - Available on Meta: running right now and not taken down (owner, 24 Nov: stopped ads often no longer show,
+    e.g. row 10; the cloud can't check the public page reliably because Facebook holds back its requests).
   - Link for the row (rule 27): the Meta Ad Library link when available; otherwise Adheart (owner, 23 Nov: a
     taken-down ad may be Ad 1 through Adheart). A taken-down ad Adheart doesn't know has no link and is dropped.
   - Creative: Adheart's picture/video preview and format, when Adheart has it.
@@ -99,7 +100,9 @@ def main():
         if not landing and x["ad_id"] in pub and pub[x["ad_id"]]:
             landing, source = pub[x["ad_id"]][0], "meta page"
         shop = root(landing)
-        available = not x["removed_by_meta"]
+        # owner, 24 Nov (row 10): stopped ads often no longer show on Meta, and the cloud can't check it reliably
+        # (Facebook holds back its page requests), so only ads running right now count as available on Meta
+        available = x["live"] and not x["removed_by_meta"]
         if available:
             row_link, link_source = x["link"], "meta"
         elif h:
