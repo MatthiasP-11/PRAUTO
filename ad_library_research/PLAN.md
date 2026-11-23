@@ -1,6 +1,6 @@
 # Flow C: Ad Library Research, plan (approved by the owner on 23 Nov 2026)
 
-_Written 2026-11-23 from the owner's decisions in chat that day; open questions answered the same evening (section 9). Nothing in this plan is built yet. Nothing is built and no sheet is changed until the owner approves it. The owner's newest words win._
+_Written 2026-11-23 from the owner's decisions in chat that day; open questions answered the same evening (section 9). Build progress: see [`README.md`](README.md) in this folder. The owner's newest words win._
 
 Name (owner, 23 Nov): **flow C, "Ad Library Research"**. Folder `ad_library_research/`. Tabs: **"Ad Library Research"** (results) and **"Activity log"**.
 

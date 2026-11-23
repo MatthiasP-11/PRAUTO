@@ -63,7 +63,7 @@ PRAUTO is the repo and project name. It holds two automations: **flow A, "Produc
 
 ## Current state
 
-_Last updated: 2026-11-23 (evening). Update this part at the end of every session and every working day (see "Rules for every session")._
+_Last updated: 2026-11-23 (late evening, flow C build started). Update this part at the end of every session and every working day (see "Rules for every session")._
 
 ### 1. Done
 
@@ -76,12 +76,14 @@ _Last updated: 2026-11-23 (evening). Update this part at the end of every sessio
 - "Auto PR" tab: **18 rows** (ping, 20 Nov).
 - All cloud dependencies proven (PRD §11), except Afterlib (blocked in the cloud on purpose).
 
-#### Flow C (planned): research from the competitor list ("Ad Library Research")
-- 23 Nov: plan written with the owner, `ad_library_research/PLAN.md`: Meta Ad Library first, Adheart when needed, based on the competitor list; tiers A/B/C/D (A = Funnelish confirmed + proven + active), rechecks after 7/7/14/30 days, test run stops at 10 rows, activity log with run IDs, results tab next to "Funnelish Competitors", rule changes (1, 3, 21, 22 dropped except Ad 1 on Funnelish; 10, 27, 30 changed). Open questions answered 23 Nov (plan section 9). **Plan approved by the owner on 23 Nov. Nothing built yet; building starts in a new chat.**
+#### Flow C: research from the competitor list ("Ad Library Research"), being built
+- 23 Nov: plan written with the owner, `ad_library_research/PLAN.md`: Meta Ad Library first, Adheart when needed, based on the competitor list; tiers A/B/C/D (A = Funnelish confirmed + proven + active), rechecks after 7/7/14/30 days, test run stops at 10 rows, activity log with run IDs, results tab next to "Funnelish Competitors", rule changes (1, 3, 21, 22 dropped except Ad 1 on Funnelish; 10, 27, 30 changed). Open questions answered 23 Nov (plan section 9). **Plan approved by the owner on 23 Nov.** Build progress is tracked in `ad_library_research/README.md`.
+- 23 Nov, build step 1: `comp_receiver.gs` **version 3 written, not published yet** (live is still version 2). New steps: `alr_setup` (tabs "Ad Library Research" with the "Auto PR" columns plus Tier, and "Activity log"), `alr_rows`, `alr_append`, `alr_set_ads`, `alr_set_fields`, `log_append`, `comp_set_col` (one column for many shops in one write), `comp_new_colour` (light yellow for rows whose "Added on" is in the last 7 days). `comp_write` never changes a filled "Added on". Tested on a fake sheet.
+- 23 Nov, build step 2 (code only): `competitor_list/tier.py` (tier rule), `fill_added_tier.py` (dry run by default). Dry run on the live tab: 1,907 "Added on" to fill from "Checked on" (627 × 18 Nov, 1,040 × 19 Nov, 240 × 20 Nov); tiers A 153, B 233, C 189, D 1,332 (same as the plan). `bulk_competitors.py` sets "Added on" and Tier for new shops and Tier on rechecks; `run_chain.sh` runs `fill_added_tier.py --write` after `fill_proven.py`. **Nothing written to the sheet yet.**
 - 23 Nov: `meta_search.py` now includes GB and adds UK reach from Meta's per-country breakdown (checked on 242 ads: no double counting).
 
 #### Flow B: Funnelish Competitors
-- Own spreadsheet with its own Apps Script receiver `comp_receiver.gs` **version 2** (ping, read_tab, comp_setup, comp_add_cols, comp_dropdown, comp_write, comp_delete; grows the tab when full).
+- Own spreadsheet with its own Apps Script receiver `comp_receiver.gs` **version 2 live** (version 3 in the repo, waiting to be published) (ping, read_tab, comp_setup, comp_add_cols, comp_dropdown, comp_write, comp_delete; grows the tab when full).
 - Tab has **1,907 shop rows**, 16 columns (ping, 20 Nov).
 - Done rounds: AdTruffle collection (`competitors_at.py`), evidence builder, bulk fill (Adheart + Meta + funnel visit), recheck (18 Nov), round 2 (+ resume, r2b, r2c), round 3, round 4, Proven competitor column, Main niches from ad texts.
 - Chain runner `run_chain.sh`: follows "Other stores" one round per run (owner's go needed for each round), restartable from the sheet (rc rounds).
@@ -134,7 +136,9 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 
 #### Flow C (planned)
 - [x] Owner approved `ad_library_research/PLAN.md` (23 Nov).
-- [ ] Build in the order of the plan's section 8. First step: new `comp_receiver.gs` version (tabs "Ad Library Research" and "Activity log", automatic colour for "Added on"); the owner publishes it.
+- [ ] **Owner publishes `comp_receiver.gs` version 3** (paste the file from `main` into the competitor spreadsheet's Apps Script, then Deploy → Manage deployments → pencil → Version: New version → Deploy). Check with `python3 competitor_list/rx.py` (should say version 3).
+- [ ] Then, with the owner's go: `python3 competitor_list/rx.py alr_setup` (creates the two tabs) and `python3 competitor_list/fill_added_tier.py --write` (adds "Added on" and "Tier" to all 1,907 rows).
+- [ ] Build steps 3–9 of the plan (page picker next). The Python package `playwright` is missing in a fresh cloud session (needed by steps 5–6 and by `competitor_list/meta_status.py`); Chromium itself is at `/opt/pw-browsers/chromium`.
 
 #### Flow B: Funnelish Competitors
 - [ ] **Waits for the owner's go:** next round of `run_chain.sh` ("Found in" now works in a new session through `find_shops`) (one round per go; 1,098 other stores not checked yet), then commit and push `competitor_list/not_listed.jsonl`.

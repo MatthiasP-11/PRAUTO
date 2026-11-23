@@ -26,6 +26,7 @@ from meta_pages_check import running_links
 
 from rx import rx
 from sheet_state import proven_sets, not_listed, note_not_listed, listed as listed_rows
+from tier import tier
 
 STATE = Path(next((a.split("=",1)[1] for a in sys.argv if a.startswith("--state=")), "data/competitors/bulk_state.json"))
 TODAY = dt.date.today().isoformat()
@@ -298,13 +299,16 @@ def main():
                 found = found_in([D]).get(D, [])     # stops the run on failure; it restarts from the sheet
             r, status = row(P, found)
             r["Proven competitor"] = "Proven competitor" if is_proven else "Not proven competitor"
+            r["Tier"] = tier(status, r["Proven competitor"], r["Active / not active"])
+            r["Added on"] = TODAY          # only used for a new row: the receiver never changes a filled "Added on"
             old = listed.get(D)
             if old is not None:
                 # existing row: refresh Status / Active / proof / hosts / date; list columns (shops, pages, page IDs,
                 # products, other stores, sources) only get new items added, nothing already there is removed
                 upd = {"Shop domain": D, "Checked on": r["Checked on"], "Status": status,
                        "Active / not active": r["Active / not active"], "Funnel hosts": r["Funnel hosts"] or old.get("Funnel hosts", ""),
-                       "Funnelish proof (example link)": r["Funnelish proof (example link)"] or old.get("Funnelish proof (example link)", "")}
+                       "Funnelish proof (example link)": r["Funnelish proof (example link)"] or old.get("Funnelish proof (example link)", ""),
+                       "Tier": tier(status, old.get("Proven competitor") or r["Proven competitor"], r["Active / not active"])}
                 for col in KEEP_COLS:
                     # read_tab adds a cell's hidden links to its text ("iselle.net http://iselle.net"): leave them out,
                     # or the item looks new and is added a second time

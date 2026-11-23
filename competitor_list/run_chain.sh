@@ -33,6 +33,7 @@ PY
   done
   wait
   python3 -u competitor_list/fill_proven.py
+  python3 -u competitor_list/fill_added_tier.py --write   # Tier follows the new "Proven competitor" values
   echo "round $N finished"
   N=$((N+1))
 done

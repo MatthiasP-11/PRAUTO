@@ -1,26 +1,69 @@
 /**
- * Competitor list receiver: bound to the competitor spreadsheet, writes only its "Funnelish Competitors" tab.
- * The product research tool POSTs JSON with the shared secret: { "secret": "<AUTO_PR_SECRET>", "action": "...", ... }
+ * Competitor spreadsheet receiver (version 3). Bound to the "Funnelish Competitors" spreadsheet.
+ * Flow B writes the "Funnelish Competitors" tab; flow C (Ad Library Research) writes only its own two tabs,
+ * "Ad Library Research" (results) and "Activity log", and only reads the competitor list.
+ * Every request is JSON with the shared secret: { "secret": "<AUTO_PR_SECRET>", "action": "...", ... }
  * The secret is the script property AUTO_PR_SECRET (Project Settings > Script Properties).
  *
- * Actions:
- *   ping          -> { ok, version, header, rows }
- *   read_tab      -> { tab, start, n } rows of a tab as text
+ * Flow B ("Funnelish Competitors" tab):
+ *   ping          -> { ok, version, header, rows, tabs }                              writes nothing
+ *   read_tab      -> { tab, start, n } rows of any tab as text                         writes nothing
  *   comp_setup    -> creates the tab with its header if it doesn't exist (an existing tab keeps its column order)
  *   comp_add_cols -> { cols: [{name, after}] } adds columns by name
  *   comp_dropdown -> { col, values } makes a column a dropdown
  *   comp_write    -> { rows: [{<column name>: value}] } adds or updates competitors by "Shop domain";
- *                    never touches the "Owner notes" column.
+ *                    never touches "Owner notes"; never changes an "Added on" that is already filled.
+ *   comp_set_col  -> { col, values: {domain: value}, only_empty } sets one column for many shops in one write
+ *                    (version 3). Never "Owner notes" or "Shop domain"; "Added on" only where it is empty.
+ *   comp_new_colour -> { days, colour } rows whose "Added on" is within the last <days> days (default 7) get a
+ *                    light colour, worked out by the sheet itself every day (version 3).
  *   comp_delete   -> { domains: [...] } deletes the rows of these shop domains; a row with something in
  *                    "Owner notes" is never deleted (it is reported as kept).
  *
+ * Flow C (version 3):
+ *   alr_setup     -> creates "Ad Library Research" and "Activity log" right of "Funnelish Competitors"
+ *                    (same layout as the "Auto PR" tab, plus Tier). Safe to call again: existing tabs are re-styled.
+ *   alr_rows      -> every row of "Ad Library Research" as {header: value}, Approved as true/false.  writes nothing
+ *   alr_append    -> { run_id, rows: [{<column>: value}] } adds result rows; a row whose Row key exists is skipped.
+ *                    "Products image link" also fills the Image cell.
+ *   alr_set_ads   -> { rows: [{ "Row key": k, "ads": [{link, active_since, reach}, ...] }] } replaces Ad 1..6.
+ *   alr_set_fields-> { rows: [{ "Row key": k, "fields": {<column>: value} }] } changes single cells; never
+ *                    Approved, Feedback, Run ID, Row key or Image.
+ *   log_append    -> { rows: [{<log column>: value}] } adds activity-log lines; a line with the same Run ID and
+ *                    Facebook page ID as an existing line is skipped, so a resend is safe.
+ *
  * After changing the code: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 2;
+var VERSION = 3;
 var COMP_TAB = 'Funnelish Competitors';
 var COMP_HEADER = ['Shop domain', 'Active / not active', 'Other stores (same competitor)', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
                    'Facebook page names', 'Top product names', 'Markets / languages', 'Main niches', 'Found in',
                    'Status', 'Notes', 'Owner notes'];
+var NEVER_SET = { 'Owner notes': 1, 'Shop domain': 1 };
+var NEW_COLOUR = '#fff2cc';  // light yellow
+
+var ALR_TAB = 'Ad Library Research';
+var LOG_TAB = 'Activity log';
+var N_ADS = 6;
+var GREEN = '#b7e1cd';       // same light green as the "Auto PR" tab
+var COUNTRIES = ['FR', 'BE', 'NL', 'GB', 'IE', 'DE', 'DK', 'SE', 'FI', 'AT', 'CH'];
+var ALR_HEADER = (function () {
+  var h = ['Run date', 'Approved', 'Feedback', 'Kind', 'Market(s)', 'SKU', 'Product name', 'Category',
+           'Products image link', 'Image', 'Proven competitor', 'Tier', 'Competitor domain', 'Original country',
+           'Competitor price', 'ADV/LIS link', 'PP link'];
+  for (var i = 1; i <= N_ADS; i++) h.push('Ad ' + i, 'Ad ' + i + ': active since', 'Ad ' + i + ': reach');
+  return h.concat(['Why it passed', 'Match note', 'Run ID', 'Row key']);
+})();
+var ALR_DROPDOWNS = {
+  'Kind': ['Relaunch', 'Possible relaunch', 'New funnel'],
+  'Market(s)': ['ZA', 'CH', 'ZA + CH'],
+  'Category': ['Health', 'Beauty', 'Home', 'Pets', 'Gadgets', 'Outdoor', 'Fashion', 'Jewelry', 'Kids', 'Hobby', 'Other'],
+  'Proven competitor': ['Yes', 'No'],
+  'Tier': ['A', 'B', 'C', 'D'],
+  'Original country': COUNTRIES
+};
+var LOG_HEADER = ['Run ID', 'Date', 'Shop domain', 'Facebook page ID', 'Tier', 'Ads pulled', 'Ad 1 candidates',
+                  'Rows written', 'Result note', 'Next check due'];
 
 function doPost(e) {
   var lock = LockService.getDocumentLock();
@@ -32,15 +75,24 @@ function doPost(e) {
     if (body.action === 'ping') {
       var sh = ss.getSheetByName(COMP_TAB);
       return out_({ ok: true, version: VERSION, tab_found: !!sh, rows: sh ? sh.getLastRow() - 1 : 0,
-                    header: sh ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : [] });
+                    header: sh ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : [],
+                    tabs: ss.getSheets().map(function (t) { return t.getName(); }) });
     }
     if (body.action === 'read_tab') return out_(readTab_(ss, body.tab || COMP_TAB, body.start || 1, body.n || 1000));
+    if (body.action === 'alr_rows') return out_(alrRows_(ss));
     lock.waitLock(30000);
     if (body.action === 'comp_setup') return out_(compSetup_());
     if (body.action === 'comp_write') return out_(compWrite_(body.rows || []));
     if (body.action === 'comp_add_cols') return out_(compAddCols_(body.cols || []));
     if (body.action === 'comp_delete') return out_(compDelete_(body.domains || []));
     if (body.action === 'comp_dropdown') return out_(compDropdown_(body.col, body.values || []));
+    if (body.action === 'comp_set_col') return out_(compSetCol_(body.col, body.values || {}, !!body.only_empty));
+    if (body.action === 'comp_new_colour') return out_(compNewColour_(body.days || 7, body.colour));
+    if (body.action === 'alr_setup') return out_(alrSetup_(ss));
+    if (body.action === 'alr_append') return out_(alrAppend_(ss, body.run_id, body.rows || []));
+    if (body.action === 'alr_set_ads') return out_(alrSetAds_(ss, body.rows || []));
+    if (body.action === 'alr_set_fields') return out_(alrSetFields_(ss, body.rows || []));
+    if (body.action === 'log_append') return out_(logAppend_(ss, body.rows || []));
     return out_({ ok: false, error: 'unknown action ' + body.action });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -128,7 +180,11 @@ function compWrite_(items) {
     var key = String(it['Shop domain'] || '').trim().toLowerCase(); if (!key) return;
     if (at[key]) {
       var row = sh.getRange(at[key], 1, 1, header.length).getValues()[0];
-      header.forEach(function (h, j) { if (j !== own && h in it) row[j] = it[h]; });
+      header.forEach(function (h, j) {
+        if (j === own || !(h in it)) return;
+        if (h === 'Added on' && String(row[j]).trim()) return;   // the day a shop came in never changes
+        row[j] = it[h];
+      });
       sh.getRange(at[key], 1, 1, header.length).setValues([row]); updated++;
     } else {
       appendRows.push(header.map(function (h, j) { return j === own ? '' : (it[h] == null ? '' : it[h]); }));
@@ -159,6 +215,220 @@ function compDelete_(domains) {
     sh.deleteRow(i + 2); del.push(d);
   }
   return { ok: true, deleted: del, kept: kept, rows: sh.getLastRow() - 1 };
+}
+
+/** One column for many shops in a single write (version 3). */
+function compSetCol_(col, values, onlyEmpty) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(COMP_TAB);
+  if (!sh) return { ok: false, error: 'no tab' };
+  if (NEVER_SET[col]) return { ok: false, error: 'column ' + col + ' is never set by comp_set_col' };
+  var header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  var keyCol = header.indexOf('Shop domain'), c = header.indexOf(col);
+  if (c < 0) return { ok: false, error: 'unknown column ' + col, header: header };
+  if (col === 'Added on') onlyEmpty = true;
+  var last = sh.getLastRow(); if (last < 2) return { ok: true, set: 0, not_found: Object.keys(values) };
+  var keys = sh.getRange(2, keyCol + 1, last - 1, 1).getValues();
+  var rng = sh.getRange(2, c + 1, last - 1, 1), cells = rng.getValues();
+  var want = {}; Object.keys(values).forEach(function (d) { want[String(d).trim().toLowerCase()] = values[d]; });
+  var seen = {}, set = 0, kept = 0;
+  keys.forEach(function (k, i) {
+    var d = String(k[0]).trim().toLowerCase().split(/\s+/)[0];
+    if (!(d in want)) return;
+    seen[d] = 1;
+    if (onlyEmpty && String(cells[i][0]).trim()) { kept++; return; }
+    if (String(cells[i][0]) === String(want[d])) return;
+    cells[i][0] = want[d]; set++;
+  });
+  if (set) rng.setValues(cells);
+  return { ok: true, col: col, set: set, kept_filled: kept,
+           not_found: Object.keys(want).filter(function (d) { return !seen[d]; }) };
+}
+
+/** Rows added in the last <days> days get a light colour; the sheet works it out again every day (version 3). */
+function compNewColour_(days, colour) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(COMP_TAB);
+  if (!sh) return { ok: false, error: 'no tab' };
+  var header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  var c = header.indexOf('Added on');
+  if (c < 0) return { ok: false, error: 'add the "Added on" column first (comp_add_cols)' };
+  colour = /^#[0-9a-f]{6}$/i.test(String(colour || '')) ? colour : NEW_COLOUR;
+  var L = letter_(c + 1), rng = sh.getRange(2, 1, sh.getMaxRows() - 1, sh.getMaxColumns());
+  // "Added on" may hold a real date or a text like 2026-11-23: both are read as a date
+  var f = '=AND($' + L + '2<>"",IFERROR(DATEVALUE($' + L + '2),$' + L + '2)>=TODAY()-' + Number(days) + ')';
+  var rules = sh.getConditionalFormatRules().filter(function (r) {
+    var b = r.getBooleanCondition(); return !(b && String(b.getCriteriaValues()[0] || '').indexOf('TODAY()-') >= 0);
+  });
+  rules.push(SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied(f).setBackground(colour).setRanges([rng]).build());
+  sh.setConditionalFormatRules(rules);
+  sh.getRange(2, c + 1, sh.getMaxRows() - 1, 1).setNumberFormat('yyyy-mm-dd');
+  return { ok: true, formula: f, colour: colour };
+}
+
+/* ---------- flow C: "Ad Library Research" and "Activity log" (version 3) ---------- */
+
+function letter_(c) { var s = ''; while (c > 0) { var m = (c - 1) % 26; s = String.fromCharCode(65 + m) + s; c = (c - m - 1) / 26; } return s; }
+function alrCol_(name) { return ALR_HEADER.indexOf(name) + 1; }
+
+function headerOk_(sh, header) {
+  return sh.getLastColumn() >= header.length &&
+         sh.getRange(1, 1, 1, header.length).getValues()[0].join('|') === header.join('|');
+}
+
+function newTab_(ss, name, header, after) {
+  var sh = ss.getSheetByName(name), fresh = false;
+  if (sh && sh.getLastRow() > 0 && !headerOk_(sh, header))
+    throw new Error('tab "' + name + '" exists with other columns; not changed');
+  if (!sh) { sh = ss.insertSheet(name, after.getIndex()); fresh = true; }   // right of <after>
+  if (sh.getLastRow() === 0) fresh = true;
+  if (sh.getMaxColumns() < header.length) sh.insertColumnsAfter(sh.getMaxColumns(), header.length - sh.getMaxColumns());
+  if (sh.getMaxRows() < 1000) sh.insertRowsAfter(sh.getMaxRows(), 1000 - sh.getMaxRows());
+  if (fresh) {
+    sh.getRange(1, 1, 1, header.length).setValues([header]).setFontWeight('bold').setWrap(true)
+      .setVerticalAlignment('middle').setBackground('#4a86e8').setFontColor('#ffffff');
+    sh.setFrozenRows(1); sh.setRowHeight(1, 48);
+  }
+  return { sh: sh, fresh: fresh };
+}
+
+function alrSetup_(ss) {
+  var comp = ss.getSheetByName(COMP_TAB);
+  if (!comp) return { ok: false, error: 'no "' + COMP_TAB + '" tab' };
+  var a = newTab_(ss, ALR_TAB, ALR_HEADER, comp), sh = a.sh, n = sh.getMaxRows() - 1;
+  var body = function (name) { return sh.getRange(2, alrCol_(name), n, 1); };
+  // Approved: tick boxes are added per row on append; the cell turns green when ticked
+  var rules = sh.getConditionalFormatRules().filter(function (r) {
+    return r.getRanges().every(function (g) { return g.getColumn() !== alrCol_('Approved'); });
+  });
+  rules.push(SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=$' + letter_(alrCol_('Approved')) + '2=TRUE')
+    .setBackground(GREEN).setRanges([body('Approved')]).build());
+  sh.setConditionalFormatRules(rules);
+  Object.keys(ALR_DROPDOWNS).forEach(function (name) {
+    body(name).setDataValidation(SpreadsheetApp.newDataValidation()
+      .requireValueInList(ALR_DROPDOWNS[name], true).setAllowInvalid(true).build());
+  });
+  for (var i = 1; i <= N_ADS; i++) {
+    body('Ad ' + i + ': reach').setNumberFormat('0,"k"');
+    body('Ad ' + i + ': active since').setNumberFormat('0');
+    if (a.fresh) { sh.setColumnWidth(alrCol_('Ad ' + i), 110); sh.setColumnWidth(alrCol_('Ad ' + i + ': active since'), 70);
+                   sh.setColumnWidth(alrCol_('Ad ' + i + ': reach'), 70); }
+  }
+  if (a.fresh) {
+    [['Approved', 80], ['Feedback', 220], ['Product name', 160], ['Products image link', 120], ['Image', 110],
+     ['Tier', 50], ['Why it passed', 260], ['Match note', 260]].forEach(function (w) { sh.setColumnWidth(alrCol_(w[0]), w[1]); });
+  }
+  body('Competitor price').setWrap(true);
+  var g = newTab_(ss, LOG_TAB, LOG_HEADER, sh), lg = g.sh;
+  if (g.fresh) [130, 95, 190, 150, 50, 80, 90, 80, 360, 110].forEach(function (w, i) { lg.setColumnWidth(i + 1, w); });
+  lg.getRange(2, 2, lg.getMaxRows() - 1, 1).setNumberFormat('yyyy-mm-dd');
+  lg.getRange(2, 10, lg.getMaxRows() - 1, 1).setNumberFormat('yyyy-mm-dd');
+  lg.getRange(2, 4, lg.getMaxRows() - 1, 1).setNumberFormat('@');   // page IDs stay text, not rounded numbers
+  return { ok: true, version: VERSION, results_tab_new: a.fresh, log_tab_new: g.fresh,
+           results_url: ss.getUrl() + '#gid=' + sh.getSheetId(), log_url: ss.getUrl() + '#gid=' + lg.getSheetId() };
+}
+
+function alrTab_(ss) {
+  var sh = ss.getSheetByName(ALR_TAB);
+  if (!sh || !headerOk_(sh, ALR_HEADER)) throw new Error('the "' + ALR_TAB + '" tab is missing; call alr_setup first');
+  return sh;
+}
+
+function alrKeys_(sh) {
+  var last = sh.getLastRow();
+  return last < 2 ? [] : sh.getRange(2, alrCol_('Row key'), last - 1, 1).getValues().map(function (r) { return String(r[0]); });
+}
+
+function imageFormula_(link) { return link ? '=IMAGE("' + String(link).replace(/"/g, '') + '")' : ''; }
+
+function alrAppend_(ss, runId, rows) {
+  var sh = alrTab_(ss), have = {};
+  alrKeys_(sh).forEach(function (k) { have[k] = true; });
+  var values = [], skipped = [];
+  rows.forEach(function (row) {
+    var k = String(row['Row key'] || '');
+    if (!k || have[k]) { skipped.push(k); return; }
+    have[k] = true;
+    values.push(ALR_HEADER.map(function (h) {
+      if (h === 'Run ID') return runId || row['Run ID'] || '';
+      if (h === 'Approved') return false;
+      if (h === 'Image') return imageFormula_(row['Products image link']);
+      var v = row[h]; return v === undefined || v === null ? '' : v;
+    }));
+  });
+  var first = sh.getLastRow() + 1;
+  if (values.length) {
+    var free = sh.getMaxRows() - sh.getLastRow();
+    if (free < values.length) sh.insertRowsAfter(sh.getMaxRows(), values.length - free + 500);
+    sh.getRange(first, 1, values.length, ALR_HEADER.length).setValues(values).setVerticalAlignment('top');
+    sh.getRange(first, alrCol_('Approved'), values.length, 1).insertCheckboxes();
+    sh.setRowHeights(first, values.length, 90);
+  }
+  return { ok: true, appended: values.length, skipped: skipped, first_row: values.length ? first : null };
+}
+
+function alrSetAds_(ss, items) {
+  var sh = alrTab_(ss), keys = alrKeys_(sh), done = 0, notFound = [];
+  items.forEach(function (it) {
+    var i = keys.indexOf(String(it['Row key']));
+    if (i < 0) { notFound.push(it['Row key']); return; }
+    var cells = [];
+    for (var s = 0; s < N_ADS; s++) { var ad = (it.ads || [])[s] || {}; cells.push(ad.link || '', ad.active_since || '', ad.reach || ''); }
+    sh.getRange(i + 2, alrCol_('Ad 1'), 1, N_ADS * 3).setValues([cells]); done++;
+  });
+  return { ok: true, set: done, not_found: notFound };
+}
+
+function alrSetFields_(ss, items) {
+  var sh = alrTab_(ss), keys = alrKeys_(sh), done = 0, notFound = [], skipped = [];
+  var locked = { 'Approved': 1, 'Feedback': 1, 'Run ID': 1, 'Row key': 1, 'Image': 1 };
+  items.forEach(function (it) {
+    var i = keys.indexOf(String(it['Row key']));
+    if (i < 0) { notFound.push(it['Row key']); return; }
+    var f = it.fields || {};
+    Object.keys(f).forEach(function (name) {
+      var c = alrCol_(name);
+      if (c < 1 || locked[name]) { skipped.push(name); return; }
+      sh.getRange(i + 2, c).setValue(f[name] === null || f[name] === undefined ? '' : f[name]);
+      if (name === 'Products image link') sh.getRange(i + 2, alrCol_('Image')).setValue(imageFormula_(f[name]));
+    });
+    done++;
+  });
+  return { ok: true, set: done, not_found: notFound, skipped_fields: skipped };
+}
+
+function alrRows_(ss) {
+  var sh = ss.getSheetByName(ALR_TAB);
+  if (!sh) return { ok: true, tab_found: false, rows: [] };
+  var last = sh.getLastRow(), lastCol = sh.getLastColumn();
+  if (last < 2) return { ok: true, tab_found: true, header: ALR_HEADER, rows: [] };
+  var header = sh.getRange(1, 1, 1, lastCol).getValues()[0];
+  var vals = sh.getRange(2, 1, last - 1, lastCol).getDisplayValues();
+  var checks = sh.getRange(2, alrCol_('Approved'), last - 1, 1).getValues();
+  return { ok: true, tab_found: true, header: header, rows: vals.map(function (v, i) {
+    var o = { _row: i + 2 };
+    header.forEach(function (h, j) { if (h) o[h] = v[j]; });
+    o['Approved'] = checks[i][0] === true;
+    return o;
+  }) };
+}
+
+function logAppend_(ss, rows) {
+  var sh = ss.getSheetByName(LOG_TAB);
+  if (!sh || !headerOk_(sh, LOG_HEADER)) return { ok: false, error: 'the "' + LOG_TAB + '" tab is missing; call alr_setup first' };
+  var last = sh.getLastRow(), have = {};
+  if (last > 1) sh.getRange(2, 1, last - 1, 4).getDisplayValues().forEach(function (r) { have[r[0] + '|' + r[3]] = true; });
+  var values = [], skipped = 0;
+  rows.forEach(function (row) {
+    var k = String(row['Run ID'] || '') + '|' + String(row['Facebook page ID'] || '');
+    if (have[k]) { skipped++; return; }
+    have[k] = true;
+    values.push(LOG_HEADER.map(function (h) { var v = row[h]; return v === undefined || v === null ? '' : v; }));
+  });
+  if (values.length) {
+    var free = sh.getMaxRows() - sh.getLastRow();
+    if (free < values.length) sh.insertRowsAfter(sh.getMaxRows(), values.length - free + 1000);
+    sh.getRange(sh.getLastRow() + 1, 1, values.length, LOG_HEADER.length).setValues(values);
+  }
+  return { ok: true, appended: values.length, skipped: skipped, rows: sh.getLastRow() - 1 };
 }
 
 function out_(obj) {
