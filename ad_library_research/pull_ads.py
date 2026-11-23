@@ -8,6 +8,10 @@ breakdown, never counted twice).
 Every ad is sorted to a shop by the web address it shows ("shown domain"): the shop itself, another shop on the
 competitor list (pages are often shared by one competitor's shops, owner 23 Nov), a funnel host of a listed shop,
 or else it stays with the shop whose page it came from, marked as an unknown address.
+The shown domain is only the DISPLAY LINK the advertiser typed, not the landing page: it is often invented
+(23 Nov: smartpower-uk.com, eyes-uk.com, fuel-uk.com, skin-uk.com and calmskin.uk on lavira-shop.com's pages do not
+exist). So the shop here is a first guess; the ad checker (step 5) takes the real landing link from the public Ad
+Library page or Adheart and sorts the ad again.
 
 Ads Meta took down (their text is replaced by "This ad was run by an account or Page we later disabled" or
 "This content was removed ...") are marked removed_by_meta: they show no creative and no address, so they can only

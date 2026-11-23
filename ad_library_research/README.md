@@ -26,6 +26,6 @@ Receiver steps for flow C: `alr_setup` (creates both tabs right of "Funnelish Co
 ## Notes for the next steps
 
 - Ads taken down by Meta (text replaced by "This ad was run by an account or Page we later disabled") are marked `removed_by_meta`. Owner to decide whether they may be Ad 1 (only through Adheart, rule 27).
-- Pages of one shop often advertise shops that are not on the list (lavira-shop.com's pages: smartpower-uk.com, eyes-uk.com, fuel-uk.com, skin-uk.com, calmskin.uk). Kept with `unknown_domain`; the funnel checker decides.
+- Meta's API only gives the **display link** of an ad (typed freely by the advertiser), not the landing page. It is often invented: on lavira-shop.com's pages smartpower-uk.com, eyes-uk.com, fuel-uk.com, skin-uk.com and calmskin.uk do not exist, energy-uk.com is an empty page (checked 23 Nov, owner spotted it). The puller's shop is a first guess; step 5 takes the real landing link (public Ad Library page or Adheart) and sorts again.
 
 - The headless browser is needed for steps 5 and 6. Chromium is in the cloud computer (`/opt/pw-browsers/chromium`), but the Python package `playwright` is not installed in a fresh session; `competitor_list/meta_status.py` imports it.
