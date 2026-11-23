@@ -1,5 +1,6 @@
 #!/bin/bash
-# Keeps following "Other stores" round after round (owner's OK, 2026-11-19) until a round finds no new shops.
+# Follows "Other stores" ONE round at a time. Owner's rule (2026-11-20): every next round needs the owner's go, so
+# this stops after ROUNDS rounds (default 1; ROUNDS=2 ./run_chain.sh only when the owner asked for more).
 # Round N checks the other stores of the shops from round N-1 (round 1: of every shop in the sheet, file
 # rc0_shops.json; when it is missing, every shop in the sheet). Progress is in rc{N}_state{k}.json, so this can be
 # started again after a container restart. In a new session (no data/ folder) it starts again from round 1: shops
@@ -9,7 +10,8 @@ cd "$(dirname "$0")/.."   # repo root: data/ is there
 C=data/competitors
 mkdir -p $C
 N=1
-while true; do
+ROUNDS=${ROUNDS:-1}
+while [ "$N" -le "$ROUNDS" ]; do
   P=$((N-1))
   if [ "$P" -gt 0 ]; then
     python3 - "$P" <<'PY'
@@ -34,4 +36,4 @@ PY
   echo "round $N finished"
   N=$((N+1))
 done
-echo "chain finished: now commit and push competitor_list/not_listed.jsonl"
+echo "chain stopped after $((N-1)) round(s); ask the owner before the next one. Now commit and push competitor_list/not_listed.jsonl"

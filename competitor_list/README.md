@@ -50,7 +50,7 @@ Run every command from the repo root: the scripts read and write the shared `dat
 
 ### Run scripts (rounds so far)
 
-`run_recheck.sh`, `run_rounds.sh`, `run_round2.sh`, `resume_round2.sh`, `run_r2b.sh`, `run_r2c.sh`, `run_round3.sh`, `run_round4.sh` and `run_chain.sh`. Each one runs a round of `bulk_competitors.py` in 3 parallel parts and then `fill_proven.py`. `run_chain.sh` keeps following other stores round after round until a round finds no new shops. `fix_recheck.py` was a one-off repair of the first recheck (18 Nov).
+`run_recheck.sh`, `run_rounds.sh`, `run_round2.sh`, `resume_round2.sh`, `run_r2b.sh`, `run_r2c.sh`, `run_round3.sh`, `run_round4.sh` and `run_chain.sh`. Each one runs a round of `bulk_competitors.py` in 3 parallel parts and then `fill_proven.py`. `run_chain.sh` follows other stores for one round and then stops (`ROUNDS=n` for more): each next round needs the owner's go. `fix_recheck.py` was a one-off repair of the first recheck (18 Nov).
 
 ## Secrets
 

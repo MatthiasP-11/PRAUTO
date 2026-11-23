@@ -1,6 +1,6 @@
 # PRAUTO: current state
 
-_Last updated: 2026-11-21. This file on `main` is the current record. Read it and `README.md` at the start of every session. Update it at the end of every session and every working day, then commit, push and merge into `main` (rules in `README.md` and `CLAUDE.md`)._
+_Last updated: 2026-11-23. This file on `main` is the current record. Read it and `README.md` at the start of every session. Update it at the end of every session and every working day, then commit, push and merge into `main` (rules in `README.md` and `CLAUDE.md`)._
 
 Two automations live here (see `README.md`): **product research ("Auto PR")** in `product_research/` and the **competitor list ("Funnelish Competitors")** in `competitor_list/`.
 
@@ -21,8 +21,9 @@ Two automations live here (see `README.md`): **product research ("Auto PR")** in
 - Own spreadsheet with its own Apps Script receiver `comp_receiver.gs` **version 2** (ping, read_tab, comp_setup, comp_add_cols, comp_dropdown, comp_write, comp_delete; grows the tab when full).
 - Tab has **1,907 shop rows**, 16 columns (ping, 20 Nov).
 - Done rounds: AdTruffle collection (`competitors_at.py`), evidence builder, bulk fill (Adheart + Meta + funnel visit), recheck (18 Nov), round 2 (+ resume, r2b, r2c), round 3, round 4, Proven competitor column, Main niches from ad texts.
-- Chain runner `run_chain.sh` (follow "Other stores" until a round finds none), restartable from the sheet (rc rounds).
-- Junk filter (`junk.py`): throwaway/redirect/tracker domains and clickbank.net stay out.
+- Chain runner `run_chain.sh`: follows "Other stores" one round per run (owner's go needed for each round), restartable from the sheet (rc rounds).
+- Junk filter (`junk.py`): throwaway/redirect/tracker domains and clickbank.net stay out. 20 Nov: the owner removed 151 random-looking rows + clickbank.net (none had owner notes; only 2 were active, owner: not relevant). They are in `not_listed.jsonl`. teethcaredirect.com was removed by mistake and put back (row 1907).
+- 23 Nov: owner's rules written into `CLAUDE.md`.
 - **"Found in" is filled** for 1,905 of the 1,907 rows (checked 20 Nov). The two empty ones are elverrashop.com and calira-shop.com, which the owner added by hand on 18 Nov without a full check. A recheck never removes items from "Found in". It only adds new ones. In a new session, a newly found shop gets "Adheart" only, not the research-tab names, because the copies of the research tabs (`data/competitors/sheets/`) are gone. `dump_sheets.py` (20 Nov) makes them again but is far too slow: "Prod research B&H" (~52,000 rows) copies at ~2,000 rows per 6–7 min, so 3+ hours, and Google cut the connection. It is not run automatically.
 - `rx.py` receiver helper now in the repo (no longer in a scratch folder). Rechecks no longer repeat items in list columns.
 - 20 Nov: repo split into `product_research/` and `competitor_list/`.
@@ -31,7 +32,7 @@ Two automations live here (see `README.md`): **product research ("Auto PR")** in
 ## 2. Running
 
 - **Nothing is running in this container** (checked 20 Nov: no processes, no `data/` folder).
-- `data/` is not committed and lives only in the container that made it. The last chain run (`run_chain.sh`, rc rounds) ran in an earlier session; its progress files (`data/competitors/rc*_state*.json`) are gone with that container. **Whether the chain finished is not confirmed.** `run_chain.sh` can now start in a new session as it is: a dry run of round 1 from the sheet finds **1,098 other stores not yet in the tab** (814 of them other stores of proven shops). Some were probably checked and rejected before, but that record was lost with the old container, so they are checked once more.
+- `data/` is not committed and lives only in the container that made it. The last chain run (`run_chain.sh`, rc rounds) ran in an earlier session; its progress files (`data/competitors/rc*_state*.json`) are gone with that container. **The owner stopped the chain on 20 Nov** (they only wanted the round of the 516 shops' other stores; that round, round 4, finished). `run_chain.sh` can now start in a new session as it is: a dry run of round 1 from the sheet finds **1,098 other stores not yet in the tab** (814 of them other stores of proven shops). Some were probably checked and rejected before, but that record was lost with the old container, so they are checked once more.
 - No scheduled routine exists yet (planned, PRD W11). No Slack messages are sent.
 
 ## 3. Secrets and keys (names only, never values)
@@ -68,7 +69,7 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 
 ### Competitor list
 - [ ] **Owner decides** how new shops get the research-tab names in "Found in": (a) recommended, a new receiver action that finds the shop domains inside Apps Script and returns only those (expected minutes, not measured; owner publishes a new version), or (b) copy every tab except "Prod research B&H" (minutes, but that tab is missing from "Found in").
-- [ ] Restart `run_chain.sh` (1,098 other stores to check), then commit and push `competitor_list/not_listed.jsonl`.
+- [ ] **Waits for the owner's go:** next round of `run_chain.sh` (one round per go; 1,098 other stores not checked yet), then commit and push `competitor_list/not_listed.jsonl`.
 - [ ] Keep rechecking status / activity of the 1,907 shops on a schedule (no schedule yet).
 - [ ] Remove the one-off scripts once no longer needed (`fix_recheck.py`, old `run_r2*.sh` / `resume_round2.sh`), owner's call.
 
