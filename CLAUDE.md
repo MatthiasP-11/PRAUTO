@@ -63,7 +63,7 @@ PRAUTO is the repo and project name. It holds two automations: **flow A, "Produc
 
 ## Current state
 
-_Last updated: 2026-11-23 (night, flow C test run written). Update this part at the end of every session and every working day (see "Rules for every session")._
+_Last updated: 2026-11-24 (flow C test run: owner's layout and content feedback done). Update this part at the end of every session and every working day (see "Rules for every session")._
 
 ### 1. Done
 
@@ -83,7 +83,7 @@ _Last updated: 2026-11-23 (night, flow C test run written). Update this part at 
 - 23 Nov: `meta_search.py` now includes GB and adds UK reach from Meta's per-country breakdown (checked on 242 ads: no double counting).
 
 #### Flow B: Funnelish Competitors
-- Own spreadsheet with its own Apps Script receiver `comp_receiver.gs` **version 3 live** (23 Nov) (ping, read_tab, comp_setup, comp_add_cols, comp_dropdown, comp_write, comp_delete; grows the tab when full).
+- Own spreadsheet with its own Apps Script receiver `comp_receiver.gs` **version 4 live** (24 Nov) (ping, read_tab, comp_setup, comp_add_cols, comp_dropdown, comp_write, comp_delete; grows the tab when full).
 - Tab has **1,907 shop rows**, 18 columns (23 Nov: "Added on" and "Tier" added).
 - Done rounds: AdTruffle collection (`competitors_at.py`), evidence builder, bulk fill (Adheart + Meta + funnel visit), recheck (18 Nov), round 2 (+ resume, r2b, r2c), round 3, round 4, Proven competitor column, Main niches from ad texts.
 - Chain runner `run_chain.sh`: follows "Other stores" one round per run (owner's go needed for each round), restartable from the sheet (rc rounds).
@@ -148,7 +148,7 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 - [x] Build steps 7–8 (23 Nov): `build_candidates.py`, `write_rows.py`; used-ad record (18,325 + 50 Auto PR + 7,187 ClickUp Meta ad IDs) in `data/ad_library/used_ads.json`, ClickUp catalogue rebuilt (2,133 tasks).
 - [x] **Test run C-2026-11-23-1 written 23 Nov with the owner's go:** 10 rows in "Ad Library Research" (sheet rows 2–11) and 137 lines in "Activity log" (next checks of these pages due 30 Nov, empty pages 23 Dec). Reach was first sent divided by 1,000 (showed "0k"); fixed the same evening with `alr_set_ads` (full numbers; the tab shows them as "225k").
 - [x] 24 Nov, owner's feedback on the layout and contents: Kind/SKU fixed by the owner's rules (FuelSync = Relaunch CHP959, VisionPro = Relaunch ZA BHP582 + new CH, Velodent = Relaunch CHP261, the rest New funnel CH), Competitor price = 1-piece price in local currency and EUR, OptiWatt's real order page /ow/sp. Written to the 10 rows with `alr_set_fields`.
-- [ ] **Owner publishes `comp_receiver.gs` version 4** (step `alr_layout`: copies the old "Auto PR" tab's look, incl. a different colour per Ad 1–6 header). Then: `alr_layout` with `source_id` = the Product & Creative Research spreadsheet, `source_tab` "Auto PR", first read-only, then `apply: true`; then `alr_setup` (Kind drop-down without "Possible relaunch").
+- [x] 24 Nov: owner published `comp_receiver.gs` **version 4**; `alr_layout` copied the old "Auto PR" tab's look onto "Ad Library Research" (all 39 columns; blue headers, Ad 1–6 green/blue/pink/orange/red/purple, no text wrapping except Competitor price, row height 90, first row and 2 columns frozen; Tier styled like "Proven competitor"); `alr_setup` re-run (Kind drop-down: Relaunch / New funnel). Old layout saved in `data/ad_library/old_layout.json`.
 - [ ] **Owner reviews the 10 rows** (Approved tick box, Feedback). Next run only after their go. Data in `data/ad_library/C-2026-11-23-1/` (lost if the computer is wiped: rebuild with pull_ads → check_ads --fillers → check_funnels → build_candidates). For the test run the judged step (step 7) is done by Claude in the session, like flow A's test run 1.
 - [ ] Ask the owner: 12 rows have Adheart's "ecomm, nutra, novel" in "Main niches" (against the rule) and 381 rows have it empty; Owner said 23 Nov: let it run. `competitor_list/refill_niches.py` works out a proposal for **455 rows** (empty or with Adheart words) into `competitor_list/niche_proposal.json` (in the repo; `push_niches.sh` commits and pushes it every 20 minutes), writes nothing. About 1 shop per minute (~7–8 hours). Show the owner the list, then `--write` only after their OK. **If the run stopped** (restart, wiped computer, new session): `nohup python3 -u competitor_list/refill_niches.py >> data/competitors/niche_proposal.log 2>&1 &` and `nohup competitor_list/push_niches.sh > data/competitors/push_niches.log 2>&1 &`; shops already in the proposal are skipped. Tell the owner what was lost (at most 20 minutes).
 - [ ] **Ask the owner** when the first pages are still empty after their 90-day check (no ads in 30 + 90 days): should such pages be skipped from then on? Not before. The Python package `playwright` is missing in a fresh cloud session (needed by steps 5–6 and by `competitor_list/meta_status.py`); Chromium itself is at `/opt/pw-browsers/chromium`.
