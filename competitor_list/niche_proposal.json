@@ -448,5 +448,47 @@
 "old": "nutra",
 "new": "",
 "ads": 141
+},
+{
+"shop": "de-morgeskin.com",
+"old": "ecomm, nutra, novel",
+"new": "Skin care (wrinkles, anti-aging, eye bags), Home & gadgets (home / gadgets)",
+"ads": 1674
+},
+{
+"shop": "au-morgeskin.com",
+"old": "ecomm, nutra, novel",
+"new": "Joints & pain",
+"ads": 568
+},
+{
+"shop": "my-morgeskin.com",
+"old": "ecomm, nutra, novel",
+"new": "Skin care (wrinkles, eye bags)",
+"ads": 1653
+},
+{
+"shop": "es-morgeskin.com",
+"old": "nutra, ecomm, novel",
+"new": "Skin care (wrinkles, eye bags)",
+"ads": 1049
+},
+{
+"shop": "tryendolab.com",
+"old": "ecomm, nutra, edu",
+"new": "Weight loss, Joints & pain",
+"ads": 3242
+},
+{
+"shop": "ovenya.com",
+"old": "ecomm, finance, edu",
+"new": "",
+"ads": 981
+},
+{
+"shop": "drink-dailixir.com",
+"old": "nutra, ecomm",
+"new": "Digestion (gut / bloating)",
+"ads": 172
 }
 ]

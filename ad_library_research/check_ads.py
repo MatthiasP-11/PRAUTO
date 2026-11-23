@@ -25,6 +25,7 @@ from adheart import page_ads                           # noqa: E402
 from pull_ads import root                              # noqa: E402
 
 CHROMIUM = "/opt/pw-browsers/chromium"
+ADHEART_AD = "https://adheart.me/en/ads/s_"
 NOT_A_SHOP = {"facebook.com", "fb.com", "google.com", "instagram.com", "fb.me", "m.me", "whatsapp.com", ""}
 
 
@@ -102,7 +103,9 @@ def main():
         if available:
             row_link, link_source = x["link"], "meta"
         elif h:
-            row_link, link_source = "adheart:" + h["advertisementId"], "adheart"   # web link format: ask the owner
+            # owner, 23 Nov: s_<Meta ad ID> opens exactly this ad; the s_ number in Adheart's picture address is often
+            # an older copy of the same creative (other dates, other reach), so it is never used
+            row_link, link_source = ADHEART_AD + str(x["ad_id"]), "adheart"
         else:
             row_link, link_source = "", ""
         media = (h or {}).get("media") or []
