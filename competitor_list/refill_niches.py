@@ -2,10 +2,12 @@
 ("ecomm", "nutra", "novel"), which the owner does not want (CLAUDE.md, "Main niches").
 
 Step 1 (default, writes nothing): works the new value out for each such row and saves the proposal to
-data/competitors/niche_proposal.json, one line per shop, so the owner can see the list first.
+competitor_list/niche_proposal.json (committed, so a new session carries on from it), one line per shop, so the owner can see the list first.
 Step 2 (only after the owner's OK): --write sends the saved proposal (only rows with a new, non-empty value).
     python3 competitor_list/refill_niches.py            # proposal
     python3 competitor_list/refill_niches.py --write    # write the saved proposal
+A stopped run (restart, wiped computer, new session) is started again with the first command: shops already in the
+proposal are skipped. While it runs, competitor_list/push_niches.sh commits and pushes the proposal every 20 minutes.
 """
 import json, os, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -17,7 +19,7 @@ from adheart import shop_ads
 from niche import niches
 from bulk_competitors import product_name, link, root, host_of
 
-OUT = Path("data/competitors/niche_proposal.json")
+OUT = Path(__file__).resolve().parent / "niche_proposal.json"   # in the repo: pushed regularly, survives a wiped computer
 BAD = re.compile(r"\b(ecomm|nutra|novel)\b", re.I)
 
 
