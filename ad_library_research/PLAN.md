@@ -117,7 +117,7 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 
 **The product**
 - **19.** Pills, capsules and supplements in at most 10% of rows. No syrups, food, e-books.
-- **20.** No sex products for now.
+- **20.** No sex products for now (owner, 23 Nov). **Not OK:** sex toys and such (vibrators, other toys, arousal products used during sex) and erection aids. **OK:** intimacy health (pelvic floor, vaginal dryness, menopause, incontinence, prostate) and libido or potency supplements (rule 19's 10% cap on supplements still applies). Judge by the order page, not the advertorial (Comfortis: "relaxation" in the advertorial, a vibrator on the order page).
 - **23.** Products in season (now winter: heaters yes, summer products no).
 - **24.** Shoes and clothing allowed when fully Funnelish with at most 2 variants.
 - Not offered: Pillowdaddy's neck therapy pillow.
