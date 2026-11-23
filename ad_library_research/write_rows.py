@@ -27,7 +27,7 @@ def sheet_row(r):
     for i, ad in enumerate((r.get("ads") or [])[:N_ADS], 1):
         out[f"Ad {i}"] = ad.get("link", "")
         out[f"Ad {i}: active since"] = ad.get("active_since", "")
-        out[f"Ad {i}: reach"] = round(ad["reach"] / 1000) if ad.get("reach") else ""   # the tab shows reach in k
+        out[f"Ad {i}: reach"] = ad.get("reach") or ""     # full number: the tab's format shows it as "225k" by itself
     return out
 
 

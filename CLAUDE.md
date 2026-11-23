@@ -63,7 +63,7 @@ PRAUTO is the repo and project name. It holds two automations: **flow A, "Produc
 
 ## Current state
 
-_Last updated: 2026-11-23 (late evening, flow C build started). Update this part at the end of every session and every working day (see "Rules for every session")._
+_Last updated: 2026-11-23 (night, flow C test run written). Update this part at the end of every session and every working day (see "Rules for every session")._
 
 ### 1. Done
 
@@ -146,7 +146,8 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 - [x] Owner's line 23 Nov (PLAN.md rule 20): sex toys and erection aids not OK for now; intimacy health and potency supplements OK.
 - [x] Adheart ad link for the rows: `https://adheart.me/en/ads/s_<Meta ad ID>` (owner tested 23 Nov).
 - [x] Build steps 7–8 (23 Nov): `build_candidates.py`, `write_rows.py`; used-ad record (18,325 + 50 Auto PR + 7,187 ClickUp Meta ad IDs) in `data/ad_library/used_ads.json`, ClickUp catalogue rebuilt (2,133 tasks).
-- [ ] **Test run C-2026-11-23-1: 10 rows built (dry run), shown to the owner, waiting for their go to write** (`python3 ad_library_research/write_rows.py --run-id C-2026-11-23-1 --write`). Data in `data/ad_library/C-2026-11-23-1/` (lost if the computer is wiped: rebuild with pull_ads → check_ads --fillers → check_funnels → build_candidates). For the test run the judged step (step 7) is done by Claude in the session, like flow A's test run 1.
+- [x] **Test run C-2026-11-23-1 written 23 Nov with the owner's go:** 10 rows in "Ad Library Research" (sheet rows 2–11) and 137 lines in "Activity log" (next checks of these pages due 30 Nov, empty pages 23 Dec). Reach was first sent divided by 1,000 (showed "0k"); fixed the same evening with `alr_set_ads` (full numbers; the tab shows them as "225k").
+- [ ] **Owner reviews the 10 rows** (Approved tick box, Feedback). Next run only after their go. Data in `data/ad_library/C-2026-11-23-1/` (lost if the computer is wiped: rebuild with pull_ads → check_ads --fillers → check_funnels → build_candidates). For the test run the judged step (step 7) is done by Claude in the session, like flow A's test run 1.
 - [ ] Ask the owner: 12 rows have Adheart's "ecomm, nutra, novel" in "Main niches" (against the rule) and 381 rows have it empty; Owner said 23 Nov: let it run. `competitor_list/refill_niches.py` works out a proposal for **455 rows** (empty or with Adheart words) into `competitor_list/niche_proposal.json` (in the repo; `push_niches.sh` commits and pushes it every 20 minutes), writes nothing. About 1 shop per minute (~7–8 hours). Show the owner the list, then `--write` only after their OK. **If the run stopped** (restart, wiped computer, new session): `nohup python3 -u competitor_list/refill_niches.py >> data/competitors/niche_proposal.log 2>&1 &` and `nohup competitor_list/push_niches.sh > data/competitors/push_niches.log 2>&1 &`; shops already in the proposal are skipped. Tell the owner what was lost (at most 20 minutes).
 - [ ] **Ask the owner** when the first pages are still empty after their 90-day check (no ads in 30 + 90 days): should such pages be skipped from then on? Not before. The Python package `playwright` is missing in a fresh cloud session (needed by steps 5–6 and by `competitor_list/meta_status.py`); Chromium itself is at `/opt/pw-browsers/chromium`.
 

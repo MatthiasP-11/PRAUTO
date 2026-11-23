@@ -14,7 +14,7 @@ Finds winning products by pulling the ads of the shops on the competitor list (f
 | 6 | Funnel checker (`check_funnels.py`: Funnelish proof, online, advertorial → order page by clicking, prices, cheapest, variants, quiz, picture) | Done 23 Nov. Test on the 54 funnels: 53 Funnelish (fioraluna.com/DermaBalance not), 43 online, 10 show Funnelish's error page (offline), no bot checks, no quiz; order page found for 42 of the 43 online. Fixed on the way: Funnelish pages load pictures from Shopify's servers (not a Shopify page); prices written "39,95€"; advertorials that mention prices are clicked through. The share picture (og:image) is sometimes a flag: the judged step looks at every picture (rule 29). |
 | 7 | Judged step: `build_candidates.py` (mechanical: groups ads into products, Ad 1, own ads, used-ad check, ClickUp hints) + Claude's judgement in the session for the test run | Done 23 Nov for test run C-2026-11-23-1: 37 products with a valid Ad 1 from 6 shops; 10 chosen (see CLAUDE.md). Product pictures: the order page's share picture is useless (flags, icons); the first large gallery photos are collected and looked at by eye (rule 29). |
 | 8 | Writer (`write_rows.py`, dry run by default; rows by Row key, log lines by Run ID + page ID) | Done 23 Nov. |
-| 9 | Test run (tier A first, stops at 10 rows) | Not started |
+| 9 | Test run (tier A first, stops at 10 rows) | Done 23 Nov: run C-2026-11-23-1, 10 rows + 137 log lines written with the owner's go (first 6 tier A shops). Waiting for the owner's review. |
 
 ## Sheet tabs (competitor spreadsheet, receiver `comp_receiver.gs`)
 
