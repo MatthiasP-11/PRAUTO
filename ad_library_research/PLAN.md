@@ -47,6 +47,10 @@ The owner's decision was to show the tiers in the competitor list. Because flow 
 
 1. **Run ID.** Each run gets an ID, for example `C-2026-11-24-1`.
 2. **Pick the pages.** Read the list and the activity log. A page is due when it was never checked, or its last check was at least **7 days ago (tiers A and B), 14 days (tier C) or 30 days (tier D)**. Order: A, then B, then C, then D. Until every A, B and C page has been checked once, no D page is checked. A run that stops halfway carries on from the log next time. A run can be aimed at one category through "Main niches" (for example only winter products).
+   - **Order inside a tier** (owner, 23 Nov): first the shops the owner named as winners and the shops on the owner's proven lists (`winning_funnels_seed.csv`), then the shops with the most Facebook pages.
+   - **Shop by shop:** all pages of one shop are checked together. A shop without a Facebook page ID is noted in the log and skipped.
+   - **Pages shared by several shops** (2,724 on 23 Nov): usually the same competitor using their pages for several of their shops (owner, 23 Nov). Such a page is pulled once per run, the first time one of its shops comes up, and its ads are sorted to each shop by the domain the ad shows.
+   - **Pages with no ads** (owner, 23 Nov): a page with no ads in the last 200 days gets the note "no ads" in the log and is next checked after **30 days**, whatever its tier. Still empty then: next check after **90 days**. As soon as it shows ads again, it goes back to its tier's gap. An empty page is never removed from the competitor list. **When a page is still empty after the 90 days, ask the owner** whether to start skipping such pages; never skip them without that answer.
 3. **Pull the ads** from the Meta Ad Library, 10 pages per lookup, with the existing speed control (`meta_search.py`) so Meta's hourly limit is never hit. First check of a page: the last 200 days. Later checks: only ads that ran since the last check.
 4. **Find Ad 1 candidates:** at least 8 days running, at least 20,000 reach, at least 1,000 reach per day, in one of our countries (rules 2 and 5).
 5. **Open each candidate** on the public Ad Library page: available or not, creative, landing link (Adheart if Meta doesn't show it). Ad 1 must land on a Funnelish page (rule 1).
@@ -158,6 +162,7 @@ A schedule and Slack messages come only when the owner decides.
 2. **"Added on" for existing rows:** their "Checked on" date.
 3. **Tiers:** a new first tier for shops that are Funnelish confirmed, proven and active (now A to D, section 4).
 4. **Run limit:** the test run stops at 10 rows.
+5. **Order inside a tier, shared pages, pages with no ads** (23 Nov): see section 5, step 2.
 
 ## 10. Still waiting for
 

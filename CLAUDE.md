@@ -137,7 +137,8 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 #### Flow C
 - [x] Owner approved `ad_library_research/PLAN.md` (23 Nov).
 - [x] Owner published `comp_receiver.gs` version 3; tabs created; "Added on" and "Tier" filled (23 Nov).
-- [ ] Build steps 3–9 of the plan (page picker next). The Python package `playwright` is missing in a fresh cloud session (needed by steps 5–6 and by `competitor_list/meta_status.py`); Chromium itself is at `/opt/pw-browsers/chromium`.
+- [ ] Build steps 3–9 of the plan (page picker next; owner's page-picking decisions of 23 Nov are in PLAN.md section 5, step 2).
+- [ ] **Ask the owner** when the first pages are still empty after their 90-day check (no ads in 30 + 90 days): should such pages be skipped from then on? Not before. The Python package `playwright` is missing in a fresh cloud session (needed by steps 5–6 and by `competitor_list/meta_status.py`); Chromium itself is at `/opt/pw-browsers/chromium`.
 
 #### Flow B: Funnelish Competitors
 - [ ] **Waits for the owner's go:** next round of `run_chain.sh` ("Found in" now works in a new session through `find_shops`) (one round per go; 1,098 other stores not checked yet), then commit and push `competitor_list/not_listed.jsonl`.
