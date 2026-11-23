@@ -137,7 +137,9 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 #### Flow C
 - [x] Owner approved `ad_library_research/PLAN.md` (23 Nov).
 - [x] Owner published `comp_receiver.gs` version 3; tabs created; "Added on" and "Tier" filled (23 Nov).
-- [ ] Build steps 3–9 of the plan (page picker next; owner's page-picking decisions of 23 Nov are in PLAN.md section 5, step 2).
+- [x] Build step 3, page picker `ad_library_research/pick_pages.py` (23 Nov, reads only; owner's decisions in PLAN.md section 5, step 2).
+- [ ] Build steps 4–9 (ad puller next). For the test run the judged step (step 7) is done by Claude in the session, like flow A's test run 1.
+- [ ] Ask the owner: 12 rows have Adheart's "ecomm, nutra, novel" in "Main niches" (against the rule) and 381 rows have it empty; refill them with `niche.py`?
 - [ ] **Ask the owner** when the first pages are still empty after their 90-day check (no ads in 30 + 90 days): should such pages be skipped from then on? Not before. The Python package `playwright` is missing in a fresh cloud session (needed by steps 5–6 and by `competitor_list/meta_status.py`); Chromium itself is at `/opt/pw-browsers/chromium`.
 
 #### Flow B: Funnelish Competitors

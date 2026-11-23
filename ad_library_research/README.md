@@ -8,7 +8,7 @@ Finds winning products by pulling the ads of the shops on the competitor list (f
 |---|---|---|
 | 1 | Receiver: `competitor_list/comp_receiver.gs` version 3 (results tab, activity log, colour for new shops) | Done: published by the owner on 23 Nov; both tabs created (empty). |
 | 2 | Flow B: "Added on" and "Tier" columns (`competitor_list/tier.py`, `fill_added_tier.py`, hooks in `bulk_competitors.py` and `run_chain.sh`) | Done 23 Nov with the owner's go: "Added on" (column C) and "Tier" (column G) filled for all 1,907 rows; tiers A 153, B 233, C 189, D 1,332. |
-| 3 | Page picker | Not started |
+| 3 | Page picker (`pick_pages.py`, reads only) | Done 23 Nov. Dry run: 572 shops due, 5,665 pages (A 151 shops / 1,440 pages, B 232 / 2,908, C 189 / 1,317); D waits (1,330 shops). First: lavira-shop.com, solblom.com, lutanova.com. 5 shops have no page ID: calira-shop.com, ausevia.com (A), kliewe.de (B), elverrashop.com, shoplenura.com (D). |
 | 4 | Ad puller (builds on `product_research/meta_search.py`) | Not started |
 | 5 | Ad checker (public Ad Library page, Adheart) | Not started |
 | 6 | Funnel checker | Not started |
