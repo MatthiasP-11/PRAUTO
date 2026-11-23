@@ -1,6 +1,6 @@
-# Product research automation ("Auto PR")
+# Flow A: Product Research
 
-One of the two automations in PRAUTO (the other is [`../competitor_list/`](../competitor_list/)). Commands below are run from the repo root, where the shared `data/` folder is.
+One of the two automations in PRAUTO (the other is flow B, Funnelish Competitors, [`../competitor_list/`](../competitor_list/)). Commands below are run from the repo root, where the shared `data/` folder is.
 
 PRAUTO finds competitor products worth copying, so nobody has to search for them by hand. It looks for strong Facebook ads that send people to a Funnelish funnel, checks each product against Matthias The Great's rules, and writes the products that pass as rows in the **"Auto PR"** tab of the *Product & Creative Research* Google Sheet. Matthias The Great then ticks Approved, or writes feedback, on every row.
 

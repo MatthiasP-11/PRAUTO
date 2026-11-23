@@ -2,13 +2,13 @@
 
 _Last updated: 2026-11-23. This file on `main` is the current record. Read it and `README.md` at the start of every session. Update it at the end of every session and every working day, then commit, push and merge into `main` (rules in `README.md` and `CLAUDE.md`)._
 
-Two automations live here (see `README.md`): **product research ("Auto PR")** in `product_research/` and the **competitor list ("Funnelish Competitors")** in `competitor_list/`.
+Two automations live here (see `README.md`): **flow A, "Product Research"** in `product_research/` and **flow B, "Funnelish Competitors"** in `competitor_list/`. (23 Nov: the owner renamed flow A; "Auto PR" is now only the name of its sheet tab.)
 
 ---
 
 ## 1. Done
 
-### Product research ("Auto PR")
+### Flow A: Product Research
 - Memo (Checkpoint 1) and PRD written (`product_research/docs/`). PRD status: **Draft, waiting for the owner's approval**.
 - Owner's rule list agreed point by point, last update 16–17 Nov (`docs/owner_feedback_rules.md`).
 - Working code: `catalogue.py` (ClickUp, ~2,091 tasks), `sweep.py` (AdTruffle), `gethookd_sweep.py` (GetHookd), `meta_search.py` (Meta Ad Library API with usage pacing), `keys.py`.
@@ -17,7 +17,7 @@ Two automations live here (see `README.md`): **product research ("Auto PR")** in
 - "Auto PR" tab: **18 rows** (ping, 20 Nov).
 - All cloud dependencies proven (PRD §11), except Afterlib (blocked in the cloud on purpose).
 
-### Competitor list ("Funnelish Competitors")
+### Flow B: Funnelish Competitors
 - Own spreadsheet with its own Apps Script receiver `comp_receiver.gs` **version 2** (ping, read_tab, comp_setup, comp_add_cols, comp_dropdown, comp_write, comp_delete; grows the tab when full).
 - Tab has **1,907 shop rows**, 16 columns (ping, 20 Nov).
 - Done rounds: AdTruffle collection (`competitors_at.py`), evidence builder, bulk fill (Adheart + Meta + funnel visit), recheck (18 Nov), round 2 (+ resume, r2b, r2c), round 3, round 4, Proven competitor column, Main niches from ad texts.
@@ -41,7 +41,7 @@ Two automations live here (see `README.md`): **product research ("Auto PR")** in
 |---|---|---|
 | `ADTRUFFLE_KEY` | env variable (cloud) / macOS keychain | `product_research/sweep.py`, `competitor_list/competitors_at.py` |
 | `CLICKUP_TOKEN` | env variable / keychain | `product_research/catalogue.py` |
-| `AUTO_PR_URL` | env variable / keychain | Auto PR receiver web app address |
+| `AUTO_PR_URL` | env variable / keychain | Product Research receiver web app address |
 | `AUTO_PR_SECRET` | env variable / keychain; also the **script property** `AUTO_PR_SECRET` in both Apps Script projects | both receivers |
 | `COMP_URL` | env variable / keychain | competitor list receiver web app address (`rx.py`) |
 | GetHookd token | network secret of the cloud environment (proxy adds it for `app.gethookd.ai`); optional env override `GETHOOKD_TOKEN` | `gethookd_sweep.py` |
@@ -52,10 +52,12 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 
 ## 4. Open tasks
 
-### Product research (PRD §12 work items)
+- [ ] **Owner decides** whether to also rename the "Auto PR" sheet tab, `auto_pr_receiver.gs` and the `AUTO_PR_URL` / `AUTO_PR_SECRET` secrets to the new name "Product Research" (one step together: tab, new script version, secrets in the cloud and on the Mac, code).
+
+### Flow A: Product Research (PRD §12 work items)
 - [ ] Owner approves the PRD and `judge_instructions.md` (W6, not written yet).
 - [ ] W1 Afterlib backfill on the owner's Mac → `docs/afterlib_cache.json` + how-to.
-- [ ] W2 `used_ads.py` (used-ad record from receiver, catalogue, Afterlib cache, Auto PR rows).
+- [ ] W2 `used_ads.py` (used-ad record from receiver, catalogue, Afterlib cache, "Auto PR" tab rows).
 - [ ] W3 tests per rule in `tests/`.
 - [ ] W4 `rules.py`; `sweep.py` survives a failing store and stops at its budget.
 - [ ] W5 `pages.py` (Funnelish markers, order page, prices).
@@ -67,7 +69,7 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 - [ ] W13 README update; fold `docs/prd_working_notes.md` into the PRD and remove it (owner's call).
 - [ ] Reach the run target (at least 8, max 10–12 rows per run in the test phase).
 
-### Competitor list
+### Flow B: Funnelish Competitors
 - [ ] **Owner decides** how new shops get the research-tab names in "Found in": (a) recommended, a new receiver action that finds the shop domains inside Apps Script and returns only those (expected minutes, not measured; owner publishes a new version), or (b) copy every tab except "Prod research B&H" (minutes, but that tab is missing from "Found in").
 - [ ] **Waits for the owner's go:** next round of `run_chain.sh` (one round per go; 1,098 other stores not checked yet), then commit and push `competitor_list/not_listed.jsonl`.
 - [ ] Keep rechecking status / activity of the 1,907 shops on a schedule (no schedule yet).

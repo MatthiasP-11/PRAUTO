@@ -195,14 +195,14 @@
 **The cost guard** (in `run.py gather`, before the sweep). AdTruffle counts every ad it shows for the first time.
 - The run reads `/v1/usage`. Its budget is the smallest of: 1,500 new ads; the API's remaining new ads today minus 200; and the month's remaining fair use minus a reserve of 300 new ads for each day left in the period (the team's own use in the app, about 285 a day).
 - The run never goes past **2,000 new ads per day** (the API limit) or **20,000 per month** (the fair use, shared with the team).
-- If the budget is below 150, the run skips the sweep and posts "Auto PR run skipped: AdTruffle budget is low (N left today, M left this month)".
+- If the budget is below 150, the run skips the sweep and posts "Product Research run skipped: AdTruffle budget is low (N left today, M left this month)".
 - The report records the budget used. A full sweep used about 200 new ads today, because most ads were already opened by the team.
 
 **The Slack note** (to be approved by the owner; W10). After a run with rows:
 
-> Auto PR run Monday 16 Nov: 14 new rows in the Auto PR tab: 8 relaunches (5 ZA, 3 CH) and 6 new funnels for CH. 3 rows are marked "possible relaunch" and 1 row has a flag, please look at those first. 9 earlier rows got extra ads. Rejected this run: 21 ads we already used, 4 products with sizes or colours, 3 over €60, 1 page without Funnelish. Open the rows: <link to the Auto PR tab>. Please tick Approved or write feedback in each row.
+> Product Research run Monday 16 Nov: 14 new rows in the Auto PR tab: 8 relaunches (5 ZA, 3 CH) and 6 new funnels for CH. 3 rows are marked "possible relaunch" and 1 row has a flag, please look at those first. 9 earlier rows got extra ads. Rejected this run: 21 ads we already used, 4 products with sizes or colours, 3 over €60, 1 page without Funnelish. Open the rows: <link to the Auto PR tab>. Please tick Approved or write feedback in each row.
 
-After a run with no rows: "Auto PR run Monday 16 Nov: no new product passed the rules today. Rejected: …" After a failed run: "Auto PR run Monday 16 Nov stopped at <step>: <short reason>. Nothing more was written to the sheet. It can be run again safely."
+After a run with no rows: "Product Research run Monday 16 Nov: no new product passed the rules today. Rejected: …" After a failed run: "Product Research run Monday 16 Nov stopped at <step>: <short reason>. Nothing more was written to the sheet. It can be run again safely."
 
 ## 10. Impact Map
 

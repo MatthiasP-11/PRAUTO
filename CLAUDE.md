@@ -1,6 +1,6 @@
 # PRAUTO: instructions for Claude sessions
 
-PRAUTO holds two automations: product research ("Auto PR", `product_research/`) and the competitor list ("Funnelish Competitors", `competitor_list/`). `README.md` explains both; each folder has its own README.
+PRAUTO is the repo and project name. It holds two automations: **flow A, "Product Research"** (`product_research/`) and **flow B, "Funnelish Competitors"** (`competitor_list/`). Never call flow A "Auto PR" (too close to PRAUTO); only the sheet tab, `auto_pr_receiver.gs` and the `AUTO_PR_` secrets still carry that name until they are renamed together. `README.md` explains both; each folder has its own README.
 
 ## Rules for every session
 
@@ -53,7 +53,7 @@ PRAUTO holds two automations: product research ("Auto PR", `product_research/`) 
 - "Following other stores" (the other stores of the newest shops) is **one round per owner's go**. `run_chain.sh` stops after one round by default.
 - Write each shop to the sheet as soon as it is checked, so a stopped run loses nothing. After a run, give the owner a short summary: shops added, Funnelish and Active counts, proven vs not proven, what was skipped and why.
 
-**Sheet scripts:** the competitor list writes only through `comp_receiver.gs` (the "Funnelish Competitors" spreadsheet, `COMP_URL`). Auto PR uses `auto_pr_receiver.gs` (old spreadsheet, `AUTO_PR_URL`). The old "Funnelish Competitors" tab in the Product & Creative Research spreadsheet is only a backup and is not updated. Any `.gs` change needs the owner to publish a new version; give them short steps.
+**Sheet scripts:** the competitor list writes only through `comp_receiver.gs` (the "Funnelish Competitors" spreadsheet, `COMP_URL`). Product Research uses `auto_pr_receiver.gs` (old spreadsheet, `AUTO_PR_URL`). The old "Funnelish Competitors" tab in the Product & Creative Research spreadsheet is only a backup and is not updated. Any `.gs` change needs the owner to publish a new version; give them short steps.
 
 ## Git
 

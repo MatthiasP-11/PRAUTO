@@ -1,4 +1,4 @@
-# Competitor list automation ("Funnelish Competitors")
+# Flow B: Funnelish Competitors
 
 One of the two automations in PRAUTO (the other is [`../product_research/`](../product_research/)). It builds and keeps up the **"Funnelish Competitors"** tab: every competitor shop that uses Funnelish, with its other stores, Facebook pages, funnel proof, top products, markets, niches and status. The owner writes in the "Owner notes" column; the code never changes or deletes a row that has an owner note.
 
