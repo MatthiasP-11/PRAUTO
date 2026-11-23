@@ -8,7 +8,8 @@ For every funnel (real landing link from check_ads.py, data/ad_library/<run id>/
     A bot check (Cloudflare) is reported, never worked around (CLAUDE.md).
   - Advertorial or order page: a page with prices is the order page; a page without prices is the advertorial or
     listicle, and its order button is clicked (up to 2 steps) to reach the order page (rule 28: ADV/LIS and PP link).
-  - Prices on the order page, the cheapest one, and its currency (rule 16: at most EUR 65 or the same in CHF, GBP, kr).
+  - Prices on the order page, the cheapest one, and the price of 1 piece (rule 16: at most EUR 65 or the same in CHF,
+    GBP, kr; the row shows the 1-piece price in local currency and in EUR).
   - Variants (rule 17): drop-down lists and their choices on the order page, for the judged step.
   - Quiz (rule 18): "quiz" in the address, or many answer buttons before any price.
   - Product picture (rule 29): the order page's share picture (og:image), else its largest picture.
@@ -65,6 +66,26 @@ def prices(text):
         except ValueError:
             pass
     return out
+
+
+ONE = re.compile(r"\b1\s?x\b|\b1\s?(?:pc|pcs|piece|pièce|unité|stuk|stück|kpl|stk)\b", re.I)
+
+
+def one_piece(text):
+    """Price of 1 piece (owner, 24 Nov: the row shows the 1-piece price, never a bundle's price per piece): the first
+    price after a "1x ..." offer box; else the first price after the product title ("Name™ | ..."); else ""."""
+    t = " ".join(text.split())
+    for m in ONE.finditer(t):
+        ps = prices(t[m.end():m.end() + 160])
+        if ps:
+            return f"{ps[0][0]:g} {ps[0][1]}"
+    m = re.search(r"[™®][^|]{0,40}\|", t)
+    if m:
+        ps = prices(t[m.end():m.end() + 300])[:2]   # "€70 €34,95" or "24,95€ 50,00€": the crossed-out price is the higher one
+        if ps:
+            v = min(ps)
+            return f"{v[0]:g} {v[1]}"
+    return ""
 
 
 async def page_facts(pg):
@@ -125,6 +146,7 @@ async def one(ctx, u, sem):
         ps = [p for p in last.get("prices", []) if p[0] >= 12]          # leaves out shipping, small "save 10 €" amounts
         r["prices"] = sorted({f"{v:g} {c}" for v, c in ps}, key=lambda s: float(s.split()[0]))[:12]
         r["cheapest"] = f"{min(ps)[0]:g} {min(ps)[1]}" if ps else ""
+        r["one_piece"] = one_piece(last.get("text") or "")
         r["variants"] = [s for s in last.get("selects", []) if len(s) > 1]
         r["quiz"] = "quiz" in u.lower() or any("quiz" in s.get("url", "").lower() for s in steps) or \
             (first.get("answers", 0) >= 4 and not first.get("prices"))

@@ -111,7 +111,7 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 
 **The order page**
 - **15.** Fully Funnelish preferred; a Shopify order page is fine when Ad 1's advertorial or listicle is Funnelish.
-- **16.** Cheapest offer €65 or less (or the same in CHF, GBP or kr).
+- **16.** Cheapest offer €65 or less (or the same in CHF, GBP or kr). **Competitor price column: the 1-piece price, in local currency and in EUR** (owner, 24 Nov), e.g. "£29.95 ≈ €35.04 (1 pc)"; never a bundle's price per piece.
 - **17.** At most 2 variants (2 colours or 2 sizes, not both). Pack sizes don't count.
 - **18.** No quiz funnels.
 
@@ -138,6 +138,7 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 - **33, 33a, 33b.** A relaunch is the same product in a similar funnel; prove it by comparing funnels and product pictures.
 - **34.** Hold back only when the exact same product is "launched" or "ready for launch" in that market ("launched" gets a warning instead, until we can read the ad accounts).
 - **40.** SKU only for a real relaunch.
+- **Kind is only "Relaunch" or "New funnel"** (owner, 24 Nov; never "Possible relaunch"). Find relaunches through the **competitor links saved on the ClickUp cards** (ADV/PP of the card contain this funnel or the same competitor's product), not only by product name; then compare pictures side by side (rule 33a). Example: Velodent = CHP261 SnapSmile, copied from lutanova.com/de/Velodent. Proven relaunch → SKU; otherwise "New funnel" and the similar SKU in the Match note. Until the ad accounts can be read, ask the owner which "launched" matches are really active (24 Nov: only BHP959).
 
 **Run size and special cases**
 - **35.** Test phase: at least 8, at most 10–12 rows per run.

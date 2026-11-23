@@ -1,5 +1,5 @@
 /**
- * Competitor spreadsheet receiver (version 3). Bound to the "Funnelish Competitors" spreadsheet.
+ * Competitor spreadsheet receiver (version 4). Bound to the "Funnelish Competitors" spreadsheet.
  * Flow B writes the "Funnelish Competitors" tab; flow C (Ad Library Research) writes only its own two tabs,
  * "Ad Library Research" (results) and "Activity log", and only reads the competitor list.
  * Every request is JSON with the shared secret: { "secret": "<AUTO_PR_SECRET>", "action": "...", ... }
@@ -31,10 +31,14 @@
  *                    Approved, Feedback, Run ID, Row key or Image.
  *   log_append    -> { rows: [{<log column>: value}] } adds activity-log lines; a line with the same Run ID and
  *                    Facebook page ID as an existing line is skipped, so a resend is safe.
+ *   alr_layout    -> { source_id, source_tab, apply } (version 4) reads the look of another tab (the old "Auto PR"
+ *                    tab): header colours, fonts, column widths, hidden columns, text wrapping, number formats, row
+ *                    heights, frozen rows. With apply: true it copies that look onto "Ad Library Research", column by
+ *                    column by header name (Tier gets the look of "Proven competitor"). Never changes cell contents.
  *
  * After changing the code: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 3;
+var VERSION = 4;
 var COMP_TAB = 'Funnelish Competitors';
 var COMP_HEADER = ['Shop domain', 'Active / not active', 'Other stores (same competitor)', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
                    'Facebook page names', 'Top product names', 'Markets / languages', 'Main niches', 'Found in',
@@ -55,7 +59,7 @@ var ALR_HEADER = (function () {
   return h.concat(['Why it passed', 'Match note', 'Run ID', 'Row key']);
 })();
 var ALR_DROPDOWNS = {
-  'Kind': ['Relaunch', 'Possible relaunch', 'New funnel'],
+  'Kind': ['Relaunch', 'New funnel'],   // owner's rules 32-34: proven relaunch, else new funnel
   'Market(s)': ['ZA', 'CH', 'ZA + CH'],
   'Category': ['Health', 'Beauty', 'Home', 'Pets', 'Gadgets', 'Outdoor', 'Fashion', 'Jewelry', 'Kids', 'Hobby', 'Other'],
   'Proven competitor': ['Yes', 'No'],
@@ -93,6 +97,7 @@ function doPost(e) {
     if (body.action === 'alr_set_ads') return out_(alrSetAds_(ss, body.rows || []));
     if (body.action === 'alr_set_fields') return out_(alrSetFields_(ss, body.rows || []));
     if (body.action === 'log_append') return out_(logAppend_(ss, body.rows || []));
+    if (body.action === 'alr_layout') return out_(alrLayout_(ss, body.source_id, body.source_tab, !!body.apply));
     return out_({ ok: false, error: 'unknown action ' + body.action });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -429,6 +434,49 @@ function logAppend_(ss, rows) {
     sh.getRange(sh.getLastRow() + 1, 1, values.length, LOG_HEADER.length).setValues(values);
   }
   return { ok: true, appended: values.length, skipped: skipped, rows: sh.getLastRow() - 1 };
+}
+
+/** Reads the look of another tab and, with apply, copies it onto "Ad Library Research" by header name (version 4). */
+function alrLayout_(ss, sourceId, sourceTab, apply) {
+  var src = SpreadsheetApp.openById(sourceId).getSheetByName(sourceTab);
+  if (!src) return { ok: false, error: 'source tab not found: ' + sourceTab };
+  var n = src.getLastColumn();
+  var hr = src.getRange(1, 1, 1, n), br = src.getRange(2, 1, 1, n);
+  var names = hr.getValues()[0], look = {};
+  var bg = hr.getBackgrounds()[0], fc = hr.getFontColors()[0], fw = hr.getFontWeights()[0], fs = hr.getFontSizes()[0],
+      hw = hr.getWraps()[0], ha = hr.getHorizontalAlignments()[0], va = hr.getVerticalAlignments()[0];
+  var bws = br.getWrapStrategies()[0], bnf = br.getNumberFormats()[0], bfs = br.getFontSizes()[0],
+      bva = br.getVerticalAlignments()[0], bha = br.getHorizontalAlignments()[0];
+  names.forEach(function (h, j) {
+    if (!h) return;
+    look[h] = { bg: bg[j], font: fc[j], weight: fw[j], size: fs[j], wrap: hw[j], align: ha[j], valign: va[j],
+                width: src.getColumnWidth(j + 1), hidden: src.isColumnHiddenByUser(j + 1),
+                body_wrap: String(bws[j]), body_format: bnf[j], body_size: bfs[j], body_valign: bva[j], body_align: bha[j] };
+  });
+  var res = { ok: true, version: VERSION, source: sourceTab, header_height: src.getRowHeight(1), row_height: src.getRowHeight(2),
+              frozen_rows: src.getFrozenRows(), frozen_cols: src.getFrozenColumns(), columns: look };
+  if (!apply) return res;
+  var sh = alrTab_(ss), header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  var rows = Math.max(sh.getMaxRows() - 1, 1), last = sh.getLastRow(), applied = [], missing = [];
+  header.forEach(function (h, j) {
+    var L = look[h] || (h === 'Tier' ? look['Proven competitor'] : null);
+    if (!L) { missing.push(h); return; }
+    var c = j + 1;
+    sh.getRange(1, c).setBackground(L.bg).setFontColor(L.font).setFontWeight(L.weight).setFontSize(L.size)
+      .setWrap(L.wrap).setHorizontalAlignment(L.align).setVerticalAlignment(L.valign);
+    sh.setColumnWidth(c, h === 'Tier' ? 60 : L.width);
+    if (L.hidden) sh.hideColumns(c); else sh.showColumns(c);
+    var body = sh.getRange(2, c, rows, 1);
+    body.setWrapStrategy(SpreadsheetApp.WrapStrategy[L.body_wrap] || SpreadsheetApp.WrapStrategy.WRAP)
+        .setFontSize(L.body_size).setVerticalAlignment(L.body_valign).setHorizontalAlignment(L.body_align);
+    if (L.body_format && L.body_format !== 'General' && !/^Ad \d+$/.test(h)) body.setNumberFormat(L.body_format);
+    applied.push(h);
+  });
+  sh.setRowHeight(1, res.header_height);
+  if (last > 1) sh.setRowHeights(2, last - 1, res.row_height);
+  sh.setFrozenRows(res.frozen_rows); sh.setFrozenColumns(res.frozen_cols);
+  res.applied = applied.length; res.missing = missing;
+  return res;
 }
 
 function out_(obj) {

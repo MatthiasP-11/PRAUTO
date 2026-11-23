@@ -102,7 +102,7 @@ def main():
         out.append({
             "shop": shop, "product": prod, "tier": ad1["tier"], "markets_seen": markets,
             "funnel": f["funnel"], "adv_link": f["adv_link"], "pp_link": f["pp_link"], "cheapest": f["cheapest"],
-            "cheapest_eur": eur(f["cheapest"]), "prices": f["prices"], "variants": f["variants"], "picture": f["picture"],
+            "cheapest_eur": eur(f["cheapest"]), "one_piece": f.get("one_piece", ""), "one_piece_eur": eur(f.get("one_piece")), "prices": f["prices"], "variants": f["variants"], "picture": f["picture"],
             "ad1": {k: ad1[k] for k in ("ad_id", "row_link", "row_link_source", "days", "reach", "per_day", "start", "stop",
                                          "live", "removed_by_meta", "page_name", "titles", "bodies", "languages", "format",
                                          "creative_preview", "landing")},
