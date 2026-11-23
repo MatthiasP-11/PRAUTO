@@ -41,7 +41,7 @@ The full rule list, agreed with the owner point by point (last update 16 Nov 202
 | Why it passed, Match note | Plain-language reasons and the catalogue match. |
 | Run ID, Row key | Technical: the Row key stops the same product from being written twice. |
 
-The older test rows (12 November) are kept in the tab **"Auto PR (test 1)"** with the owner's feedback.
+The older test rows (12 November) were kept in a tab "Auto PR (test 1)"; that tab no longer exists. The owner's feedback from it is already in `docs/owner_feedback_rules.md`.
 
 ## Files
 

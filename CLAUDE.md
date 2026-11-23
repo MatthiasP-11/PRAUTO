@@ -71,7 +71,7 @@ _Last updated: 2026-11-23. Update this part at the end of every session and ever
 - Memo (Checkpoint 1) and PRD written (`product_research/docs/`). PRD status: **Draft, waiting for the owner's approval**.
 - Owner's rule list agreed point by point, last update 16–17 Nov (`docs/owner_feedback_rules.md`).
 - Working code: `catalogue.py` (ClickUp, ~2,091 tasks), `sweep.py` (AdTruffle), `gethookd_sweep.py` (GetHookd), `meta_search.py` (Meta Ad Library API with usage pacing), `keys.py`.
-- Sheet receiver `auto_pr_receiver.gs` **version 12** is live (23 Nov: `find_shops` added) (actions: ping, append, rows, update, set_ads, set_fields, setup, used_ads, inspect, tabs, …).
+- Sheet receiver `auto_pr_receiver.gs` **code version 10** is live, published as Apps Script deployment **Version 12** on 23 Nov 13:14 (two separate counters: the code's own number, and Google's count of publishes) (23 Nov: `find_shops` added) (actions: ping, append, rows, update, set_ads, set_fields, setup, used_ads, inspect, tabs, …).
 - Test run 1 (12 Nov, 47 rows), run 2026-11-13-a and later fixes delivered.
 - "Auto PR" tab: **18 rows** (ping, 20 Nov).
 - All cloud dependencies proven (PRD §11), except Afterlib (blocked in the cloud on purpose).
