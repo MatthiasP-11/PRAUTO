@@ -21,7 +21,7 @@ The full rule list, agreed with the owner point by point (last update 16 Nov 202
 
 - **Ad sources:** AdTruffle and GetHookd. Ad 1 lands on a Funnelish page (advertorial, listicle or straight on the order page) and ran in FR, BE, NL, GB, IE, DE, DK, SE, FI, AT or CH. The proven competitors (`docs/winning_funnels_seed.csv`) are checked first.
 - **Order page:** fully Funnelish preferred, a Shopify order page also fine. Cheapest offer €65 or less. At most 2 variants (2 colours or 2 sizes, not both; pack sizes don't count). No quiz funnels.
-- **Products:** pills and supplements in at most 10% of rows; no food, syrups, e-books or sex products; no own-brand products a supplier can't match; no low perceived value; products in season (now winter: heaters yes, summer products no). Shoes and clothing are fine with at most 2 variants.
+- **Products:** pills and supplements in at most 10% of rows; no food, syrups, e-books or sex products; no own-brand products a supplier can't match; no low perceived value; products in season, worked out from the date of the search (see rule 23). Shoes and clothing are fine with at most 2 variants.
 - **Never used before:** no ad already used by the team (the three research tabs, ClickUp's spy-link field, earlier "Auto PR" rows). A product may come back in a later run, never twice in one run.
 - **Relaunch or new, per market:** a relaunch for ZA only if we tested it in ZA, for CH only if we tested it in CH; otherwise it's a new funnel (new funnels are for CH only). A product is held back (parked for a later run) only when the exact same product and packaging in a similar funnel is "launched" or "ready for launch" in that market.
 - **Run size:** at least 8 rows, at most 10–12 per run during the test phase.
