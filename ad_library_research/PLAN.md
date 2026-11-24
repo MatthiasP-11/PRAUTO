@@ -60,7 +60,7 @@ The owner's decision was to show the tiers in the competitor list. Because flow 
 7. **Check the product:** rules 19, 20, 23, 24, the "did not work" list.
 8. **Used before and relaunch or new:** used-ad record (rule 25), ClickUp match (rules 32–34, 40).
 9. **Fill the row to 5–6 ads:** the competitor's own ads first, then fillers, first from other shops on the competitor list, then further (rules 8–14).
-10. **Links** (rule 27): the Meta Ad Library link only for ads running right now; every stopped ad gets its Adheart link (owner, 24 Nov).
+10. **Links** (rule 27): the Meta Ad Library link when the ad is still available there, live or stopped; otherwise Adheart.
 11. **Write each row** to the results tab as soon as it is done, and **write each page** to the activity log as soon as it is checked, so a stopped run loses nothing.
 12. **Short summary** for the owner: pages checked per tier, ads pulled, rows written, what dropped out and why.
 
