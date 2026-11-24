@@ -81,6 +81,21 @@ def main():
             gone.add(x["ad_id"])
     state = {i: "taken_down" for i in ids if i in gone}
     state.update(asyncio.run(shows([i for i in ids if i not in gone])) if len(state) < len(ids) else {})
+    # safeguard (24 Nov): when Facebook holds the cloud back, it answers "Ad isn't in the Ad Library" even for ads
+    # that run right now. A running ad (Meta's own data, no stop date) is always in the library: such an answer
+    # means the page couldn't be checked. When most answers are "not in the library", none of them is trusted.
+    running = {}
+    for line in open(d / "checked.jsonl"):
+        x = json.loads(line); running[x["ad_id"]] = bool(x.get("live"))
+    for i in list(state):
+        if state[i] == "not_in_library" and running.get(i):
+            state[i] = "not_checked"
+    opened = [i for i in ids if i not in gone]
+    if opened and sum(state.get(i) == "not_in_library" for i in opened) > len(opened) / 2:
+        print("WARNING: most pages say 'not in the Ad Library': Facebook is probably holding the cloud back; none trusted")
+        for i in opened:
+            if state.get(i) == "not_in_library":
+                state[i] = "not_checked"
     swapped, lost, unchecked = 0, [], []
     for r in rows:
         keep = []
