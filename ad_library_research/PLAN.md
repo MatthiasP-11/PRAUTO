@@ -57,6 +57,8 @@ The owner's decision was to show the tiers in the competitor list. Because flow 
 4. **Find Ad 1 candidates:** at least 8 days running, at least 20,000 reach, at least 1,000 reach per day, in one of our countries (rules 2 and 5).
 5. **Open each candidate** on the public Ad Library page: available or not, creative, landing link (Adheart if Meta doesn't show it). Ad 1 must land on a Funnelish page (rule 1).
 6. **Check the funnel:** order page, cheapest price, variants, no quiz (rules 15–18).
+   - To reach the order page, click any visible button or link on the advertorial; they all lead to the order page (owner, 24 Nov). Never click hidden copies of buttons. When a button opens the order page in a new tab, follow that tab.
+   - The order page may be on another address, e.g. a Shopify product page (allowed by rule 15 when the advertorial is Funnelish). An advertorial can first lead to a second article: follow up to 3 steps.
 7. **Check the product:** rules 19, 20, 23, 24, the "did not work" list.
 8. **Used before and relaunch or new:** used-ad record (rule 25), ClickUp match (rules 32–34, 40).
 9. **Fill the row to 5–6 ads:** the competitor's own ads first, then fillers, first from other shops on the competitor list, then further (rules 8–14).
