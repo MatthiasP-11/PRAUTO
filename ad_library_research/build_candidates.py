@@ -7,7 +7,7 @@ product_research/catalogue.py); the "Ad Library Research" tab (alr_rows) for flo
 What it does by rule (PLAN.md section 7):
   - product = competitor shop + product name from the landing address (locale and page words left out); the same
     product of the same competitor in other markets is one candidate (rules 37, 37a; German preferred).
-  - Ad 1 (rules 1, 2, 4, 5, 6, 25): the highest-reach ad with >= 8 days, >= 20,000 reach, >= 1,000 per day, never
+  - Ad 1 (rules 1, 2, 4, 5, 5a, 6, 25): among ads that ran in the last 30 days (else 60, else 90; owner, 24 Nov), the highest-reach ad with >= 8 days, >= 20,000 reach, >= 1,000 per day, never
     used, whose funnel is Funnelish, online and not a quiz. If the best ad's funnel is offline, the next one.
   - the competitor's other ads for that product (rule 9): >= 650 reach per day, never used, one per creative
     (Adheart's creative group, rule 13), highest reach first.
@@ -16,7 +16,7 @@ Everything else (product rules 19, 20, 23, 24, angle and audience, fillers from 
 picture) is judged afterwards. Writes candidates.json and prints a short table. Writes nothing to the sheet.
     python3 ad_library_research/build_candidates.py --run-id C-2026-11-24-1
 """
-import json, re, sys
+import datetime as dt, json, re, sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -70,6 +70,7 @@ def main():
                 used |= set(re.findall(r"(?:id=|/s_)(\d{8,})", str(v)))
     except Exception as e:
         print("flow C tab not read:", e)
+    today = dt.date.today().isoformat()
     groups = defaultdict(list)
     for x in ads:
         if x.get("drop") or not x.get("landing"):
@@ -80,11 +81,16 @@ def main():
         fresh = [x for x in xs if x["ad_id"] not in used]
         n_used = len(xs) - len(fresh)
         ok = lambda x: (f := funnels.get(funnel_of(x["landing"]))) and f["funnelish"] and f["online"] and not f["quiz"]
-        cands = sorted([x for x in fresh if x["candidate"]], key=lambda x: -x["reach"])
+        # owner, 24 Nov: recent winners first: Ad 1 ran in the last 30 days, else 60, else 90; nothing older
+        def window(x):
+            last = x["stop"] or today
+            return next((w for w in (30, 60, 90) if last >= (dt.date.fromisoformat(today) - dt.timedelta(days=w)).isoformat()), None)
+        cands = sorted([x for x in fresh if x["candidate"] and window(x)], key=lambda x: (window(x), -x["reach"]))
         ad1 = next((x for x in cands if ok(x)), None)
         why = ""
         if not cands:
-            why = "no unused Ad 1 candidate" if any(x["candidate"] for x in xs) else "no Ad 1 candidate"
+            why = ("Ad 1 older than 90 days" if any(x["candidate"] and not window(x) for x in fresh) else
+                   "no unused Ad 1 candidate" if any(x["candidate"] for x in xs) else "no Ad 1 candidate")
         elif not ad1:
             why = "every Ad 1 funnel is offline, not Funnelish or a quiz"
         if not ad1:
@@ -100,7 +106,7 @@ def main():
                    for c in cat if prod and len(prod) >= 4 and prod in re.sub(r"[^a-z0-9]", "", (c.get("product") or "").lower())]
         markets = sorted({locale_of(x["landing"]) or "" for x in xs} - {""})
         out.append({
-            "shop": shop, "product": prod, "tier": ad1["tier"], "markets_seen": markets,
+            "shop": shop, "product": prod, "tier": ad1["tier"], "markets_seen": markets, "window": window(ad1),
             "funnel": f["funnel"], "adv_link": f["adv_link"], "pp_link": f["pp_link"], "cheapest": f["cheapest"],
             "cheapest_eur": eur(f["cheapest"]), "one_piece": f.get("one_piece", ""), "one_piece_eur": eur(f.get("one_piece")), "prices": f["prices"], "variants": f["variants"], "picture": f["picture"],
             "ad1": {k: ad1[k] for k in ("ad_id", "row_link", "row_link_source", "days", "reach", "per_day", "start", "stop",
@@ -110,13 +116,13 @@ def main():
                                            "creative_preview")} for x in own[:8]],
             "ads_total": len(xs), "ads_used_before": n_used, "clickup": clickup[:6],
             "order_text": f["order_text"][:800], "adv_text": f["adv_text"][:500]})
-    out.sort(key=lambda c: (bool(c.get("drop")), -(c.get("ad1") or {}).get("reach", 0)))
+    out.sort(key=lambda c: (bool(c.get("drop")), c.get("window") or 999, -(c.get("ad1") or {}).get("reach", 0)))
     (d / "candidates.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     live = [c for c in out if not c.get("drop")]
     print(f"{run_id}: {len(out)} products, {len(live)} with an Ad 1, {len(out) - len(live)} dropped")
     for c in live:
         a1 = c["ad1"]
-        print(f"  {c['shop']:20} {c['product']:14} Ad1 {a1['days']:3}d {a1['reach']:>9,} ({a1['row_link_source']}) "
+        print(f"  {c['window']:>2}d {c['shop']:20} {c['product']:14} Ad1 {a1['days']:3}d {a1['reach']:>9,} ({a1['row_link_source']}) "
               f"own {len(c['own_ads'])} | {c['cheapest'] or '?':10} | ClickUp {len(c['clickup'])} | {c['markets_seen']}")
     print("dropped:", {w: sum(1 for c in out if c.get("drop") == w) for w in {c.get("drop") for c in out if c.get("drop")}})
 
