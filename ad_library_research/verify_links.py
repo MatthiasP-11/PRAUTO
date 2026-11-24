@@ -1,13 +1,18 @@
-"""Rule 27 check before rows are written (owner, 24 Nov, row 10: "None of the Meta ad links are available anymore").
+"""Rule 27 check before rows are written (owner, 24 Nov, with two screenshots).
 
-An ad is "available in the Meta Ad Library" only when its link, opened in a browser, really shows the ad itself (its
-own window with "Library ID: <id>"). A stopped ad of a page that runs nothing now often opens only the page's list
-with "No ads": then it is NOT available, even though Meta never marked it as taken down. Such an ad gets its Adheart
-link (https://adheart.me/en/ads/s_<Meta ad ID>) when Adheart knows it; otherwise it is reported and left out.
+Every Meta link in the rows is opened on the public Ad Library page, one at a time and slowly. The Meta link stays for
+every ad that still shows there, active or inactive. The ad gets its Adheart link (https://adheart.me/en/ads/s_<Meta ad ID>)
+ONLY in the owner's two cases:
+  taken_down      the ad shows, but its content is replaced by "This ad was run by an account or Page we later
+                  disabled for not following our Advertising Standards" (or "This content was removed ...")
+  not_in_library  the page says "Ad isn't in the Ad Library"
+When the page can't be checked (Facebook holds back the cloud's requests, a timeout, nothing clear on the page), the
+ad keeps its Meta link and is listed as "not checked" (the Match note of its row says so). An ad in one of the two
+cases that Adheart doesn't know is reported and left out.
 
-Reads data/ad_library/<run id>/rows.json and checked.jsonl, opens every Meta link in the rows, and rewrites the ad
-links in rows.json. Writes nothing to the sheet; with --sheet it also sends the corrected ads of rows already in the
-tab (alr_set_ads; Approved and Feedback are never touched).
+Reads data/ad_library/<run id>/rows.json and checked.jsonl and rewrites the ad links in rows.json. Writes nothing to
+the sheet; with --sheet it also sends the corrected ads of rows already in the tab (alr_set_ads; Approved and Feedback
+are never touched).
     python3 ad_library_research/verify_links.py --run-id C-2026-11-24-1 [--sheet]
 """
 import asyncio, json, re, sys
@@ -20,32 +25,39 @@ from check_ads import CHROMIUM, ADHEART_AD             # noqa: E402
 META = re.compile(r"facebook\.com/ads/library/\?id=(\d+)")
 
 
+GONE = re.compile(r"account or Page we later disabled|content was removed because it didn.t follow", re.I)
+MISSING = re.compile(r"Ad isn.t in the Ad Library", re.I)
+
+
 async def shows(ids):
-    """{ad id: True/False}: True when the public page shows the ad's own window."""
+    """{ad id: "shown" | "taken_down" | "not_in_library" | "not_checked"} from the public Ad Library page."""
     from playwright.async_api import async_playwright
     out = {}
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROMIUM)
         ctx = await b.new_context(locale="en-GB")
-        sem = asyncio.Semaphore(1)                       # one at a time: Facebook holds back parallel pages
-
-        async def one(i):
-            async with sem:
-                pg = await ctx.new_page()
-                try:
-                    await pg.goto(f"https://www.facebook.com/ads/library/?id={i}", wait_until="domcontentloaded", timeout=60000)
-                    t = ""
-                    for _ in range(8):                   # up to ~12 s for the ad window to appear
-                        await pg.wait_for_timeout(1500)
-                        t = await pg.inner_text("body")
-                        if re.search(r"Library ID:\s*" + i, t) or "No ads" in t:
-                            break
-                    out[i] = bool(re.search(r"Library ID:\s*" + i, t))   # the space after ":" is often a special one
-                except Exception:
-                    out[i] = False
-                finally:
-                    await pg.close()
-        await asyncio.gather(*(one(i) for i in ids))
+        for i in ids:                                    # one at a time: Facebook holds back parallel pages
+            pg = await ctx.new_page()
+            t, state = "", "not_checked"
+            try:
+                await pg.goto(f"https://www.facebook.com/ads/library/?id={i}", wait_until="domcontentloaded", timeout=60000)
+                for _ in range(10):                      # up to ~15 s for the ad window to appear
+                    await pg.wait_for_timeout(1500)
+                    t = await pg.inner_text("body")
+                    if MISSING.search(t) or GONE.search(t) or re.search(r"Library ID:\s*" + i, t):
+                        break
+                if MISSING.search(t):
+                    state = "not_in_library"
+                elif GONE.search(t):
+                    state = "taken_down"
+                elif re.search(r"Library ID:\s*" + i, t):   # the space after ":" is often a special one
+                    state = "shown"
+            except Exception:
+                pass
+            finally:
+                await pg.close()
+            out[i] = state
+            await asyncio.sleep(4)
         await b.close()
     return out
 
@@ -61,28 +73,40 @@ def main():
         known[x["ad_id"]] = x.get("in_adheart", False)
     ids = sorted({m.group(1) for r in rows for ad in r["ads"] for m in [META.search(ad.get("link", ""))] if m})
     print(f"{run_id}: {len(ids)} Meta links to open", flush=True)
-    # opening the pages is not reliable from the cloud (Facebook holds back its requests, 24 Nov): an ad counts as
-    # available only when it is running now (Meta gives no stop date); --open also tries the public pages
-    live = {}
+    # removed_by_meta comes from Meta's own data (text replaced): taken down without opening the page
+    gone = set()
     for line in open(d / "checked.jsonl"):
-        x = json.loads(line); live[x["ad_id"]] = x.get("live") and not x.get("removed_by_meta")
-    ok = asyncio.run(shows(ids)) if ids and "--open" in a else {i: bool(live.get(i)) for i in ids}
-    swapped, lost = 0, []
+        x = json.loads(line)
+        if x.get("removed_by_meta"):
+            gone.add(x["ad_id"])
+    state = {i: "taken_down" for i in ids if i in gone}
+    state.update(asyncio.run(shows([i for i in ids if i not in gone])) if len(state) < len(ids) else {})
+    swapped, lost, unchecked = 0, [], []
     for r in rows:
         keep = []
         for ad in r["ads"]:
             m = META.search(ad.get("link", ""))
-            if m and not ok.get(m.group(1)):
+            s = state.get(m.group(1)) if m else None
+            if s in ("taken_down", "not_in_library"):
                 if known.get(m.group(1)):
                     ad["link"] = ADHEART_AD + m.group(1); swapped += 1
                 else:
-                    lost.append((r["Product name"], m.group(1))); continue
+                    lost.append((r["Product name"], m.group(1), s)); continue
+            elif s == "not_checked":
+                unchecked.append((r["Product name"], m.group(1)))
+                note = r.get("Match note", "")
+                if "link not checked" not in note:
+                    r["Match note"] = (note + " " if note else "") + "Meta link not checked (Facebook held back the page)."
             keep.append(ad)
         r["ads"] = keep
     (d / "rows.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
-    print(f"available on Meta: {sum(ok.values())} of {len(ids)}; swapped to Adheart: {swapped}; not in Adheart, left out: {len(lost)}")
-    for name, i in lost:
-        print("  left out:", name, i)
+    from collections import Counter
+    print(f"{len(ids)} Meta links: {dict(Counter(state.values()))}; swapped to Adheart: {swapped}; "
+          f"not in Adheart, left out: {len(lost)}; kept but not checked: {len(unchecked)}")
+    for name, i, s in lost:
+        print("  left out:", name, i, s)
+    for name, i in unchecked:
+        print("  not checked:", name, i)
     short = [(r["Product name"], len(r["ads"])) for r in rows if len(r["ads"]) < 5]
     if short:
         print("rows now under 5 ads (rule 8):", short)

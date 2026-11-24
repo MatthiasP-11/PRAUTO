@@ -60,7 +60,7 @@ The owner's decision was to show the tiers in the competitor list. Because flow 
 7. **Check the product:** rules 19, 20, 23, 24, the "did not work" list.
 8. **Used before and relaunch or new:** used-ad record (rule 25), ClickUp match (rules 32–34, 40).
 9. **Fill the row to 5–6 ads:** the competitor's own ads first, then fillers, first from other shops on the competitor list, then further (rules 8–14).
-10. **Links** (rule 27): the Meta Ad Library link when the ad is still available there, live or stopped; otherwise Adheart.
+10. **Links** (rule 27): the Meta Ad Library link when the ad still shows there (active or inactive); Adheart only when Meta shows the "later disabled" notice or "Ad isn't in the Ad Library".
 11. **Write each row** to the results tab as soon as it is done, and **write each page** to the activity log as soon as it is checked, so a stopped run loses nothing.
 12. **Short summary** for the owner: pages checked per tier, ads pulled, rows written, what dropped out and why.
 
@@ -128,7 +128,7 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 - **26.** A product may come back in a later run, never twice in one run.
 
 **Links and columns**
-- **27. (changed)** If the ad is still **available** in the Meta Ad Library (live or stopped, and the creative still shows when the link is opened), use the Meta Ad Library link. If not, use another tool we have at that moment: **Adheart**. Ads taken down by Meta are never available (the public page shows only a removal notice), so they always get the Adheart link. **Owner, 24 Nov (row 10): stopped ads often no longer show on Meta either. So the Meta link is used only for ads running right now; every stopped ad gets its Adheart link.** (The cloud can't check the public page reliably: Facebook holds back its requests after a while.) The real landing link always comes from Adheart (matched by the Meta ad ID), or the public page when Adheart has no record; never from the display link (owner, 23 Nov).
+- **27. (changed, owner 24 Nov)** **Meta Ad Library link** for every ad that still shows in the Meta Ad Library: active, or "Inactive" with its content still showing. **Adheart link only in two cases:** (1) Meta shows the ad, but its content is replaced by "This ad was run by an account or Page we later disabled for not following our Advertising Standards" (taken down); (2) Meta says "Ad isn't in the Ad Library". Taken-down ads are known from Meta's own data (their text is replaced); every other ad's public page is opened, slowly. When the page can't be checked (Facebook holds back the cloud's requests), the ad keeps its Meta link and the Match note says "link not checked". (This replaces the note of 24 Nov morning, "Meta link only for running ads", which was a misunderstanding.) The real landing link always comes from Adheart (matched by the Meta ad ID), or the public page when Adheart has no record; never from the display link (owner, 23 Nov).
 - **28.** PP link is the order page; ADV/LIS link is the advertorial or listicle (empty if none).
 - **29, 38.** Products image link: a real product picture, looked at before adding.
 - **30. (changed)** Proven competitor: taken from the competitor list's **"Proven competitor" column**.
