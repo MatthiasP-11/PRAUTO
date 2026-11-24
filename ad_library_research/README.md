@@ -23,6 +23,16 @@ Finds winning products by pulling the ads of the shops on the competitor list (f
 
 Receiver steps for flow C: `alr_setup` (creates both tabs right of "Funnelish Competitors"; safe to call again), `alr_rows`, `alr_append`, `alr_set_ads`, `alr_set_fields`, `log_append`. `competitor_list/rx.py` sends them.
 
+## Yield (24 Nov, 26 tier A shops; products with an unused Ad 1 on a Funnelish funnel that loads, before product rules)
+
+| Ad 1 rule | ran last 30 d | ran last 60 d | started last 30 d |
+|---|---|---|---|
+| 8 days, 20,000 reach, 1,000/day (owner keeps this) | 21 | 39 | 4 |
+| 7 days, 15,000, 1,000/day | 27 | 51 | 9 |
+| 5 days, 10,000, 1,000/day | 43 | 74 | 20 |
+
+Owner (24 Nov): keep the Ad 1 rule; recent winners first (ran in last 30 days, then 60, then 90, nothing older). Run C-2026-11-24-1 (60 more tier A shops): 137 products with an Ad 1 (58 at 30 d, 34 at 60 d, 45 at 90 d); 20 rows chosen.
+
 ## Notes for the next steps
 
 - Ads taken down by Meta (text replaced by "This ad was run by an account or Page we later disabled") are marked `removed_by_meta`. Owner to decide whether they may be Ad 1 (only through Adheart, rule 27).
