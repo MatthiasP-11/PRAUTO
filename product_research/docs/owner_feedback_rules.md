@@ -1,6 +1,6 @@
 # Owner's rules for product research (Matthias The Great)
 
-_Every run reads this file and follows it. Last change: 2026-11-17 (Ad 1 may go straight to a Funnelish order page). Last full update: 2026-11-16, after the owner went through the rule list point by point. Sources: the Feedback column of "Auto PR (test 1)" (12–13 Nov), "Auto PR" rows (13–14 Nov), his chat messages and his Slack note of 13 Nov. The owner's newest words win._
+_Every run reads this file and follows it. Last change: 2026-11-24 (rule 23: the season follows the date of the search). Last full update: 2026-11-16, after the owner went through the rule list point by point. Sources: the Feedback column of "Auto PR (test 1)" (12–13 Nov), "Auto PR" rows (13–14 Nov), his chat messages and his Slack note of 13 Nov. The owner's newest words win._
 
 ## 1. Where to look
 1. **Sources:** AdTruffle and GetHookd. The winning ad (Ad 1) must land on a **Funnelish** page: an advertorial or listicle (ADV/LIS) **or straight on a Funnelish order page (PP)** — both are fine (owner, 17 Nov). Check the page code yourself (`img.funnelish.com`), not only the tool's label. A Shopify advertorial or product page is never allowed for Ad 1, however strong the product (owner, 17 Nov).
@@ -40,7 +40,7 @@ _Every run reads this file and follows it. Last change: 2026-11-17 (Ad 1 may go 
 20. **Sex products:** not for now (Meta is strict in Q4).
 21. **Too branded** means only this: an **own-brand product that a dropshipping supplier cannot match**. Those specific products are out. A health-magazine or pharmacy style funnel is fine in itself.
 22. **Low perceived value:** out when we could not sell it at a much higher price than the competitor (e.g. €14.95 cloths).
-23. **Season:** offer products in their season. Now (winter): heaters, warming and Christmas-gift products are good; summer products (fans and coolers, tanning, sunscreen, mosquito traps, garden weed killers) are out until spring.
+23. **Season:** offer products in their season; the season is worked out from **the date of the search**, never fixed. Season calendar for our European markets: **winter (Dec–Feb):** heating, warming, cold-weather, dry-skin products; Christmas gifts in Nov–Dec; **spring (Mar–May):** garden, spring cleaning, allergy, getting in shape before summer; **summer (Jun–Aug):** fans and coolers, tanning, sunscreen, mosquito and insect traps, garden weed killers, travel; **autumn (Sep–Nov):** heaters and energy saving come back, Christmas gifts from November. A product is out when its season has ended or is still more than 4 weeks away (e.g. summer products from October to April, heaters from April to August). Products without a season are always fine. For ZA (southern hemisphere) the seasons are the other way round (owner, 24 Nov).
 24. **Shoes, clothing, bras, insoles and similar are allowed** when the funnel is fully Funnelish (ADV/LIS and/or PP) and has at most 2 variants (rule 17).
 
 ## 6. Used ads and repeats

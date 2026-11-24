@@ -119,7 +119,7 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 **The product**
 - **19.** Pills, capsules and supplements in at most 10% of rows. No syrups, food, e-books.
 - **20.** No sex products for now (owner, 23 Nov). **Not OK:** sex toys and such (vibrators, other toys, arousal products used during sex) and erection aids. **OK:** intimacy health (pelvic floor, vaginal dryness, menopause, incontinence, prostate) and libido or potency supplements (rule 19's 10% cap on supplements still applies). Judge by the order page, not the advertorial (Comfortis: "relaxation" in the advertorial, a vibrator on the order page).
-- **23.** Products in season (now winter: heaters yes, summer products no).
+- **23. (changed, owner 24 Nov)** Products in season: the season is worked out from **the date of the search**, never fixed. Season calendar for our European markets: **winter (Dec–Feb):** heating, warming, cold-weather, dry-skin products; Christmas gifts in Nov–Dec; **spring (Mar–May):** garden, spring cleaning, allergy, getting in shape before summer; **summer (Jun–Aug):** fans and coolers, tanning, sunscreen, mosquito and insect traps, garden weed killers, travel; **autumn (Sep–Nov):** heaters and energy saving come back, Christmas gifts from November. A product is out when its season has ended or is still more than 4 weeks away (e.g. summer products from October to April, heaters from April to August). Products without a season are always fine. For ZA (southern hemisphere) the seasons are the other way round (owner, 24 Nov).
 - **24.** Shoes and clothing allowed when fully Funnelish with at most 2 variants.
 - Not offered: Pillowdaddy's neck therapy pillow.
 
