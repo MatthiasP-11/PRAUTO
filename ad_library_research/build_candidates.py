@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "competitor_list"))
 LOCALES = {"fr", "de", "dk", "fi", "ie", "nl", "se", "uk", "at", "ch", "be", "en", "no", "it", "es", "gb", "eu", "us"}
 PAGE_WORDS = {"adv", "advertorial", "article", "art", "landing-page", "landing", "lander", "sp", "pp", "pre", "presell",
               "ontdek-nu", "sales-page", "blog", "listicle", "checkout", "order", "1", "2", "3", "bfcm", "lp"}
-EUR = {"EUR": 1, "CHF": 1.07, "GBP": 1.17, "kr": 0.134, "DKK": 0.134, "SEK": 0.087, "NOK": 0.085}
+EUR = {"USD": 0.92, "EUR": 1, "CHF": 1.07, "GBP": 1.17, "kr": 0.134, "DKK": 0.134, "SEK": 0.087, "NOK": 0.085}
 
 
 def funnel_of(u):

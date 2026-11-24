@@ -26,14 +26,15 @@ from pull_ads import root                              # noqa: E402
 
 CHROMIUM = "/opt/pw-browsers/chromium"
 PARKED = re.compile(r"for sale|buy this domain|parkingcrew|sedoparking|bodis\.com|afternic|dan\.com/|domain is parked", re.I)
-PRICE = re.compile(r"(€|EUR|CHF|£|GBP|kr\.?|SEK|DKK|NOK)\s?(\d{1,4}(?:[.,]\d{1,2})?)|(\d{1,4}(?:[.,]\d{1,2})?)\s?(€|EUR|CHF|£|GBP|kr\.?|SEK|DKK|NOK)(?![a-z])", re.I)
+PRICE = re.compile(r"(€|EUR|CHF|£|GBP|\$|USD|kr\.?|SEK|DKK|NOK)\s?(\d{1,4}(?:[.,]\d{1,2})?)|(\d{1,4}(?:[.,]\d{1,2})?)\s?(€|EUR|CHF|£|GBP|\$|USD|kr\.?|SEK|DKK|NOK)(?![a-z])", re.I)
 # order buttons in our markets' languages
 CTA = ("a[href*='next-step'], a:has-text('order'), a:has-text('commander'), a:has-text('disponibilit'), "
        "a:has-text('bestellen'), a:has-text('kaufen'), a:has-text('Angebot'), a:has-text('bestel'), a:has-text('beställ'), "
        "a:has-text('bestil'), a:has-text('tilaa'), a:has-text('availability'), a:has-text('claim'), a:has-text('shop now'), "
        "a:has-text('verfügbar'), a:has-text('beschikbaar'), a:has-text('rabatt'), a:has-text('korting'), button:has-text('order')")
 ARTICLE = re.compile(r"/(adv|advertorial|article|art|blog|listicle|pre|presell|lp-adv|ontdek-nu|entdecken|decouvrir|découvrir|discover|lees-meer|mehr-erfahren)(/|$|[-_])", re.I)
-CUR = {"€": "EUR", "eur": "EUR", "chf": "CHF", "£": "GBP", "gbp": "GBP", "kr": "kr", "kr.": "kr", "sek": "SEK", "dkk": "DKK", "nok": "NOK"}
+QUIZ = re.compile(r"\bquiz|your answers|takes \d+ seconds|answer (?:a few|\d+) (?:short |quick )?questions|beantwoord|beantworte|répondez", re.I)
+CUR = {"$": "USD", "usd": "USD", "€": "EUR", "eur": "EUR", "chf": "CHF", "£": "GBP", "gbp": "GBP", "kr": "kr", "kr.": "kr", "sek": "SEK", "dkk": "DKK", "nok": "NOK"}
 
 
 def raw(u):
@@ -68,7 +69,12 @@ def prices(text):
     return out
 
 
-ONE = re.compile(r"\b1\s?x\b|\b1\s?(?:pc|pcs|piece|pièce|unité|stuk|stück|kpl|stk)\b", re.I)
+ONE = re.compile(r"\b1\s?x\b|\b1\s?(?:pc|pcs|piece|pièce|unité|stuk|stück|kpl|stk|bottle|flasche|flacon|fles|tube|set)\b|"
+                 r"\b(?:buy|kaufe|kauf|achetez|achète|koop|köp|køb|osta|compra)\s+1\b", re.I)
+
+
+NEXT = re.compile(r"\b[2-6]\s?x\b|\b(?:buy|kaufe|kauf|achetez|koop|köp|køb|osta)\s+[2-6]\b|\b[2-6]\s?(?:pcs|pieces|pièces|stuks|stück|bottles|flaschen)\b", re.I)
+SAVE = re.compile(r"(?:save|spare|sparen|économisez|bespaar|spar|säästä|sparar)\s*:?\s*(?:[€£$]|CHF)?\s?\d+(?:[.,]\d{1,2})?\s?(?:€|£|\$|kr|CHF)?", re.I)
 
 
 def one_piece(text):
@@ -76,9 +82,14 @@ def one_piece(text):
     price after a "1x ..." offer box; else the first price after the product title ("Name™ | ..."); else ""."""
     t = " ".join(text.split())
     for m in ONE.finditer(t):
-        ps = prices(t[m.end():m.end() + 160])
+        box = t[m.end():m.end() + 200]
+        nxt = NEXT.search(box)                  # the 1-piece box ends where the 2- or 3-piece box starts
+        box = box[:nxt.start()] if nxt else box
+        box = SAVE.sub(" ", box)                 # "save $19", "Spare 30 €" are savings, not prices
+        ps = prices(box)
         if ps:
-            return f"{ps[0][0]:g} {ps[0][1]}"
+            v = min(ps)                          # the crossed-out price is the higher one
+            return f"{v[0]:g} {v[1]}"
     m = re.search(r"[™®][^|]{0,40}\|", t)
     if m:
         ps = prices(t[m.end():m.end() + 300])[:2]   # "€70 €34,95" or "24,95€ 50,00€": the crossed-out price is the higher one
@@ -97,6 +108,65 @@ async def page_facts(pg):
             "og_image": await pg.evaluate("()=>(document.querySelector('meta[property=\"og:image\"]')||{}).content||''"),
             "big_image": await pg.evaluate("()=>{let b='',a=0;for(const i of document.images){const s=i.naturalWidth*i.naturalHeight;"
                                            "if(s>a){a=s;b=i.currentSrc||i.src}}return b}")}
+
+
+ANY = ("a[href]:visible:not([href^='mailto']):not([href*='facebook']):not([href*='privacy']):not([href*='terms'])"
+       ":not([href*='contact']):not([href*='instagram']), button:visible")
+
+
+async def settle(pg):
+    """Let a page load without waiting for it to go fully quiet (Shopify pages never do), and give pages that forward
+    by script (e.g. listicle.amberyne.com) a few seconds."""
+    try:
+        await pg.wait_for_load_state("domcontentloaded", timeout=30000)
+    except Exception:
+        pass
+    for _ in range(8):
+        await pg.wait_for_timeout(1500)
+        try:
+            if len(await pg.inner_text("body")) > 1500:
+                break
+        except Exception:
+            pass
+
+
+async def click_through(pg):
+    """Owner, 24 Nov (PLAN.md step 6): click a visible button or link; they all lead to the order page. Tries the known
+    order buttons first, then any visible link or button, until one leads to another page (also in a new tab, and
+    also on another address such as a Shopify product page). Returns (page, moved)."""
+    known = pg.locator(", ".join(c.strip() + ":visible" for c in CTA.split(", ")))
+    tries = [known.nth(i) for i in range(min(await known.count(), 3))]
+    # any visible link or button, but not links to a site's home page (logos)
+    hrefs = await pg.eval_on_selector_all("a[href]", "els=>els.map(e=>e.offsetParent? e.href : '')")
+    anyl = pg.locator(ANY)
+    n = await anyl.count()
+    deep = [i for i in range(n)]
+    good = []
+    for i in deep:
+        h = await anyl.nth(i).get_attribute("href") or ""
+        if re.sub(r"^https?://[^/]+", "", h).strip("/#") or h.startswith("#") is False and not h:
+            good.append(i)
+    pick = [good[0], good[len(good) // 2], good[-1]] if good else [i for i in sorted({n - 1, n // 2, 0}) if n]
+    tries += [anyl.nth(i) for i in dict.fromkeys(pick)]
+    before = pg.url.split("#")[0]
+    for cta in tries:
+        try:
+            await cta.scroll_into_view_if_needed(timeout=5000)
+            pages = len(pg.context.pages)
+            await cta.click(timeout=10000)
+            for _ in range(20):                  # up to ~20 s: same tab moves on, or a new tab opens
+                await pg.wait_for_timeout(1000)
+                if pg.url.split("#")[0] != before:
+                    await settle(pg)
+                    return pg, True
+                if len(pg.context.pages) > pages:
+                    new = pg.context.pages[-1]
+                    await settle(new)
+                    await pg.close()
+                    return new, True
+        except Exception:
+            continue
+    return pg, False
 
 
 async def one(ctx, u, sem):
@@ -118,27 +188,13 @@ async def one(ctx, u, sem):
             await pg.goto(u, wait_until="networkidle", timeout=60000)
             f = await page_facts(pg)
             steps.append(f)
-            for _ in range(2):                         # advertorial -> order page
+            for _ in range(3):                         # advertorial -> (second article) -> order page (owner: up to 3)
                 # an advertorial or article can mention prices in its text: click on while the address says so
-                if f["offline"] or (f["prices"] and not ARTICLE.search(f["url"].split("?")[0])):
-                    break
-                # click a VISIBLE order button: pages often hold hidden copies (sticky or mobile bars), and clicking
-                # one of those times out (24 Nov: Oravelle, skincu.com, amberyne.com and others were missed so)
-                cta = pg.locator(", ".join(c.strip() + ":visible" for c in CTA.split(", "))).first
-                if not await cta.count():
-                    # owner, 24 Nov: on these pages every button leads to the order page, so any visible link or
-                    # button will do (not menus, social or legal links)
-                    cta = pg.locator("a[href]:visible:not([href^='mailto']):not([href*='facebook']):not([href*='privacy'])"
-                                     ":not([href*='terms']):not([href*='contact']), button:visible").last
-                if not await cta.count():
-                    break
-                before = pg.url.split("#")[0]
-                try:
-                    await cta.scroll_into_view_if_needed(timeout=5000)
-                    await cta.click(timeout=10000)
-                    await pg.wait_for_url(lambda x: x.split("#")[0] != before, timeout=25000)
-                    await pg.wait_for_load_state("networkidle", timeout=60000)
-                except Exception:
+                if f["offline"] or (f["prices"] and not ARTICLE.search(f["url"].split("?")[0])) or "/products/" in f["url"] \
+                        or QUIZ.search(f["text"][:3000]):
+                    break                              # order page (also a Shopify product page) or a quiz: stop
+                pg, moved = await click_through(pg)
+                if not moved:
                     break
                 f = await page_facts(pg)
                 steps.append(f)
@@ -150,13 +206,13 @@ async def one(ctx, u, sem):
         r["offline"] = bool(first.get("offline"))
         r["online"] = bool(steps) and not r["offline"] and not r["parked"] and not r["bot_check"] and 0 < code < 400
         r["adv_link"] = first.get("url", "") if len(steps) > 1 or ARTICLE.search(first.get("url", "")) else ""
-        r["pp_link"] = last.get("url", "") if last.get("prices") else ""
+        r["pp_link"] = last.get("url", "") if last.get("prices") or "/products/" in last.get("url", "") else ""
         ps = [p for p in last.get("prices", []) if p[0] >= 12]          # leaves out shipping, small "save 10 €" amounts
         r["prices"] = sorted({f"{v:g} {c}" for v, c in ps}, key=lambda s: float(s.split()[0]))[:12]
         r["cheapest"] = f"{min(ps)[0]:g} {min(ps)[1]}" if ps else ""
         r["one_piece"] = one_piece(last.get("text") or "")
         r["variants"] = [s for s in last.get("selects", []) if len(s) > 1]
-        r["quiz"] = "quiz" in u.lower() or any("quiz" in s.get("url", "").lower() for s in steps) or \
+        r["quiz"] = "quiz" in u.lower() or any("quiz" in s.get("url", "").lower() or QUIZ.search((s.get("text") or "")[:3000]) for s in steps) or \
             (first.get("answers", 0) >= 4 and not first.get("prices"))
         r["picture"] = last.get("og_image") or last.get("big_image") or ""
         r["order_text"] = " ".join((last.get("text") or "").split())[:1500]
