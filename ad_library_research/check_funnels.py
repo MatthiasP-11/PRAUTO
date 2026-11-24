@@ -126,6 +126,11 @@ async def one(ctx, u, sem):
                 # one of those times out (24 Nov: Oravelle, skincu.com, amberyne.com and others were missed so)
                 cta = pg.locator(", ".join(c.strip() + ":visible" for c in CTA.split(", "))).first
                 if not await cta.count():
+                    # owner, 24 Nov: on these pages every button leads to the order page, so any visible link or
+                    # button will do (not menus, social or legal links)
+                    cta = pg.locator("a[href]:visible:not([href^='mailto']):not([href*='facebook']):not([href*='privacy'])"
+                                     ":not([href*='terms']):not([href*='contact']), button:visible").last
+                if not await cta.count():
                     break
                 before = pg.url.split("#")[0]
                 try:
