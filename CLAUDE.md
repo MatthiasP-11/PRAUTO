@@ -18,6 +18,7 @@ PRAUTO is the repo and project name. It holds two automations: **flow A, "Produc
 - **Show before you change:** before deleting rows or changing many rows at once, show the owner the exact list and wait for their OK. A "done" or "go" for one step is not an OK for the next one.
 - **"Continue without my confirmation" covers only the step the owner named**, never the rounds or steps after it. Ask again before each new round.
 - When the owner names a list of shops, count them back (duplicates included) and say if something doesn't match.
+- **"Save this":** before saving, tell the owner exactly what will be saved (the text or change) and in which files, and ask if that is OK. Save only after the owner confirms, and save it exactly as confirmed.
 - Never send Slack messages and never create a schedule until the owner decides. Don't open pull requests unless the owner asks.
 - Don't get around bot checks or blocks (Cloudflare, the web archive blocks the cloud): report them instead.
 - When the cloud computer restarts or is wiped, say so plainly, say what was lost, and carry on from the sheet and the repo.
