@@ -122,11 +122,14 @@ async def one(ctx, u, sem):
                 # an advertorial or article can mention prices in its text: click on while the address says so
                 if f["offline"] or (f["prices"] and not ARTICLE.search(f["url"].split("?")[0])):
                     break
-                cta = pg.locator(CTA).first
+                # click a VISIBLE order button: pages often hold hidden copies (sticky or mobile bars), and clicking
+                # one of those times out (24 Nov: Oravelle, skincu.com, amberyne.com and others were missed so)
+                cta = pg.locator(", ".join(c.strip() + ":visible" for c in CTA.split(", "))).first
                 if not await cta.count():
                     break
                 before = pg.url.split("#")[0]
                 try:
+                    await cta.scroll_into_view_if_needed(timeout=5000)
                     await cta.click(timeout=10000)
                     await pg.wait_for_url(lambda x: x.split("#")[0] != before, timeout=25000)
                     await pg.wait_for_load_state("networkidle", timeout=60000)
