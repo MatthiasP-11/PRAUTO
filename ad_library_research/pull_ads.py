@@ -115,11 +115,21 @@ def main():
         n_shops += 1
         per_page = {p: Counter() for p in q["pages"]}
         kept = []
-        for i in range(0, len(q["pages"]), 10):
-            ids = q["pages"][i:i + 10]
+        batches = [q["pages"][i:i + 10] for i in range(0, len(q["pages"]), 10)]
+        refused = []                                   # pages Meta refused even alone ("too much data")
+        while batches:
+            ids = batches.pop(0)
             key = "pages:" + ",".join(ids)
             keep = {}
-            ms.run_query({"search_page_ids": json.dumps(ids)}, key, o, cache, state, keep)
+            try:
+                ms.run_query({"search_page_ids": json.dumps(ids)}, key, o, cache, state, keep)
+            except ms.TooMuchData:
+                if len(ids) > 1:                       # ask for the pages one by one instead
+                    batches[:0] = [[p] for p in ids]
+                else:
+                    refused.append(ids[0])
+                    print(f"     page {ids[0]}: Meta refused (too much data), not checked this run", flush=True)
+                continue
             for ad in cache.values():                 # every ad of these pages, kept or not, for the log
                 if key in ad.get("_queries", []) and ad.get("page_id") in per_page:
                     per_page[ad["page_id"]]["ads"] += 1
@@ -148,6 +158,12 @@ def main():
                 f.write(json.dumps(k, ensure_ascii=False) + "\n")
         for p in q["pages"]:
             c = per_page[p]
+            if p in refused:                           # not checked: due again at the next run, not "no ads"
+                pages_log.append({"Run ID": run_id, "Date": today.isoformat(), "Shop domain": q["shop"],
+                                  "Facebook page ID": p, "Tier": q["tier"], "Ads pulled": 0, "Ad 1 candidates": 0,
+                                  "Rows written": 0, "Result note": "not checked: Meta refused (too much data)",
+                                  "Next check due": today.isoformat()})
+                continue
             streak = 0 if c["ads"] else page_state(log.get(p, []), q["tier"], today)[2] + 1
             note = "no ads" if not c["ads"] else f"{c['ads']} ads, {c['candidates']} Ad 1 candidates"
             pages_log.append({"Run ID": run_id, "Date": today.isoformat(), "Shop domain": q["shop"],
@@ -158,7 +174,7 @@ def main():
         done.append(q["shop"])
         (out / "pages.json").write_text(json.dumps(pages_log, indent=0, ensure_ascii=False))
         (out / "done.json").write_text(json.dumps(done))
-        empty = sum(1 for p in q["pages"] if not per_page[p]["ads"])
+        empty = sum(1 for p in q["pages"] if not per_page[p]["ads"] and p not in refused)
         print(f"{n_shops:3}. {q['tier']} {q['shop']}: {len(q['pages'])} pages ({empty} empty), "
               f"{sum(c['ads'] for c in per_page.values())} ads, {len(kept)} kept, "
               f"{sum(1 for k in kept if k['candidate'])} Ad 1 candidates | total {n_cand} candidates, "

@@ -65,6 +65,10 @@ def pause(seconds, why):
     stats["paused_seconds"] += seconds
 
 
+class TooMuchData(Exception):
+    """Meta's "Please reduce the amount of data you're asking for": ask again with a smaller page."""
+
+
 def call(params):
     tok = os.environ.get("META_TOKEN") or "proxy-injected"
     url = API + "?" + urllib.parse.urlencode(params)
@@ -88,6 +92,8 @@ def call(params):
             except Exception:
                 code = None
             stats["errors"] += 1
+            if "reduce the amount of data" in raw:
+                raise TooMuchData(raw[:200])
             if code in RATE_CODES or e.code == 429:
                 pause(600, f"Meta rate limit (code {code})")
                 continue
@@ -130,7 +136,13 @@ def run_query(base, key, opt, cache, state, keep):
         params = dict(base, ad_reached_countries=json.dumps(opt["countries"]), ad_active_status=status,
                       ad_delivery_date_min=since, fields=FIELDS, limit=250)
         for _ in range(opt["max_pages"]):
-            d = call(params)
+            while True:                                # smaller pages when Meta says the answer is too big
+                try:
+                    d = call(params); break
+                except TooMuchData:
+                    if params["limit"] <= 25:
+                        raise
+                    params["limit"] //= 2
             for a in d.get("data", []):
                 qs = set((cache.get(a["id"]) or {}).get("_queries", [])) | {key}
                 cache[a["id"]] = dict(a, _queries=sorted(qs))
