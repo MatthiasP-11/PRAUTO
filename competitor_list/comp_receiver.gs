@@ -1,5 +1,5 @@
 /**
- * Competitor spreadsheet receiver (version 4). Bound to the "Funnelish Competitors" spreadsheet.
+ * Competitor spreadsheet receiver (version 5). Bound to the "Funnelish Competitors" spreadsheet.
  * Flow B writes the "Funnelish Competitors" tab; flow C (Ad Library Research) writes only its own two tabs,
  * "Ad Library Research" (results) and "Activity log", and only reads the competitor list.
  * Every request is JSON with the shared secret: { "secret": "<AUTO_PR_SECRET>", "action": "...", ... }
@@ -35,10 +35,12 @@
  *                    tab): header colours, fonts, column widths, hidden columns, text wrapping, number formats, row
  *                    heights, frozen rows. With apply: true it copies that look onto "Ad Library Research", column by
  *                    column by header name (Tier gets the look of "Proven competitor"). Never changes cell contents.
+ *   alr_delete    -> { keys: [Row key, ...] } (version 5) deletes these result rows. A row with the Approved box
+ *                    ticked or something in Feedback is never deleted (it is reported as kept).
  *
  * After changing the code: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 4;
+var VERSION = 5;
 var COMP_TAB = 'Funnelish Competitors';
 var COMP_HEADER = ['Shop domain', 'Active / not active', 'Other stores (same competitor)', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
                    'Facebook page names', 'Top product names', 'Markets / languages', 'Main niches', 'Found in',
@@ -96,6 +98,7 @@ function doPost(e) {
     if (body.action === 'alr_append') return out_(alrAppend_(ss, body.run_id, body.rows || []));
     if (body.action === 'alr_set_ads') return out_(alrSetAds_(ss, body.rows || []));
     if (body.action === 'alr_set_fields') return out_(alrSetFields_(ss, body.rows || []));
+    if (body.action === 'alr_delete') return out_(alrDelete_(ss, body.keys || []));
     if (body.action === 'log_append') return out_(logAppend_(ss, body.rows || []));
     if (body.action === 'alr_layout') return out_(alrLayout_(ss, body.source_id, body.source_tab, !!body.apply));
     return out_({ ok: false, error: 'unknown action ' + body.action });
@@ -380,6 +383,20 @@ function alrSetAds_(ss, items) {
     sh.getRange(i + 2, alrCol_('Ad 1'), 1, N_ADS * 3).setValues([cells]); done++;
   });
   return { ok: true, set: done, not_found: notFound };
+}
+
+function alrDelete_(ss, keys) {
+  var sh = alrTab_(ss), have = alrKeys_(sh), want = {}, del = [], kept = [];
+  keys.forEach(function (k) { want[String(k)] = true; });
+  var ap = alrCol_('Approved'), fb = alrCol_('Feedback');
+  for (var i = have.length - 1; i >= 0; i--) {            // bottom-up, so row numbers stay right
+    if (!want[have[i]]) continue;
+    var row = i + 2;
+    if (sh.getRange(row, ap).getValue() === true || String(sh.getRange(row, fb).getValue()).trim()) { kept.push(have[i]); continue; }
+    sh.deleteRow(row); del.push(have[i]);
+  }
+  var missing = keys.filter(function (k) { return have.indexOf(String(k)) < 0; });
+  return { ok: true, deleted: del, kept: kept, not_found: missing, rows: sh.getLastRow() - 1 };
 }
 
 function alrSetFields_(ss, items) {

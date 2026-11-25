@@ -44,6 +44,9 @@ def main():
     keys = Counter(r["Row key"] for r in rows)
     if any(v > 1 for v in keys.values()):
         sys.exit(f"Row key used twice: {[k for k, v in keys.items() if v > 1]}")
+    short = [r.get("Product name") for r in rows if len(r.get("ads") or []) < 5]
+    if short:                                           # owner, 25 Nov: a row without 5 good ads is dropped
+        sys.exit(f"rows with fewer than 5 ads (drop them): {short}")
     per_shop = Counter(r.get("Competitor domain", "") for r in rows)
     for p in pages:                                    # rows written for this shop, on the shop's first page only
         p["Rows written"] = per_shop.pop(p["Shop domain"], 0) if p["Shop domain"] in per_shop else 0
