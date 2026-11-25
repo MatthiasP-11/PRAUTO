@@ -1,7 +1,7 @@
 """Adheart Meta Ads API (v1alpha) client and competitor profile.
 
-The API key is a network secret: the proxy adds the `apikey` header to requests to api.adheart.me,
-so this code never holds it. Searches over all years time out, so a search runs per date window.
+The API key is a network secret in the cloud: the proxy adds the `apikey` header to requests to api.adheart.me,
+so this code never holds it. On the Mac, the key is read from ADHEART_KEY (environment or macOS keychain) and sent itself. Searches over all years time out, so a search runs per date window.
   search(query)               -> every ad that matches (all windows, all pages), cached in data/competitors/adheart/
   shop_ads(domain)            -> ads whose main link is on the shop (any subdomain, http/https)
   page_ads(page_id)           -> every ad of one Facebook page
@@ -11,14 +11,28 @@ Usage: python3 adheart.py shop example.com | page 123 | slug flexisoin
 import json, sys, time, hashlib, datetime as dt, urllib.request, urllib.error, urllib.parse
 from pathlib import Path
 import concurrent.futures as cf
+import os, shutil, subprocess
 
 BASE = "https://api.adheart.me/meta-ads/v1alpha"
 CACHE = Path("data/competitors/adheart"); CACHE.mkdir(parents=True, exist_ok=True)
 TODAY = dt.date.today()
 
 
+def _key():
+    """ADHEART_KEY from the environment or the macOS keychain; none in the cloud (the proxy adds it)."""
+    v = os.environ.get("ADHEART_KEY", "").strip()
+    if not v and shutil.which("security"):
+        r = subprocess.run(["security", "find-generic-password", "-s", "ADHEART_KEY", "-w"], capture_output=True, text=True)
+        v = r.stdout.strip() if r.returncode == 0 else ""
+    return v
+
+
+HEADERS = {"Content-Type": "application/json"}
+if _key(): HEADERS["apikey"] = _key()
+
+
 def _post(path, body, tries=6):
-    req = urllib.request.Request(BASE + path, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    req = urllib.request.Request(BASE + path, json.dumps(body).encode(), HEADERS)
     for k in range(tries):
         try:
             return json.load(urllib.request.urlopen(req, timeout=150))
