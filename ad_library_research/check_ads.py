@@ -91,7 +91,9 @@ def main():
     print(f"{run_id}: {len(todo)} ads to check", flush=True)
     idx = adheart_index({x["page_id"] for x in todo})
     missing = [x["ad_id"] for x in todo if x["ad_id"] not in idx and not x["removed_by_meta"]]
-    pub = asyncio.run(public_landings(missing)) if missing else {}
+    # --adheart-only: skip opening public Meta pages (slow for big runs, and Facebook often holds the cloud back)
+    print(f"  {len(missing):,} ads not in Adheart", flush=True)
+    pub = asyncio.run(public_landings(missing)) if missing and "--adheart-only" not in a else {}
     out, why = [], Counter()
     for x in todo:
         h = idx.get(x["ad_id"])
