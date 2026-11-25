@@ -108,6 +108,7 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
   From now on, new rows follow this rule. A row with fewer than 5 good ads can no longer be written to the sheet.
 - **13.** Look at every ad. No duplicates, no translations.
 - **No duplicate creatives (owner, 25 Nov):** the 6 ads of a row must all be different creatives. Ads whose picture or video is the same (also when uploaded again under another ad ID) count as one; only the one with the highest reach stays.
+  **Videos (owner, 25 Nov):** video ads are not removed as duplicates automatically (the same cover or hook can hide a different variation). The owner checks videos and rejects duplicates by hand. The automatic duplicate check applies to image ads only.
 - **13a.** The ad's angle must fit our funnel (no comparison ads for a non-comparison funnel).
 - **13b, 13c.** Video fillers: the same kind of product, working the same way and looking alike.
 - **13d.** Image fillers may differ in product, as long as they sell the same result to the same audience.

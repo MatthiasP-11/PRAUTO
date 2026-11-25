@@ -108,7 +108,7 @@ def main():
                 continue
             seen.add(x["creative_group"]); own.append(x)
         # rule 13 (owner, 25 Nov): no duplicate creatives, also when uploaded again under another ad ID
-        fp = C.fingerprints([{"ad_id": x["ad_id"], "creative_preview": x.get("creative_preview")} for x in [ad1] + own], meta=False)
+        fp = C.fingerprints([{"ad_id": x["ad_id"], "creative_preview": x.get("creative_preview")} for x in [ad1] + own if (x.get("format") or "").upper() != "VIDEO"], meta=False)
         own = C.dedupe([ad1] + own, fp)[0][1:]
         clickup = [{"sku": c["sku"], "market": c["market"], "product": c["product"], "status": c["status"], "url": c["url"]}
                    for c in cat if prod and len(prod) >= 4 and prod in re.sub(r"[^a-z0-9]", "", (c.get("product") or "").lower())]

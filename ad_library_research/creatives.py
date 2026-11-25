@@ -110,10 +110,13 @@ def fingerprints(ads, meta=True):
 
 
 def dedupe(ads, fp):
-    """Keeps the first ad of each creative (pass ads best first). Returns (kept, dropped)."""
+    """Keeps the first ad of each creative (pass ads best first). Returns (kept, dropped).
+    Videos are never dropped (owner, 25 Nov: the same cover or hook can hide a different variation; the owner checks
+    videos by hand). Only image ads are compared."""
     kept, dropped = [], []
     for a in ads:
-        if any(same(fp.get(a["ad_id"]), fp.get(k["ad_id"])) for k in kept):
+        if (a.get("format") or "").upper() != "VIDEO" and any(
+                (k.get("format") or "").upper() != "VIDEO" and same(fp.get(a["ad_id"]), fp.get(k["ad_id"])) for k in kept):
             dropped.append(a)
         else:
             kept.append(a)
