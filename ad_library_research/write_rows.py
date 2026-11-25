@@ -28,6 +28,8 @@ def sheet_row(r):
         out[f"Ad {i}"] = ad.get("link", "")
         out[f"Ad {i}: active since"] = ad.get("active_since", "")
         out[f"Ad {i}: reach"] = ad.get("reach") or ""     # full number: the tab's format shows it as "225k" by itself
+        if i == 1:
+            out["Ad 1: started on"] = ad.get("started_on", "")   # owner, 25 Nov (receiver version 6)
     return out
 
 

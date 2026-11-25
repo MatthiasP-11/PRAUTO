@@ -1,5 +1,5 @@
 /**
- * Competitor spreadsheet receiver (version 5). Bound to the "Funnelish Competitors" spreadsheet.
+ * Competitor spreadsheet receiver (version 6). Bound to the "Funnelish Competitors" spreadsheet.
  * Flow B writes the "Funnelish Competitors" tab; flow C (Ad Library Research) writes only its own two tabs,
  * "Ad Library Research" (results) and "Activity log", and only reads the competitor list.
  * Every request is JSON with the shared secret: { "secret": "<AUTO_PR_SECRET>", "action": "...", ... }
@@ -35,12 +35,14 @@
  *                    tab): header colours, fonts, column widths, hidden columns, text wrapping, number formats, row
  *                    heights, frozen rows. With apply: true it copies that look onto "Ad Library Research", column by
  *                    column by header name (Tier gets the look of "Proven competitor"). Never changes cell contents.
+ *   (version 6) new column "Ad 1: started on" after "Ad 1: active since"; alr_setup inserts it into the existing
+ *                    tab without touching other cells. alr_set_ads takes an optional started_on on the first ad.
  *   alr_delete    -> { keys: [Row key, ...] } (version 5) deletes these result rows. A row with the Approved box
  *                    ticked or something in Feedback is never deleted (it is reported as kept).
  *
  * After changing the code: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 5;
+var VERSION = 6;
 var COMP_TAB = 'Funnelish Competitors';
 var COMP_HEADER = ['Shop domain', 'Active / not active', 'Other stores (same competitor)', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
                    'Facebook page names', 'Top product names', 'Markets / languages', 'Main niches', 'Found in',
@@ -57,7 +59,11 @@ var ALR_HEADER = (function () {
   var h = ['Run date', 'Approved', 'Feedback', 'Kind', 'Market(s)', 'SKU', 'Product name', 'Category',
            'Products image link', 'Image', 'Proven competitor', 'Tier', 'Competitor domain', 'Original country',
            'Competitor price', 'ADV/LIS link', 'PP link'];
-  for (var i = 1; i <= N_ADS; i++) h.push('Ad ' + i, 'Ad ' + i + ': active since', 'Ad ' + i + ': reach');
+  for (var i = 1; i <= N_ADS; i++) {
+    h.push('Ad ' + i, 'Ad ' + i + ': active since');
+    if (i === 1) h.push('Ad 1: started on');           // version 6 (owner, 25 Nov): the date Ad 1 started
+    h.push('Ad ' + i + ': reach');
+  }
   return h.concat(['Why it passed', 'Match note', 'Run ID', 'Row key']);
 })();
 var ALR_DROPDOWNS = {
@@ -301,6 +307,15 @@ function newTab_(ss, name, header, after) {
 function alrSetup_(ss) {
   var comp = ss.getSheetByName(COMP_TAB);
   if (!comp) return { ok: false, error: 'no "' + COMP_TAB + '" tab' };
+  // version 6: insert "Ad 1: started on" into a tab that still has the old columns (nothing else moves or changes)
+  var old = ss.getSheetByName(ALR_TAB), added = false;
+  if (old && old.getLastRow() > 0 && !headerOk_(old, ALR_HEADER)) {
+    var before = ALR_HEADER.filter(function (h) { return h !== 'Ad 1: started on'; });
+    if (headerOk_(old, before)) {
+      var c = before.indexOf('Ad 1: active since') + 1;
+      old.insertColumnAfter(c); old.getRange(1, c + 1).setValue('Ad 1: started on'); old.setColumnWidth(c + 1, 90); added = true;
+    }
+  }
   var a = newTab_(ss, ALR_TAB, ALR_HEADER, comp), sh = a.sh, n = sh.getMaxRows() - 1;
   var body = function (name) { return sh.getRange(2, alrCol_(name), n, 1); };
   // Approved: tick boxes are added per row on append; the cell turns green when ticked
@@ -325,12 +340,13 @@ function alrSetup_(ss) {
      ['Tier', 50], ['Why it passed', 260], ['Match note', 260]].forEach(function (w) { sh.setColumnWidth(alrCol_(w[0]), w[1]); });
   }
   body('Competitor price').setWrap(true);
+  body('Ad 1: started on').setNumberFormat('yyyy-mm-dd');
   var g = newTab_(ss, LOG_TAB, LOG_HEADER, sh), lg = g.sh;
   if (g.fresh) [130, 95, 190, 150, 50, 80, 90, 80, 360, 110].forEach(function (w, i) { lg.setColumnWidth(i + 1, w); });
   lg.getRange(2, 2, lg.getMaxRows() - 1, 1).setNumberFormat('yyyy-mm-dd');
   lg.getRange(2, 10, lg.getMaxRows() - 1, 1).setNumberFormat('yyyy-mm-dd');
   lg.getRange(2, 4, lg.getMaxRows() - 1, 1).setNumberFormat('@');   // page IDs stay text, not rounded numbers
-  return { ok: true, version: VERSION, results_tab_new: a.fresh, log_tab_new: g.fresh,
+  return { ok: true, version: VERSION, results_tab_new: a.fresh, log_tab_new: g.fresh, started_on_added: added,
            results_url: ss.getUrl() + '#gid=' + sh.getSheetId(), log_url: ss.getUrl() + '#gid=' + lg.getSheetId() };
 }
 
@@ -378,9 +394,15 @@ function alrSetAds_(ss, items) {
   items.forEach(function (it) {
     var i = keys.indexOf(String(it['Row key']));
     if (i < 0) { notFound.push(it['Row key']); return; }
-    var cells = [];
-    for (var s = 0; s < N_ADS; s++) { var ad = (it.ads || [])[s] || {}; cells.push(ad.link || '', ad.active_since || '', ad.reach || ''); }
-    sh.getRange(i + 2, alrCol_('Ad 1'), 1, N_ADS * 3).setValues([cells]); done++;
+    var c0 = alrCol_('Ad 1'), c1 = alrCol_('Ad ' + N_ADS + ': reach'), rng = sh.getRange(i + 2, c0, 1, c1 - c0 + 1);
+    var now = rng.getValues()[0], m = {};
+    for (var s = 0; s < N_ADS; s++) {
+      var ad = (it.ads || [])[s] || {}, n = 'Ad ' + (s + 1);
+      m[n] = ad.link || ''; m[n + ': active since'] = ad.active_since || ''; m[n + ': reach'] = ad.reach || '';
+    }
+    var first = (it.ads || [])[0] || {};             // keep the date when the call doesn't send one
+    m['Ad 1: started on'] = first.started_on || now[alrCol_('Ad 1: started on') - c0];
+    rng.setValues([ALR_HEADER.slice(c0 - 1, c1).map(function (h) { return m[h] === undefined ? '' : m[h]; })]); done++;
   });
   return { ok: true, set: done, not_found: notFound };
 }
