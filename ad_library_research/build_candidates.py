@@ -22,7 +22,8 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "competitor_list"))
+sys.path[:0] = [str(ROOT / "competitor_list"), str(ROOT / "ad_library_research")]
+import creatives as C                                  # noqa: E402
 
 LOCALES = {"fr", "de", "dk", "fi", "ie", "nl", "se", "uk", "at", "ch", "be", "en", "no", "it", "es", "gb", "eu", "us"}
 PAGE_WORDS = {"adv", "advertorial", "article", "art", "landing-page", "landing", "lander", "sp", "pp", "pre", "presell",
@@ -106,6 +107,9 @@ def main():
             if x["ad_id"] == ad1["ad_id"] or x["per_day"] < OWN_PER_DAY or x["reach"] < OWN_REACH or x["creative_group"] in seen:
                 continue
             seen.add(x["creative_group"]); own.append(x)
+        # rule 13 (owner, 25 Nov): no duplicate creatives, also when uploaded again under another ad ID
+        fp = C.fingerprints([{"ad_id": x["ad_id"], "creative_preview": x.get("creative_preview")} for x in [ad1] + own], meta=False)
+        own = C.dedupe([ad1] + own, fp)[0][1:]
         clickup = [{"sku": c["sku"], "market": c["market"], "product": c["product"], "status": c["status"], "url": c["url"]}
                    for c in cat if prod and len(prod) >= 4 and prod in re.sub(r"[^a-z0-9]", "", (c.get("product") or "").lower())]
         markets = sorted({locale_of(x["landing"]) or "" for x in xs} - {""})
