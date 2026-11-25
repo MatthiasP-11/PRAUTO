@@ -11,7 +11,7 @@ Dry run by default: shows what would be written and writes nothing. --write send
 log lines (log_append; a line with the same Run ID and page ID is never added twice).
     python3 ad_library_research/write_rows.py --run-id C-2026-11-24-1 [--write] [--rows-only | --log-only]
 """
-import json, sys
+import json, re, sys
 from collections import Counter
 from pathlib import Path
 
@@ -49,6 +49,15 @@ def main():
     short = [r.get("Product name") for r in rows if len(r.get("ads") or []) < 5]
     if short:                                           # owner, 25 Nov: a row without 5 good ads is dropped
         sys.exit(f"rows with fewer than 5 ads (drop them): {short}")
+    starts = {}                                         # Ad 1's start date when rows.json doesn't carry it
+    for f in (ROOT / "data" / "ad_library").glob("*/checked.jsonl"):
+        for line in open(f):
+            x = json.loads(line); starts[x["ad_id"]] = x.get("start", "")
+    for r in rows:
+        ads = r.get("ads") or []
+        m = re.search(r"(?:id=|/s_)(\d{8,})", ads[0].get("link", "")) if ads else None
+        if ads and not ads[0].get("started_on") and m:
+            ads[0]["started_on"] = starts.get(m.group(1), "")
     per_shop = Counter(r.get("Competitor domain", "") for r in rows)
     for p in pages:                                    # rows written for this shop, on the shop's first page only
         p["Rows written"] = per_shop.pop(p["Shop domain"], 0) if p["Shop domain"] in per_shop else 0
