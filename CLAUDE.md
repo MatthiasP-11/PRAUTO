@@ -17,6 +17,8 @@ PRAUTO is the repo and project name. It holds two automations: **flow A, "Produc
 - Write to the owner in **plain, short, full sentences without jargon**. Give numbers and row numbers, not code.
 - **Show before you change:** before deleting rows or changing many rows at once, show the owner the exact list and wait for their OK. A "done" or "go" for one step is not an OK for the next one.
 - **Flow C test rows (owner, 24 Nov):** don't list new test rows in the chat for approval; write them straight into the "Ad Library Research" tab (and their log lines) and tell the owner the sheet rows. The owner checks them in the sheet. This covers only adding new result rows and log lines; changing or deleting existing rows still needs the owner's OK.
+- **Ads 2–6 (owner, 25 Nov):** first the same competitor's other ads for the same product, highest reach first; each at least 14,000 reach and at least 650 reach per day it ran. Only when the competitor doesn't have enough, fillers from other competitors with the same or a very similar product: at least 20,000 reach and at least 1,000 per day. A row that can't reach 5 such ads is dropped.
+  From now on, new rows follow this rule. A row with fewer than 5 good ads can no longer be written to the sheet. (PLAN.md rules 8–12)
 - **"Continue without my confirmation" covers only the step the owner named**, never the rounds or steps after it. Ask again before each new round.
 - When the owner names a list of shops, count them back (duplicates included) and say if something doesn't match.
 - **"Save this":** before saving, tell the owner exactly what will be saved (the text or change) and in which files, and ask if that is OK. Save only after the owner confirms, and save it exactly as confirmed.
