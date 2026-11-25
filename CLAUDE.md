@@ -65,7 +65,7 @@ PRAUTO is the repo and project name. It holds two automations: **flow A, "Produc
 
 ## Current state
 
-_Last updated: 2026-11-24 (rule 27 corrected by the owner; run C-2026-11-24-1 written, 30 rows in the tab). Update this part at the end of every session and every working day (see "Rules for every session")._
+_Last updated: 2026-11-25 (flow B chain round 1 started with the owner's go; it stops when the cloud computer switches off). Update this part at the end of every session and every working day (see "Rules for every session")._
 
 ### 1. Done
 
@@ -161,7 +161,8 @@ Connectors used by sessions: AdTruffle, ClickUp, Slack, Google Drive, Shopify (p
 - [ ] **Ask the owner** when the first pages are still empty after their 90-day check (no ads in 30 + 90 days): should such pages be skipped from then on? Not before. The Python package `playwright` is missing in a fresh cloud session (needed by steps 5–6 and by `competitor_list/meta_status.py`); Chromium itself is at `/opt/pw-browsers/chromium`.
 
 #### Flow B: Funnelish Competitors
-- [ ] **Waits for the owner's go:** next round of `run_chain.sh` ("Found in" now works in a new session through `find_shops`) (one round per go; 1,098 other stores not checked yet), then commit and push `competitor_list/not_listed.jsonl`.
+- [ ] **Running (owner's go 24 Nov):** round 1 of `run_chain.sh`, 1,041 other stores to check (760 proven). The cloud computer switches off when the chat is quiet, which stops the run (24 Nov 18:27, 25 Nov); restart with `nohup competitor_list/run_chain.sh >> data/competitors/run_chain.log 2>&1 &` (resumes from `data/competitors/rc1_state*.json`; if `data/` is gone it starts again from the sheet). Python `playwright` must be version 1.63.0 to match the cloud's Chromium. 25 Nov 14:10: 11 of 1,041 checked, sheet rows up to 1915. Owner to choose: keep restarting from the chat, or run on the Mac. Commit `not_listed.jsonl` after the run.
+- [ ] After this round: next round of `run_chain.sh`, again only with the owner's go ("Found in" now works in a new session through `find_shops`) (one round per go; 1,098 other stores not checked yet), then commit and push `competitor_list/not_listed.jsonl`.
 - [ ] Keep rechecking status / activity of the 1,907 shops on a schedule (no schedule yet).
 - [ ] Remove the one-off scripts once no longer needed (`fix_recheck.py`, old `run_r2*.sh` / `resume_round2.sh`), owner's call.
 
