@@ -151,6 +151,7 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 - **35.** Test phase: at least 8, at most 10–12 rows per run.
 - **36.** Gadget shops (kaufjoy and similar): Ad 1 at least 40 days; 1-piece offer about €17 or more.
 - **37, 37a.** The same product from the same competitor in other markets is one row; German ads preferred.
+- **41. (owner, 26 Nov)** Branded competitors whose video ads are hard to edit (for example the German health magazines and Morge): only take their German-language ads, so the videos can be copied as they are.
 
 ## 8. Build steps
 

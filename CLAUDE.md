@@ -21,6 +21,7 @@ PRAUTO is the repo and project name. It holds two automations: **flow A, "Produc
   From now on, new rows follow this rule. A row with fewer than 5 good ads can no longer be written to the sheet. (PLAN.md rules 8–12)
 - **No duplicate creatives (owner, 25 Nov):** the 6 ads of a row must all be different creatives. Ads whose picture or video is the same (also when uploaded again under another ad ID) count as one; only the one with the highest reach stays. (PLAN.md rule 13)
   **Videos (owner, 25 Nov):** video ads are not removed as duplicates automatically (the same cover or hook can hide a different variation). The owner checks videos and rejects duplicates by hand. The automatic duplicate check applies to image ads only.
+- **Branded competitors (owner, 26 Nov):** Branded competitors whose video ads are hard to edit (for example the German health magazines and Morge): only take their German-language ads, so the videos can be copied as they are. (PLAN.md rule 41)
 - **"Continue without my confirmation" covers only the step the owner named**, never the rounds or steps after it. Ask again before each new round.
 - When the owner names a list of shops, count them back (duplicates included) and say if something doesn't match.
 - **"Save this":** before saving, tell the owner exactly what will be saved (the text or change) and in which files, and ask if that is OK. Save only after the owner confirms, and save it exactly as confirmed.
