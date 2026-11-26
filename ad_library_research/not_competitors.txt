@@ -321,3 +321,17 @@ xceed.me
 yahoo.com
 yakult.nl
 youtu.be
+# Owner, 26 Nov (Feedback rows 27-30): "too branded" competitors, forget about them
+gesundheits-redaktion.de
+marien-apotheken.de
+mein-vitalmagazin.de
+gesundheits-horizont.de
+nagelpilz-ratgeber.de
+healthroutine.de
+morgeskin.com
+morgeskin-uk.com
+au-morgeskin.com
+de-morgeskin.com
+es-morgeskin.com
+my-morgeskin.com
+shop-morgeskin.com
