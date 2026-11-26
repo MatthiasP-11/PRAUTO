@@ -37,6 +37,9 @@ OWNER_WINNERS = {"qartel.co", "lioralife.com", "aromaevasion.com", "bewegungsmei
 PAGE_ID = re.compile(r"\b\d{6,}\b")
 
 
+SKIP_SHOPS = {l.strip() for l in open(Path(__file__).resolve().parent / "not_competitors.txt") if l.strip() and not l.startswith("#")}
+
+
 def day(s):
     try:
         return dt.date.fromisoformat(str(s).strip()[:10])
@@ -106,6 +109,8 @@ def pick(niche=None, today=None):
     order, no_page = [], []
     for d, r in shops.items():
         t = (r.get("Tier") or "").strip() or row_tier(r)
+        if d in SKIP_SHOPS:                     # owner, 26 Nov: big stores and non-competitors stay out of flow C
+            continue
         if niche and niche.lower() not in (r.get("Main niches") or "").lower():
             continue
         pages = list(dict.fromkeys(PAGE_ID.findall(r.get("Facebook page IDs") or "")))
