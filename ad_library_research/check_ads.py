@@ -30,18 +30,25 @@ ADHEART_AD = "https://adheart.me/en/ads/s_"
 NOT_A_SHOP = {"facebook.com", "fb.com", "google.com", "instagram.com", "fb.me", "m.me", "whatsapp.com", ""}
 
 
-def adheart_index(page_ids):
-    """{meta ad id: adheart record} for these pages (Adheart's own cache in data/competitors/adheart/)."""
+def adheart_index(page_ids, workers=6):
+    """{meta ad id: adheart record} for these pages (Adheart's own cache in data/competitors/adheart/).
+    Six pages at a time (Adheart's 429 answers are waited out in adheart.py)."""
+    from concurrent.futures import ThreadPoolExecutor
     idx = {}
-    for i, p in enumerate(sorted(page_ids), 1):
+
+    def one(p):
         try:
-            for a in page_ads(p):
-                if a.get("metaAdId"):
-                    idx[str(a["metaAdId"])] = a
+            return page_ads(p)
         except Exception as e:                         # one page failing must not stop the run
             print(f"  Adheart page {p}: {str(e)[:100]}", flush=True)
-        if i % 10 == 0:
-            print(f"  Adheart: {i}/{len(page_ids)} pages, {len(idx):,} ads known", flush=True)
+            return []
+    with ThreadPoolExecutor(workers) as ex:
+        for i, ads in enumerate(ex.map(one, sorted(page_ids)), 1):
+            for a in ads:
+                if a.get("metaAdId"):
+                    idx[str(a["metaAdId"])] = a
+            if i % 10 == 0:
+                print(f"  Adheart: {i}/{len(page_ids)} pages, {len(idx):,} ads known", flush=True)
     return idx
 
 
