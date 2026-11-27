@@ -22,6 +22,10 @@ PRAUTO is the repo and project name. It holds two automations: **flow A, "Produc
 - **No duplicate creatives (owner, 25 Nov):** the 6 ads of a row must all be different creatives. Ads whose picture or video is the same (also when uploaded again under another ad ID) count as one; only the one with the highest reach stays. (PLAN.md rule 13)
   **Videos (owner, 25 Nov):** video ads are not removed as duplicates automatically (the same cover or hook can hide a different variation). The owner checks videos and rejects duplicates by hand. The automatic duplicate check applies to image ads only.
 - **Branded competitors (owner, 26 Nov):** Branded competitors whose video ads are hard to edit (for example the German health magazines and Morge): only take their German-language ads, so the videos can be copied as they are. (PLAN.md rule 41)
+- **2a. German first (owner, 27 Nov):** searches in German-language markets (DE, AT, CH) come before searches in English-language markets (GB, IE). (PLAN.md rule 2a)
+- **5b. Highest reach first (owner, 27 Nov):** the rows of a run are ordered by Ad 1's reach. Row 1 is the product with the highest-reach Ad 1 found, row 2 the second highest, and so on. (PLAN.md rule 5b)
+- **Drops (owner, 27 Nov):** pills, capsules, drops and supplements in at most 10% of rows (drops count in the 10%). No syrups, food or e-books. (PLAN.md rule 19)
+- **CH only (owner, 27 Nov):** All rows are for CH. A relaunch only when we already tested the product in CH; otherwise "New funnel". (PLAN.md rule 32)
 - **"Continue without my confirmation" covers only the step the owner named**, never the rounds or steps after it. Ask again before each new round.
 - When the owner names a list of shops, count them back (duplicates included) and say if something doesn't match.
 - **"Save this":** before saving, tell the owner exactly what will be saved (the text or change) and in which files, and ask if that is OK. Save only after the owner confirms, and save it exactly as confirmed.

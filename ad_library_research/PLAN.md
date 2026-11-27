@@ -89,11 +89,13 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 **Where to look**
 - **1 (Funnelish part kept).** Ad 1 lands on a **Funnelish** page: an advertorial or listicle, or straight on a Funnelish order page. Check the page code yourself. A Shopify advertorial or product page is never allowed for Ad 1.
 - **2.** The ad ran in FR, BE, NL, GB, IE, DE, DK, SE, FI, AT or CH. **GB counts, with its reach** (EU reach plus UK reach, not counted twice). An ad shown only in CH or NO has no reach figure and cannot be Ad 1.
+- **2a. German first (owner, 27 Nov):** searches in German-language markets (DE, AT, CH) come before searches in English-language markets (GB, IE).
 
 **The row is built on a proven funnel**
 - **4.** Ad 1 is the winning ad, and the funnel in the row is always Ad 1's funnel.
 - **5.** Ad 1: at least 8 days running, at least 20,000 reach, at least 1,000 reach per day. **Kept as is (owner, 24 Nov).**
 - **5a. Recent winners first (owner, 24 Nov):** first products whose Ad 1 **ran in the last 30 days** (still running, or stopped in the last 30 days); when all of those are rows, the ones that ran in the last 60 days, then 90 days. Nothing older than 90 days. Report to the owner if this causes problems (for example too few rows). **Order of work for each run (owner, 24 Nov):** (1) first check more shops (all of tier A, then tier B) and take every usable 30-day winner; (2) improve the order-page finder for funnels it missed; (3) only then go to 60 and 90 days. Products with fewer than 5 own ads get fillers from other competitors selling the same or a very similar product (rules 10, 11a), not dropped.
+- **5b. Highest reach first (owner, 27 Nov):** the rows of a run are ordered by Ad 1's reach. Row 1 is the product with the highest-reach Ad 1 found, row 2 the second highest, and so on.
 - **6.** If Ad 1's funnel page is offline, switch to the competitor with the next-best winning ad for the same product whose Funnelish page still works.
 - **7.** Ads don't have to be live; a strong stopped ad still proves the funnel. **An ad taken down by Meta may also be Ad 1, through Adheart** (owner, 23 Nov): Meta's API still gives its dates, reach and countries; Adheart gives its creative and real landing link.
 
@@ -123,7 +125,7 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 - **18.** No quiz funnels.
 
 **The product**
-- **19.** Pills, capsules and supplements in at most 10% of rows. No syrups, food, e-books.
+- **19.** Pills, capsules, drops and supplements in at most 10% of rows (drops count in the 10%). No syrups, food or e-books.
 - **20.** No sex products for now (owner, 23 Nov). **Not OK:** sex toys and such (vibrators, other toys, arousal products used during sex) and erection aids. **OK:** intimacy health (pelvic floor, vaginal dryness, menopause, incontinence, prostate) and libido or potency supplements (rule 19's 10% cap on supplements still applies). Judge by the order page, not the advertorial (Comfortis: "relaxation" in the advertorial, a vibrator on the order page).
 - **23. (changed, owner 24 Nov)** Products in season: the season is worked out from **the date of the search**. Only two things are out (owner, 24 Nov): **summer products in winter** (December–February; e.g. fans and coolers, tanning, sunscreen, mosquito traps, garden weed killers) and **winter products in summer** (June–August; e.g. heaters, warming products, Christmas gifts). In spring and autumn, and for products without a season, everything is fine. **Lead time 3 weeks** (owner, 24 Nov): a product may come back 3 weeks before its own season comes near again, so summer products are fine again from about 8 February and winter products from about 10 August (ZA: the other way round, summer products from about 10 August, winter products from about 8 February). **For ZA the seasons are the other way round** (summer products out in June–August, winter products out in December–February).
 - **24.** Shoes and clothing allowed when fully Funnelish with at most 2 variants.
@@ -141,7 +143,7 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 - **31.** Approved tick box turns green; dropdowns where possible.
 
 **Relaunch or new**
-- **32.** Relaunch or new per market (ZA only relaunches; CH both).
+- **32.** All rows are for CH. A relaunch only when we already tested the product in CH; otherwise "New funnel".
 - **33, 33a, 33b.** A relaunch is the same product in a similar funnel; prove it by comparing funnels and product pictures.
 - **34.** Hold back only when the exact same product is "launched" or "ready for launch" in that market ("launched" gets a warning instead, until we can read the ad accounts).
 - **40.** SKU only for a real relaunch.
