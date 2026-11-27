@@ -30,6 +30,18 @@ from tier import tier
 
 STATE = Path(next((a.split("=",1)[1] for a in sys.argv if a.startswith("--state=")), "data/competitors/bulk_state.json"))
 TODAY = dt.date.today().isoformat()
+# --dry-run=file.jsonl: the full check runs, but nothing goes to the sheet or to not_listed.jsonl; every result is
+# saved to that file instead ("Found in" is filled later by write_dry.py, when the owner says the rows can go in)
+DRY = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--dry-run=")), "")
+
+
+def _dry(D, decision, r=None):
+    with open(DRY, "a") as f: f.write(json.dumps({"domain": D, "decision": decision, "row": r}, ensure_ascii=False) + "\n")
+
+
+def _not_listed(D, reason):
+    if DRY: _dry(D, reason)
+    else: note_not_listed(D, reason)
 SKIP_ROOTS = {"facebook.com", "fb.me", "instagram.com", "fb.com", "messenger.com", "whatsapp.com", "wa.me", "google.com",
               "bit.ly", "linktr.ee", "youtube.com", "tiktok.com", "apple.com", "amazon.com", "shopify.com", "myshopify.com"}
 SHOP_PATHS = ("products", "pages", "collections", "blogs", "cart", "checkouts", "search", "account")
@@ -261,7 +273,9 @@ def main():
                 "kylariblog.com", "zelevoria.com", "veltana.com", "miselorablog.com", "zelinablog.com",
                 "amaliablog.com", "lorantia.com", "elverrashop.com", "calira-shop.com"}
     idx = sheets_index()
-    if not idx:
+    if DRY:
+        print(f"dry run: nothing is written to the sheet; results go to {DRY}", flush=True)
+    elif not idx:
         # no copies of the research tabs: ask the sheet which tabs mention each shop (receiver step "find_shops")
         try:
             found_in(["example.com"])
@@ -289,10 +303,12 @@ def main():
         except Exception as e:
             print(f"{D}: failed {str(e)[:100]}", flush=True); state["done"][D] = "error"; continue
         if not P["ads"]:
-            state["done"][D] = "no ads"; note_not_listed(D, "no ads"); print(f"{D}: no ads in Adheart, skipped", flush=True)
+            state["done"][D] = "no ads"; _not_listed(D, "no ads"); print(f"{D}: no ads in Adheart, skipped", flush=True)
         else:
             found = []
-            if idx:
+            if DRY:
+                pass                                 # filled by write_dry.py
+            elif idx:
                 for t, _, _ in idx.get(D, []):
                     if t not in found: found.append(t)
             else:
@@ -329,17 +345,22 @@ def main():
                 buf.append(upd)
                 state["done"][D] = "updated: " + ("; ".join(changes) or "no change")
             elif D not in listed and is_junk(D) and status != "Funnelish confirmed":   # owner: leave random-looking addresses out
-                state["done"][D] = "not listed: random-looking address"; note_not_listed(D, state["done"][D])
+                state["done"][D] = "not listed: random-looking address"; _not_listed(D, state["done"][D])
             elif is_proven or status in ("Funnelish confirmed", "Probably Funnelish (can't check)"):
-                buf.append(r); state["done"][D] = status + " / " + r["Active / not active"]
+                state["done"][D] = status + " / " + r["Active / not active"]
+                if DRY: _dry(D, state["done"][D], r)
+                else: buf.append(r)
             else:
                 state["done"][D] = "not listed: " + status + (" (v2 rule)" if status == "Not Funnelish" else "")
-                note_not_listed(D, state["done"][D])
+                _not_listed(D, state["done"][D])
             print(f"{D}: {state['done'][D]} ({time.time() - t0:.0f}s)", flush=True)
+        if buf and DRY:              # dry run: an update of an existing row is only saved to the file
+            for u in buf: _dry(u["Shop domain"], "update", u)
+            buf = []
         if buf:                      # written right away, so a stopped run never loses a finished shop
             print("  sheet:", rx({"action": "comp_write", "rows": buf}), flush=True); buf = []
         STATE.write_text(json.dumps(state, indent=0))
-    if buf: print("  sheet:", rx({"action": "comp_write", "rows": buf}), flush=True)
+    if buf and not DRY: print("  sheet:", rx({"action": "comp_write", "rows": buf}), flush=True)
     STATE.write_text(json.dumps(state, indent=0))
     print("finished", n, flush=True)
 
