@@ -6,7 +6,7 @@ Code: `quotation/move_rows.py` (dry run by default, `--write` to write), through
 
 **Flow D: approved rows to the quotation sheet (owner, 27 Nov)**
 A row of "Ad Library Research" is copied when Approved is ticked and "Moved to quotation sheet" isn't. Rows whose Market is only ZA are skipped. Each row goes into the next waiting row of "Prod research_OFFIC_CH" ("New Product Research"), after the last row with Category, Brand Name or links filled.
-- A Date: today's date, written by the script (format like the rows above, e.g. 27-11-2026). The sheet's own script only fills it for edits by a person, not for edits by our script (owner chose this on 27 Nov).
+- A Date: not touched (fills itself).
 - B Category: an option from the tab's own drop-down list; "Other" when nothing fits.
 - C SKU: relaunch: our SKU from column F, written over the SKU already there. New product: left as it is.
 - D–L: not touched.
