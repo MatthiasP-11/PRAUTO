@@ -1,5 +1,5 @@
 /**
- * Competitor spreadsheet receiver (version 8). Bound to the "Funnelish Competitors" spreadsheet.
+ * Competitor spreadsheet receiver (version 9). Bound to the "Funnelish Competitors" spreadsheet.
  * Flow B writes the "Funnelish Competitors" tab; flow C (Ad Library Research) writes only its own two tabs,
  * "Ad Library Research" (results) and "Activity log", and only reads the competitor list.
  * Every request is JSON with the shared secret: { "secret": "<AUTO_PR_SECRET>", "action": "...", ... }
@@ -42,9 +42,19 @@
  *   alr_delete    -> { keys: [Row key, ...] } (version 5) deletes these result rows. A row with the Approved box
  *                    ticked or something in Feedback is never deleted (it is reported as kept).
  *
+ * Flow D (version 9): approved rows go to the "Prod research_OFFIC_CH" tab of the "New Product Research" spreadsheet
+ * (QUOTE_ID). The account that publishes this script needs edit rights on that spreadsheet.
+ *   q_inspect     -> header, the Category drop-down list, the last row with Category / Brand Name / links filled,
+ *                    and the next <n> rows after it (row number and SKU).                          writes nothing
+ *   q_write       -> { rows: [{ "Row key": k, row: <CH tab row>, category, sku, brand, adv, pp, fb }] } fills only
+ *                    Category, SKU (only when sku is given), Brand Name, Advertorial link, Competitor link and
+ *                    FB link of that row, then ticks "Moved to quotation sheet" on the research row. A row is
+ *                    refused when its research row isn't approved or is already moved, when one of those CH cells
+ *                    (other than SKU) is already filled, or when the category isn't in the drop-down list.
+ *
  * After changing the code: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 8;
+var VERSION = 9;
 var COMP_TAB = 'Funnelish Competitors';
 var COMP_HEADER = ['Shop domain', 'Active / not active', 'Other stores (same competitor)', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
                    'Facebook page names', 'Top product names', 'Markets / languages', 'Main niches', 'Found in',
@@ -53,6 +63,10 @@ var NEVER_SET = { 'Owner notes': 1, 'Shop domain': 1 };
 var NEW_COLOUR = '#fff2cc';  // light yellow
 
 var ALR_TAB = 'Ad Library Research';
+var QUOTE_ID = '1SeKRRJc6NYOxa2AzLEzVw6zcMbGgoRclsQ01i3_Dt8o';   // "New Product Research" (not a secret)
+var QUOTE_TAB = 'Prod research_OFFIC_CH';
+var QUOTE_HEAD_ROW = 2;                                          // row 1 is the merged "SWITZERLAND MARKET" title
+var QUOTE_FILL = ['Category', 'Brand Name', 'Advertorial link', 'Competitor link', 'FB link'];
 var LOG_TAB = 'Activity log';
 var N_ADS = 6;
 var GREEN = '#b7e1cd';       // same light green as the "Auto PR" tab
@@ -95,6 +109,7 @@ function doPost(e) {
     }
     if (body.action === 'read_tab') return out_(readTab_(ss, body.tab || COMP_TAB, body.start || 1, body.n || 1000));
     if (body.action === 'alr_rows') return out_(alrRows_(ss));
+    if (body.action === 'q_inspect') return out_(qInspect_(body.n || 60));
     lock.waitLock(30000);
     if (body.action === 'comp_setup') return out_(compSetup_());
     if (body.action === 'comp_write') return out_(compWrite_(body.rows || []));
@@ -110,6 +125,7 @@ function doPost(e) {
     if (body.action === 'alr_flag') return out_(alrFlag_(ss, body.rows || []));
     if (body.action === 'alr_delete') return out_(alrDelete_(ss, body.keys || []));
     if (body.action === 'log_append') return out_(logAppend_(ss, body.rows || []));
+    if (body.action === 'q_write') return out_(qWrite_(ss, body.rows || []));
     if (body.action === 'alr_layout') return out_(alrLayout_(ss, body.source_id, body.source_tab, !!body.apply));
     return out_({ ok: false, error: 'unknown action ' + body.action });
   } catch (err) {
@@ -538,6 +554,95 @@ function alrLayout_(ss, sourceId, sourceTab, apply) {
   sh.setFrozenRows(res.frozen_rows); sh.setFrozenColumns(res.frozen_cols);
   res.applied = applied.length; res.missing = missing;
   return res;
+}
+
+/* ---------- Flow D: approved rows to the quotation sheet (version 9) ---------- */
+
+function qSheet_() {
+  var sh = SpreadsheetApp.openById(QUOTE_ID).getSheetByName(QUOTE_TAB);
+  if (!sh) throw new Error('tab not found: ' + QUOTE_TAB);
+  var head = sh.getRange(QUOTE_HEAD_ROW, 1, 1, sh.getLastColumn()).getDisplayValues()[0]
+    .map(function (h) { return String(h).trim(); });
+  var col = {};
+  ['SKU'].concat(QUOTE_FILL).forEach(function (name) {
+    var c = head.indexOf(name) + 1;
+    if (c < 1) throw new Error('column not found in ' + QUOTE_TAB + ': ' + name);
+    col[name] = c;
+  });
+  return { sh: sh, head: head, col: col };
+}
+
+/** The values a cell's drop-down allows (list, or a range of cells), or null when it has no drop-down. */
+function qDropdown_(cell) {
+  var dv = cell.getDataValidation();
+  if (!dv) return null;
+  var t = dv.getCriteriaType(), v = dv.getCriteriaValues();
+  if (t === SpreadsheetApp.DataValidationCriteria.VALUE_IN_LIST) return v[0].map(String);
+  if (t === SpreadsheetApp.DataValidationCriteria.VALUE_IN_RANGE)
+    return v[0].getDisplayValues().map(function (r) { return String(r[0]); }).filter(function (x) { return x !== ''; });
+  return null;
+}
+
+/** Last row (from the top) where any of Category / Brand Name / links is filled. */
+function qLastFilled_(q) {
+  var last = q.sh.getLastRow(), first = QUOTE_HEAD_ROW + 1;
+  if (last < first) return QUOTE_HEAD_ROW;
+  var cols = QUOTE_FILL.map(function (n) { return q.sh.getRange(first, q.col[n], last - first + 1, 1).getDisplayValues(); });
+  for (var i = last - first; i >= 0; i--) {
+    for (var j = 0; j < cols.length; j++) if (String(cols[j][i][0]).trim() !== '') return first + i;
+  }
+  return QUOTE_HEAD_ROW;
+}
+
+function qInspect_(n) {
+  var q = qSheet_(), lastFilled = qLastFilled_(q), maxRows = q.sh.getMaxRows();
+  var lists = {};
+  [QUOTE_HEAD_ROW + 1, lastFilled, lastFilled + 1].forEach(function (r) {
+    if (r <= QUOTE_HEAD_ROW || r > maxRows) return;
+    var l = qDropdown_(q.sh.getRange(r, q.col['Category']));
+    lists['row ' + r] = l;
+  });
+  var next = [], count = Math.min(n, maxRows - lastFilled);
+  if (count > 0) {
+    var skus = q.sh.getRange(lastFilled + 1, q.col['SKU'], count, 1).getDisplayValues();
+    for (var i = 0; i < count; i++) next.push({ row: lastFilled + 1 + i, sku: skus[i][0] });
+  }
+  var lastRows = [];
+  if (lastFilled > QUOTE_HEAD_ROW) {
+    var from = Math.max(QUOTE_HEAD_ROW + 1, lastFilled - 2);
+    lastRows = q.sh.getRange(from, 1, lastFilled - from + 1, q.head.length).getDisplayValues();
+  }
+  return { ok: true, tab: QUOTE_TAB, header: q.head, columns: q.col, last_filled_row: lastFilled,
+           max_rows: maxRows, category_lists: lists, next_rows: next, last_rows: lastRows };
+}
+
+function qWrite_(ss, items) {
+  var q = qSheet_(), alr = alrTab_(ss), keys = alrKeys_(alr);
+  var moved = alrCol_('Moved to quotation sheet'), appr = alrCol_('Approved');
+  var written = [], refused = [];
+  items.forEach(function (it) {
+    var k = String(it['Row key'] || ''), i = keys.indexOf(k), r = Number(it.row);
+    function no(why) { refused.push({ 'Row key': k, row: r, why: why }); }
+    if (i < 0) return no('research row not found');
+    if (alr.getRange(i + 2, appr).getValue() !== true) return no('research row not approved');
+    if (alr.getRange(i + 2, moved).getValue() === true) return no('already moved');
+    if (!(r > QUOTE_HEAD_ROW)) return no('bad CH tab row');
+    if (r > q.sh.getMaxRows()) q.sh.insertRowsAfter(q.sh.getMaxRows(), r - q.sh.getMaxRows());
+    var busy = QUOTE_FILL.filter(function (n) { return String(q.sh.getRange(r, q.col[n]).getDisplayValue()).trim() !== ''; });
+    if (busy.length) return no('CH tab row not empty: ' + busy.join(', '));
+    var list = qDropdown_(q.sh.getRange(r, q.col['Category']));
+    if (list && list.indexOf(String(it.category)) < 0) return no('category not in the drop-down list: ' + it.category);
+    q.sh.getRange(r, q.col['Category']).setValue(it.category || '');
+    if (it.sku) q.sh.getRange(r, q.col['SKU']).setValue(it.sku);
+    q.sh.getRange(r, q.col['Brand Name']).setValue(it.brand || '');
+    q.sh.getRange(r, q.col['Advertorial link']).setValue(it.adv || '');
+    q.sh.getRange(r, q.col['Competitor link']).setValue(it.pp || '');
+    q.sh.getRange(r, q.col['FB link']).setValue(it.fb || '');
+    alr.getRange(i + 2, moved).setValue(true);
+    written.push({ 'Row key': k, row: r });
+  });
+  SpreadsheetApp.flush();
+  return { ok: true, written: written, refused: refused };
 }
 
 function out_(obj) {
