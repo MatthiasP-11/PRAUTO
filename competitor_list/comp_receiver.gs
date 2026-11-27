@@ -1,5 +1,5 @@
 /**
- * Competitor spreadsheet receiver (version 9). Bound to the "Funnelish Competitors" spreadsheet.
+ * Competitor spreadsheet receiver (version 10). Bound to the "Funnelish Competitors" spreadsheet.
  * Flow B writes the "Funnelish Competitors" tab; flow C (Ad Library Research) writes only its own two tabs,
  * "Ad Library Research" (results) and "Activity log", and only reads the competitor list.
  * Every request is JSON with the shared secret: { "secret": "<AUTO_PR_SECRET>", "action": "...", ... }
@@ -51,10 +51,13 @@
  *                    FB link of that row, then ticks "Moved to quotation sheet" on the research row. A row is
  *                    refused when its research row isn't approved or is already moved, when one of those CH cells
  *                    (other than SKU) is already filled, or when the category isn't in the drop-down list.
+ *                    Version 10: a category with commas ("Pain (Joint, Back, Leg)") is written with the drop-down
+ *                    taken off for a moment and put back, because Google splits it at the commas otherwise. Each
+ *                    row is saved before its research row is ticked; a failing row is reported, the rest go on.
  *
  * After changing the code: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 9;
+var VERSION = 10;
 var COMP_TAB = 'Funnelish Competitors';
 var COMP_HEADER = ['Shop domain', 'Active / not active', 'Other stores (same competitor)', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
                    'Facebook page names', 'Top product names', 'Markets / languages', 'Main niches', 'Found in',
@@ -632,13 +635,23 @@ function qWrite_(ss, items) {
     if (busy.length) return no('CH tab row not empty: ' + busy.join(', '));
     var list = qDropdown_(q.sh.getRange(r, q.col['Category']));
     if (list && list.indexOf(String(it.category)) < 0) return no('category not in the drop-down list: ' + it.category);
-    q.sh.getRange(r, q.col['Category']).setValue(it.category || '');
-    if (it.sku) q.sh.getRange(r, q.col['SKU']).setValue(it.sku);
-    q.sh.getRange(r, q.col['Brand Name']).setValue(it.brand || '');
-    q.sh.getRange(r, q.col['Advertorial link']).setValue(it.adv || '');
-    q.sh.getRange(r, q.col['Competitor link']).setValue(it.pp || '');
-    q.sh.getRange(r, q.col['FB link']).setValue(it.fb || '');
+    try {
+      var cat = q.sh.getRange(r, q.col['Category']), dv = cat.getDataValidation();
+      if (dv) cat.clearDataValidations();
+      cat.setValue(it.category || '');
+      SpreadsheetApp.flush();
+      if (dv) cat.setDataValidation(dv);
+      if (it.sku) q.sh.getRange(r, q.col['SKU']).setValue(it.sku);
+      q.sh.getRange(r, q.col['Brand Name']).setValue(it.brand || '');
+      q.sh.getRange(r, q.col['Advertorial link']).setValue(it.adv || '');
+      q.sh.getRange(r, q.col['Competitor link']).setValue(it.pp || '');
+      q.sh.getRange(r, q.col['FB link']).setValue(it.fb || '');
+      SpreadsheetApp.flush();
+    } catch (err) {
+      return no('not written: ' + String(err));
+    }
     alr.getRange(i + 2, moved).setValue(true);
+    SpreadsheetApp.flush();
     written.push({ 'Row key': k, row: r });
   });
   SpreadsheetApp.flush();
