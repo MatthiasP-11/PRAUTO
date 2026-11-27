@@ -1,8 +1,8 @@
 """Tier of a shop on the competitor list (flow C plan, section 4; owner, 23 Nov 2026).
 
   A = Funnelish confirmed, Proven competitor and Active
-  B = Proven competitor and Active, but not Funnelish confirmed
-  C = Active, Funnelish confirmed or Probably Funnelish, not proven
+  B = Active, Funnelish confirmed or Probably Funnelish, not proven (owner, 27 Nov: was C)
+  C = Proven competitor and Active, but not Funnelish confirmed (owner, 27 Nov: was B)
   D = everything else
 
 Worked out from the row's "Status", "Proven competitor" and "Active / not active" columns. Flow B writes it
@@ -19,9 +19,11 @@ def tier(status, proven, active):
         return "D"
     if fun and is_proven:
         return "A"
-    if is_proven:
-        return "B"
+    # owner, 27 Nov: B and C switched. Funnelish shops that aren't proven (mostly dropshippers) come before proven
+    # shops that aren't Funnelish (these can't give Ad 1, rule 1)
     if fun or prob:
+        return "B"
+    if is_proven:
         return "C"
     return "D"
 

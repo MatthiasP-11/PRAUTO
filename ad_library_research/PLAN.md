@@ -37,8 +37,9 @@ AdTruffle and GetHookd are not used by flow C (they will be removed soon).
 The tier is worked out from the list at the start of each run:
 
 - **A** = Funnelish confirmed, Proven competitor and Active (the first tier, owner 23 Nov).
-- **B** = Proven competitor and Active, but not Funnelish confirmed.
-- **C** = Active, Funnelish confirmed or Probably Funnelish, not proven.
+- **B** = Active, Funnelish confirmed or Probably Funnelish, not proven (mostly dropshippers).
+- **C** = Proven competitor and Active, but not Funnelish confirmed.
+- **B and C switched (owner, 27 Nov):** until 27 Nov, B was the proven shops that aren't Funnelish and C the Funnelish shops that aren't proven.
 - **D** = everything else.
 
 Today (23 Nov): **A 153 shops**, **B 233**, **C 189**, **D 1,332**. A shop that isn't Funnelish can't give Ad 1 (rule 1), but its ads can still serve as fillers.
