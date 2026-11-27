@@ -1,5 +1,5 @@
 /**
- * Competitor spreadsheet receiver (version 7). Bound to the "Funnelish Competitors" spreadsheet.
+ * Competitor spreadsheet receiver (version 8). Bound to the "Funnelish Competitors" spreadsheet.
  * Flow B writes the "Funnelish Competitors" tab; flow C (Ad Library Research) writes only its own two tabs,
  * "Ad Library Research" (results) and "Activity log", and only reads the competitor list.
  * Every request is JSON with the shared secret: { "secret": "<AUTO_PR_SECRET>", "action": "...", ... }
@@ -44,7 +44,7 @@
  *
  * After changing the code: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 7;
+var VERSION = 8;
 var COMP_TAB = 'Funnelish Competitors';
 var COMP_HEADER = ['Shop domain', 'Active / not active', 'Other stores (same competitor)', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
                    'Facebook page names', 'Top product names', 'Markets / languages', 'Main niches', 'Found in',
@@ -66,7 +66,8 @@ var ALR_HEADER = (function () {
     if (i === 1) h.push('Ad 1: started on');           // version 6 (owner, 25 Nov): the date Ad 1 started
     h.push('Ad ' + i + ': reach');
   }
-  return h.concat(['Why it passed', 'Match note', 'Run ID', 'Row key']);
+  // version 8 (owner, 27 Nov): column AK, ticked when the row was moved to the quotation sheet
+  return h.concat(['Moved to quotation sheet', 'Why it passed', 'Match note', 'Run ID', 'Row key']);
 })();
 var ALR_DROPDOWNS = {
   'Kind': ['Relaunch', 'New funnel'],   // owner's rules 32-34: proven relaunch, else new funnel
@@ -377,6 +378,7 @@ function alrAppend_(ss, runId, rows) {
     values.push(ALR_HEADER.map(function (h) {
       if (h === 'Run ID') return runId || row['Run ID'] || '';
       if (h === 'Approved') return false;
+      if (h === 'Moved to quotation sheet') return false;
       if (h === 'Image') return imageFormula_(row['Products image link']);
       var v = row[h]; return v === undefined || v === null ? '' : v;
     }));
@@ -387,6 +389,7 @@ function alrAppend_(ss, runId, rows) {
     if (free < values.length) sh.insertRowsAfter(sh.getMaxRows(), values.length - free + 500);
     sh.getRange(first, 1, values.length, ALR_HEADER.length).setValues(values).setVerticalAlignment('top');
     sh.getRange(first, alrCol_('Approved'), values.length, 1).insertCheckboxes();
+    sh.getRange(first, alrCol_('Moved to quotation sheet'), values.length, 1).insertCheckboxes();
     sh.setRowHeights(first, values.length, 90);
   }
   return { ok: true, appended: values.length, skipped: skipped, first_row: values.length ? first : null };
@@ -442,7 +445,7 @@ function alrDelete_(ss, keys) {
 
 function alrSetFields_(ss, items) {
   var sh = alrTab_(ss), keys = alrKeys_(sh), done = 0, notFound = [], skipped = [];
-  var locked = { 'Approved': 1, 'Feedback': 1, 'Run ID': 1, 'Row key': 1, 'Image': 1 };
+  var locked = { 'Approved': 1, 'Feedback': 1, 'Run ID': 1, 'Row key': 1, 'Image': 1, 'Moved to quotation sheet': 1 };
   items.forEach(function (it) {
     var i = keys.indexOf(String(it['Row key']));
     if (i < 0) { notFound.push(it['Row key']); return; }
