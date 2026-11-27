@@ -62,6 +62,8 @@ def main():
         m = re.search(r"(?:id=|/s_)(\d{8,})", ads[0].get("link", "")) if ads else None
         if ads and not ads[0].get("started_on") and m:
             ads[0]["started_on"] = starts.get(m.group(1), "")
+    # rule 5b (owner, 27 Nov): the rows of a run are ordered by Ad 1's reach, highest first
+    rows.sort(key=lambda r: -((r.get("ads") or [{}])[0].get("reach") or 0))
     per_shop = Counter(r.get("Competitor domain", "") for r in rows)
     for p in pages:                                    # rows written for this shop, on the shop's first page only
         p["Rows written"] = per_shop.pop(p["Shop domain"], 0) if p["Shop domain"] in per_shop else 0

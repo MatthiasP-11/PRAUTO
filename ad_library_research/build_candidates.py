@@ -56,6 +56,26 @@ def eur(price):
     return round(float(v) * EUR.get(cur, 1), 2)
 
 
+def ad_countries(ids):
+    """Reach per country of these ads, from Meta's age/country/gender breakdown in data/meta_cache.jsonl
+    (CH has no reach figures in Meta's data, so a CH-only ad shows nothing here)."""
+    out, cache = {}, ROOT / "data" / "meta_cache.jsonl"
+    if not ids or not cache.exists():
+        return out
+    keys = {f'"id": "{i}"' for i in ids}
+    with open(cache) as fh:
+        for line in fh:
+            if '"id": "' not in line[:40] or line[:40].split(",")[0][1:] not in keys:
+                continue
+            a = json.loads(line)
+            cs = defaultdict(int)
+            for c in a.get("age_country_gender_reach_breakdown") or []:
+                for g in c.get("age_gender_breakdowns") or []:
+                    cs[c.get("country")] += sum(v for k, v in g.items() if k != "age_range" and isinstance(v, int))
+            out[a["id"]] = dict(cs)
+    return out
+
+
 def main():
     a = sys.argv[1:]
     run_id = a[a.index("--run-id") + 1] if "--run-id" in a else sys.exit(__doc__)
@@ -124,14 +144,23 @@ def main():
                                            "creative_preview")} for x in own[:8]],
             "ads_total": len(xs), "ads_used_before": n_used, "clickup": clickup[:6],
             "order_text": f["order_text"][:800], "adv_text": f["adv_text"][:500]})
-    out.sort(key=lambda c: (bool(c.get("drop")), c.get("window") or 999, -(c.get("ad1") or {}).get("reach", 0)))
+    # rule 2a (owner, 27 Nov): German-language markets (DE, AT, CH) before English-language ones (GB, IE)
+    countries = ad_countries({c["ad1"]["ad_id"] for c in out if c.get("ad1")})
+    for c in out:
+        if c.get("ad1"):
+            cs = countries.get(c["ad1"]["ad_id"], {})
+            tot = sum(cs.values()) or 1
+            c["ad1"]["countries"] = dict(sorted(cs.items(), key=lambda kv: -kv[1])[:5])
+            c["german"] = (cs.get("DE", 0) + cs.get("AT", 0)) / tot >= 0.5 or "de" in (c["ad1"].get("languages") or [])
+    out.sort(key=lambda c: (bool(c.get("drop")), not c.get("german"), c.get("window") or 999, -(c.get("ad1") or {}).get("reach", 0)))
     (d / "candidates.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     live = [c for c in out if not c.get("drop")]
     print(f"{run_id}: {len(out)} products, {len(live)} with an Ad 1, {len(out) - len(live)} dropped")
     for c in live:
         a1 = c["ad1"]
         print(f"  {c['window']:>2}d {c['shop']:20} {c['product']:14} Ad1 {a1['days']:3}d {a1['reach']:>9,} ({a1['row_link_source']}) "
-              f"own {len(c['own_ads'])} | {c['cheapest'] or '?':10} | ClickUp {len(c['clickup'])} | {c['markets_seen']}")
+              f"own {len(c['own_ads'])} | {c['cheapest'] or '?':10} | ClickUp {len(c['clickup'])} | {c['markets_seen']} | "
+              f"{'DE ' if c.get('german') else ''}{list(a1.get('countries', {}))[:3]}")
     print("dropped:", {w: sum(1 for c in out if c.get("drop") == w) for w in {c.get("drop") for c in out if c.get("drop")}})
 
 
