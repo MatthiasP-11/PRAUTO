@@ -1,5 +1,5 @@
 /**
- * Competitor spreadsheet receiver (version 9). Bound to the "Funnelish Competitors" spreadsheet.
+ * Competitor spreadsheet receiver (version 10). Bound to the "Funnelish Competitors" spreadsheet.
  * Flow B writes the "Funnelish Competitors" tab; flow C (Ad Library Research) writes only its own two tabs,
  * "Ad Library Research" (results) and "Activity log", and only reads the competitor list.
  * Every request is JSON with the shared secret: { "secret": "<AUTO_PR_SECRET>", "action": "...", ... }
@@ -51,10 +51,13 @@
  *                    FB link of that row, then ticks "Moved to quotation sheet" on the research row. A row is
  *                    refused when its research row isn't approved or is already moved, when one of those CH cells
  *                    (other than SKU) is already filled, or when the category isn't in the drop-down list.
+ *                    Version 10: also writes today's date in Date when that cell is empty (the sheet's own script
+ *                    only fills it for edits by a person; owner, 27 Nov), in the format of the row above.
+ *   q_date        -> { rows: [<CH tab row>, ...] } (version 10) writes today's date in Date where it is empty.
  *
  * After changing the code: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 9;
+var VERSION = 10;
 var COMP_TAB = 'Funnelish Competitors';
 var COMP_HEADER = ['Shop domain', 'Active / not active', 'Other stores (same competitor)', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
                    'Facebook page names', 'Top product names', 'Markets / languages', 'Main niches', 'Found in',
@@ -126,6 +129,7 @@ function doPost(e) {
     if (body.action === 'alr_delete') return out_(alrDelete_(ss, body.keys || []));
     if (body.action === 'log_append') return out_(logAppend_(ss, body.rows || []));
     if (body.action === 'q_write') return out_(qWrite_(ss, body.rows || []));
+    if (body.action === 'q_date') return out_({ ok: true, dated: qDate_(qSheet_(), body.rows || []) });
     if (body.action === 'alr_layout') return out_(alrLayout_(ss, body.source_id, body.source_tab, !!body.apply));
     return out_({ ok: false, error: 'unknown action ' + body.action });
   } catch (err) {
@@ -564,7 +568,7 @@ function qSheet_() {
   var head = sh.getRange(QUOTE_HEAD_ROW, 1, 1, sh.getLastColumn()).getDisplayValues()[0]
     .map(function (h) { return String(h).trim(); });
   var col = {};
-  ['SKU'].concat(QUOTE_FILL).forEach(function (name) {
+  ['Date', 'SKU'].concat(QUOTE_FILL).forEach(function (name) {
     var c = head.indexOf(name) + 1;
     if (c < 1) throw new Error('column not found in ' + QUOTE_TAB + ': ' + name);
     col[name] = c;
@@ -592,6 +596,23 @@ function qLastFilled_(q) {
     for (var j = 0; j < cols.length; j++) if (String(cols[j][i][0]).trim() !== '') return first + i;
   }
   return QUOTE_HEAD_ROW;
+}
+
+/** Today's date in Date for these CH rows, only where Date is empty; number format copied from the row above. */
+function qDate_(q, rows) {
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var done = [];
+  rows.forEach(function (r) {
+    r = Number(r);
+    if (!(r > QUOTE_HEAD_ROW)) return;
+    var cell = q.sh.getRange(r, q.col['Date']);
+    if (String(cell.getDisplayValue()).trim() !== '') return;
+    var fmt = r - 1 > QUOTE_HEAD_ROW ? q.sh.getRange(r - 1, q.col['Date']).getNumberFormat() : '';
+    cell.setValue(today);
+    cell.setNumberFormat(fmt && fmt !== 'General' && fmt.indexOf('0.') !== 0 ? fmt : 'dd-mm-yyyy');
+    done.push(r);
+  });
+  return done;
 }
 
 function qInspect_(n) {
@@ -638,6 +659,7 @@ function qWrite_(ss, items) {
     q.sh.getRange(r, q.col['Advertorial link']).setValue(it.adv || '');
     q.sh.getRange(r, q.col['Competitor link']).setValue(it.pp || '');
     q.sh.getRange(r, q.col['FB link']).setValue(it.fb || '');
+    qDate_(q, [r]);
     alr.getRange(i + 2, moved).setValue(true);
     written.push({ 'Row key': k, row: r });
   });
