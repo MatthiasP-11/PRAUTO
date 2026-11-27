@@ -117,12 +117,14 @@ def pick(niche=None, today=None):
         if not pages:
             no_page.append({"shop": d, "tier": t})
             continue
-        order.append((TIERS.index(t), 0 if d in winners else 1, -len(pages), d, t, pages))
+        # rule 2a (owner, 27 Nov): German-language markets first: within a tier, .de / .at / .ch shops come first
+        german = 0 if d.rsplit(".", 1)[-1] in ("de", "at", "ch") else 1
+        order.append((TIERS.index(t), german, 0 if d in winners else 1, -len(pages), d, t, pages))
     order.sort()
     # D waits until every A, B and C page has been checked once
     abc_unchecked = sum(1 for p, t in page_tier.items() if t in "ABC" and not log.get(p))
     queue, pulled, skipped_d, ask_owner = [], set(), 0, []
-    for _, _, _, d, t, pages in order:
+    for _, _, _, _, d, t, pages in order:
         due, shared = [], []
         for p in pages:
             ok, last, streak, nxt = page_state(log.get(p, []), page_tier[p], today)
