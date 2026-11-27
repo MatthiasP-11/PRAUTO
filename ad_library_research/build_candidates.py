@@ -56,6 +56,31 @@ def eur(price):
     return round(float(v) * EUR.get(cur, 1), 2)
 
 
+GENERIC = {"product", "products", "pages", "lander", "advertorial", "article", "listicle", "offer", "sales", "breast",
+           "wrinkle", "joints", "glasses", "cream", "serum"}
+
+
+def ch_matches(funnel, prod, cat):
+    """CH ClickUp tasks for this product: the same competitor funnel (host + first path part), or the product name
+    (at least 6 letters, not a common word, from the funnel address) in a task's competitor links or product name."""
+    from urllib.parse import urlparse
+    def key(u):
+        p = urlparse(str(u).strip().strip('"'))
+        seg = [x for x in p.path.lower().split("/") if x]
+        return p.netloc.lower().replace("www.", ""), seg[0] if seg else ""
+    k = key(funnel)
+    name = re.sub(r"(nl|de|uk|se|fi|fr|dk|gb)$", "", re.sub(r"[^a-z]", "", k[1]))
+    out = []
+    for c in cat:
+        if c.get("market") != "CH":
+            continue
+        links = [c.get("comp_adv") or "", c.get("comp_pp") or ""]
+        hay = re.sub(r"[^a-z0-9/ ]", " ", " ".join(links + [c.get("product") or "", c.get("name") or ""]).lower())
+        if any(l and key(l) == k for l in links) or (len(name) >= 6 and name not in GENERIC and re.search(r"\b" + name, hay)):
+            out.append({"sku": c["sku"], "product": c.get("product"), "status": c.get("status"), "url": c.get("url")})
+    return out
+
+
 def ad_countries(ids):
     """Reach per country of these ads, from Meta's age/country/gender breakdown in data/meta_cache.jsonl
     (CH has no reach figures in Meta's data, so a CH-only ad shows nothing here)."""
@@ -132,6 +157,9 @@ def main():
         own = C.dedupe([ad1] + own, fp)[0][1:]
         clickup = [{"sku": c["sku"], "market": c["market"], "product": c["product"], "status": c["status"], "url": c["url"]}
                    for c in cat if prod and len(prod) >= 4 and prod in re.sub(r"[^a-z0-9]", "", (c.get("product") or "").lower())]
+        # owner, 27 Nov: check ClickUp first. A CH task whose competitor link is this funnel, or whose links or name
+        # carry this product name, means the product was tested in CH (relaunch, not a new funnel; rule 32)
+        ch_tested = ch_matches(f["funnel"], prod, cat)
         markets = sorted({locale_of(x["landing"]) or "" for x in xs} - {""})
         out.append({
             "shop": shop, "product": prod, "tier": ad1["tier"], "markets_seen": markets, "window": window(ad1),
@@ -142,7 +170,7 @@ def main():
                                          "creative_preview", "landing")},
             "own_ads": [{k: x[k] for k in ("ad_id", "row_link", "days", "reach", "per_day", "titles", "format", "landing",
                                            "creative_preview")} for x in own[:8]],
-            "ads_total": len(xs), "ads_used_before": n_used, "clickup": clickup[:6],
+            "ads_total": len(xs), "ads_used_before": n_used, "clickup": clickup[:6], "ch_tested": ch_tested[:4],
             "order_text": f["order_text"][:800], "adv_text": f["adv_text"][:500]})
     # rule 2a (owner, 27 Nov): German-language markets (DE, AT, CH) before English-language ones (GB, IE)
     countries = ad_countries({c["ad1"]["ad_id"] for c in out if c.get("ad1")})
@@ -151,7 +179,8 @@ def main():
             cs = countries.get(c["ad1"]["ad_id"], {})
             tot = sum(cs.values()) or 1
             c["ad1"]["countries"] = dict(sorted(cs.items(), key=lambda kv: -kv[1])[:5])
-            c["german"] = (cs.get("DE", 0) + cs.get("AT", 0)) / tot >= 0.5 or "de" in (c["ad1"].get("languages") or [])
+            c["german"] = ((cs.get("DE", 0) + cs.get("AT", 0)) / tot >= 0.5 or "de" in (c["ad1"].get("languages") or [])
+                           or c["shop"].rsplit(".", 1)[-1] in ("de", "at", "ch"))
     out.sort(key=lambda c: (bool(c.get("drop")), not c.get("german"), c.get("window") or 999, -(c.get("ad1") or {}).get("reach", 0)))
     (d / "candidates.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     live = [c for c in out if not c.get("drop")]
@@ -160,7 +189,8 @@ def main():
         a1 = c["ad1"]
         print(f"  {c['window']:>2}d {c['shop']:20} {c['product']:14} Ad1 {a1['days']:3}d {a1['reach']:>9,} ({a1['row_link_source']}) "
               f"own {len(c['own_ads'])} | {c['cheapest'] or '?':10} | ClickUp {len(c['clickup'])} | {c['markets_seen']} | "
-              f"{'DE ' if c.get('german') else ''}{list(a1.get('countries', {}))[:3]}")
+              f"{'DE ' if c.get('german') else ''}{list(a1.get('countries', {}))[:3]}"
+              f"{' | tested in CH: ' + ', '.join(sorted({str(t['sku']) for t in c['ch_tested']})) if c.get('ch_tested') else ' | NEW for CH'}")
     print("dropped:", {w: sum(1 for c in out if c.get("drop") == w) for w in {c.get("drop") for c in out if c.get("drop")}})
 
 
