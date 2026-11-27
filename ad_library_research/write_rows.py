@@ -4,7 +4,8 @@ steps 11-12), through comp_receiver.gs (version 3).
 Input, in data/ad_library/<run id>/:
   rows.json   the judged rows: a list of {<"Ad Library Research" column>: value, ..., "ads": [{link, active_since,
               reach}, ...]} (best ad first; at most 6). "Row key" is required; a row whose key is already in the tab
-              is skipped by the receiver, so a resend is safe.
+              is skipped by the receiver, so a resend is safe. Every row needs "_image_checked": true
+              (product_image.py: the product picture was checked by eye; owner, 27 Nov).
   pages.json  one line per page checked (made by pull_ads.py). "Rows written" is filled in here per shop.
 
 Dry run by default: shows what would be written and writes nothing. --write sends the rows (alr_append) and the
@@ -49,6 +50,9 @@ def main():
     short = [r.get("Product name") for r in rows if len(r.get("ads") or []) < 5]
     if short:                                           # owner, 25 Nov: a row without 5 good ads is dropped
         sys.exit(f"rows with fewer than 5 ads (drop them): {short}")
+    unchecked = [r.get("Product name") for r in rows if not r.get("_image_checked")]
+    if unchecked:                                       # owner, 27 Nov: the product picture is checked by eye first
+        sys.exit(f"rows whose product picture wasn't checked (run product_image.py): {unchecked}")
     starts = {}                                         # Ad 1's start date when rows.json doesn't carry it
     for f in (ROOT / "data" / "ad_library").glob("*/checked.jsonl"):
         for line in open(f):

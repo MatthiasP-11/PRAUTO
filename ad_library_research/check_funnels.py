@@ -12,7 +12,8 @@ For every funnel (real landing link from check_ads.py, data/ad_library/<run id>/
     GBP, kr; the row shows the 1-piece price in local currency and in EUR).
   - Variants (rule 17): drop-down lists and their choices on the order page, for the judged step.
   - Quiz (rule 18): "quiz" in the address, or many answer buttons before any price.
-  - Product picture (rule 29): the order page's share picture (og:image), else its largest picture.
+  - Product picture (rule 29): the best-ranked picture of the order page (product_image.py: logos, badges, flags and
+    odd shapes left out), else the share picture (og:image), else the largest picture. Checked by eye later.
 Writes data/ad_library/<run id>/funnels.jsonl. Writes nothing to the sheet. Run from the repo root:
     python3 ad_library_research/check_funnels.py --run-id C-2026-11-24-1 [--all]   (--all: also the fillers' funnels)
 """
@@ -23,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "ad_library_research"), str(ROOT / "competitor_list")]
 from pull_ads import root                              # noqa: E402
+from product_image import JS_IMAGES, candidates        # noqa: E402
 
 CHROMIUM = "/opt/pw-browsers/chromium"
 PARKED = re.compile(r"for sale|buy this domain|parkingcrew|sedoparking|bodis\.com|afternic|dan\.com/|domain is parked", re.I)
@@ -106,6 +108,7 @@ async def page_facts(pg):
             "selects": await pg.eval_on_selector_all("select", "els=>els.map(s=>[...s.options].map(o=>o.text.trim()).slice(0,12))"),
             "answers": await pg.locator("input[type=radio], [class*=quiz] button, [class*=answer]").count(),
             "og_image": await pg.evaluate("()=>(document.querySelector('meta[property=\"og:image\"]')||{}).content||''"),
+            "images": await pg.evaluate(JS_IMAGES),
             "big_image": await pg.evaluate("()=>{let b='',a=0;for(const i of document.images){const s=i.naturalWidth*i.naturalHeight;"
                                            "if(s>a){a=s;b=i.currentSrc||i.src}}return b}")}
 
@@ -214,7 +217,11 @@ async def one(ctx, u, sem):
         r["variants"] = [s for s in last.get("selects", []) if len(s) > 1]
         r["quiz"] = "quiz" in u.lower() or any("quiz" in s.get("url", "").lower() or QUIZ.search((s.get("text") or "")[:3000]) for s in steps) or \
             (first.get("answers", 0) >= 4 and not first.get("prices"))
-        r["picture"] = last.get("og_image") or last.get("big_image") or ""
+        # owner, 27 Nov: the share picture or the biggest picture is often a logo, a person or a before/after shot.
+        # First choice: the best-ranked picture of the order page (product_image.py); it is checked by eye before
+        # the row is written.
+        pics = sorted(candidates(last.get("images") or [], "", 1), key=lambda c: -c["score"])
+        r["picture"] = (pics[0]["src"] if pics else "") or last.get("og_image") or last.get("big_image") or ""
         r["order_text"] = " ".join((last.get("text") or "").split())[:1500]
         r["adv_text"] = " ".join((first.get("text") or "").split())[:1500] if len(steps) > 1 else ""
         return r
