@@ -121,15 +121,16 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 
 **The order page**
 - **15.** Fully Funnelish preferred; a Shopify order page is fine when Ad 1's advertorial or listicle is Funnelish.
-- **16.** Cheapest offer €65 or less (or the same in CHF, GBP or kr). **Competitor price column: the 1-piece price, in local currency and in EUR** (owner, 24 Nov), e.g. "£29.95 ≈ €35.04 (1 pc)"; never a bundle's price per piece.
-- **17.** At most 2 variants (2 colours or 2 sizes, not both). Pack sizes don't count.
+- **16.** Cheapest offer €65 or less (or the same in CHF, GBP or kr). **Competitor price column: the 1-piece price, in local currency and in EUR** (owner, 24 Nov), e.g. "£29.95 ≈ €35.04 (1 pc)"; never a bundle's price per piece. **Price (owner, 27 Nov):** the price of one piece is read from the product's own order page.
+- **17.** At most 2 variants (2 colours or 2 sizes, not both). Pack sizes don't count. **Variants (owner, 27 Nov):** products with more than 2 variant options (sizes, colours, models) are out.
 - **18.** No quiz funnels.
 
 **The product**
 - **19.** Pills, capsules, drops and supplements in at most 10% of rows (drops count in the 10%). No syrups, food or e-books.
 - **20.** No sex products for now (owner, 23 Nov). **Not OK:** sex toys and such (vibrators, other toys, arousal products used during sex) and erection aids. **OK:** intimacy health (pelvic floor, vaginal dryness, menopause, incontinence, prostate) and libido or potency supplements (rule 19's 10% cap on supplements still applies). Judge by the order page, not the advertorial (Comfortis: "relaxation" in the advertorial, a vibrator on the order page). **Breast enlargement products are OK (owner, 27 Nov).**
-- **23. (changed, owner 24 Nov)** Products in season: the season is worked out from **the date of the search**. Only two things are out (owner, 24 Nov): **summer products in winter** (December–February; e.g. fans and coolers, tanning, sunscreen, mosquito traps, garden weed killers) and **winter products in summer** (June–August; e.g. heaters, warming products, Christmas gifts). In spring and autumn, and for products without a season, everything is fine. **Lead time 3 weeks** (owner, 24 Nov): a product may come back 3 weeks before its own season comes near again, so summer products are fine again from about 8 February and winter products from about 10 August (ZA: the other way round, summer products from about 10 August, winter products from about 8 February). **For ZA the seasons are the other way round** (summer products out in June–August, winter products out in December–February).
+- **23. (changed, owner 24 Nov)** Products in season: the season is worked out from **the date of the search**. Only two things are out (owner, 24 Nov): **summer products in winter** (December–February; e.g. fans and coolers, tanning, sunscreen, mosquito traps, garden weed killers) and **winter products in summer** (June–August; e.g. heaters, warming products, Christmas gifts). In spring and autumn, and for products without a season, everything is fine. **Lead time 3 weeks** (owner, 24 Nov): a product may come back 3 weeks before its own season comes near again, so summer products are fine again from about 8 February and winter products from about 10 August (ZA: the other way round, summer products from about 10 August, winter products from about 8 February). **For ZA the seasons are the other way round** (summer products out in June–August, winter products out in December–February). **Season (owner, 27 Nov):** judged by the launch date (the search date plus about 3 weeks), not the search date. So summer and garden products are out from about 10 November.
 - **24.** Shoes and clothing allowed when fully Funnelish with at most 2 variants.
+- **21a. Too branded (owner, 27 Nov):** brands that sell through their own brand shop are out.
 - Not offered: Pillowdaddy's neck therapy pillow.
 
 **Used ads and repeats**
@@ -145,8 +146,9 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 
 **Relaunch or new**
 - **32.** All rows are for CH. A relaunch only when we already tested the product in CH; otherwise "New funnel".
-- **33, 33a, 33b.** A relaunch is the same product in a similar funnel; prove it by comparing funnels and product pictures.
+- **33, 33a, 33b.** A relaunch is the same product in a similar funnel; prove it by comparing funnels and product pictures. **Relaunch or new (owner, 27 Nov):** A new advertorial with a different angle, or a different product with a similar name, is a new funnel.
 - **34.** Hold back only when the exact same product is "launched" or "ready for launch" in that market ("launched" gets a warning instead, until we can read the ad accounts).
+- **34a. Already tested with the same ads (owner, 27 Nov):** a relaunch is out when its ads are the ones we already used in CH (same picture or video, also in another language).
 - **40.** SKU only for a real relaunch.
 - **Kind is only "Relaunch" or "New funnel"** (owner, 24 Nov; never "Possible relaunch"). Find relaunches through the **competitor links saved on the ClickUp cards** (ADV/PP of the card contain this funnel or the same competitor's product), not only by product name; then compare pictures side by side (rule 33a). Example: Velodent = CHP261 SnapSmile, copied from lutanova.com/de/Velodent. Proven relaunch → SKU; otherwise "New funnel" and the similar SKU in the Match note. Until the ad accounts can be read, ask the owner which "launched" matches are really active (24 Nov: only BHP959).
 
