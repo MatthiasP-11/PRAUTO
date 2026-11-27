@@ -25,6 +25,7 @@ PRAUTO is the repo and project name. It holds two automations: **flow A, "Produc
 - **2a. German first (owner, 27 Nov):** searches in German-language markets (DE, AT, CH) come before searches in English-language markets (GB, IE). (PLAN.md rule 2a)
 - **5b. Highest reach first (owner, 27 Nov):** the rows of a run are ordered by Ad 1's reach. Row 1 is the product with the highest-reach Ad 1 found, row 2 the second highest, and so on. (PLAN.md rule 5b)
 - **Drops (owner, 27 Nov):** pills, capsules, drops and supplements in at most 10% of rows (drops count in the 10%). No syrups, food or e-books. (PLAN.md rule 19)
+- **Rule 20: breast enlargement products are OK (owner, 27 Nov).** (PLAN.md rule 20)
 - **CH only (owner, 27 Nov):** All rows are for CH. A relaunch only when we already tested the product in CH; otherwise "New funnel". (PLAN.md rule 32)
 - **"Continue without my confirmation" covers only the step the owner named**, never the rounds or steps after it. Ask again before each new round.
 - When the owner names a list of shops, count them back (duplicates included) and say if something doesn't match.
