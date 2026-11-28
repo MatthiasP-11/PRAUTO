@@ -9,9 +9,9 @@ What it does by rule (PLAN.md section 7):
     product of the same competitor in other markets is one candidate (rules 37, 37a; German preferred).
   - Ad 1 (rules 1, 2, 4, 5, 5a, 6, 25): among ads that ran in the last 30 days (else 60, else 90; owner, 24 Nov), the highest-reach ad with >= 8 days, >= 20,000 reach, >= 1,000 per day, never
     used, whose funnel is Funnelish, online and not a quiz. If the best ad's funnel is offline, the next one.
-  - the competitor's other ads for that product (rule 9, owner 25 Nov): >= 14,000 reach and >= 650 reach per day,
+  - the competitor's other ads for that product (rule 9, owner 28 Nov): >= 12,000 reach, no per-day minimum,
     never used, one per creative (Adheart's creative group, rule 13), highest reach first. Fillers from other
-    competitors need >= 20,000 reach and >= 1,000 per day. A row that can't reach 5 such ads is dropped.
+    competitors need >= 18,000 reach and >= 800 per day. A row that can't reach 5 such ads is dropped.
   - ClickUp matches by product name (rules 32-34, 40) and the order page's facts (rules 15-17, 28, 29).
 Everything else (product rules 19, 20, 23, 24, angle and audience, fillers from other shops, relaunch proof, the
 picture) is judged afterwards. Writes candidates.json and prints a short table. Writes nothing to the sheet.
@@ -28,8 +28,8 @@ import creatives as C                                  # noqa: E402
 LOCALES = {"fr", "de", "dk", "fi", "ie", "nl", "se", "uk", "at", "ch", "be", "en", "no", "it", "es", "gb", "eu", "us"}
 PAGE_WORDS = {"adv", "advertorial", "article", "art", "landing-page", "landing", "lander", "sp", "pp", "pre", "presell",
               "ontdek-nu", "sales-page", "blog", "listicle", "checkout", "order", "1", "2", "3", "bfcm", "lp"}
-OWN_REACH, OWN_PER_DAY = 14000, 650                   # ads 2-6 from the same competitor (owner, 25 Nov)
-FILL_REACH, FILL_PER_DAY = 20000, 1000                # fillers from other competitors: stronger (owner, 25 Nov)
+OWN_REACH, OWN_PER_DAY = 12000, 0                     # ads 2-6 from the same competitor (owner, 28 Nov)
+FILL_REACH, FILL_PER_DAY = 18000, 800                 # fillers from other competitors: stronger (owner, 28 Nov)
 EUR = {"USD": 0.92, "EUR": 1, "CHF": 1.07, "GBP": 1.17, "kr": 0.134, "DKK": 0.134, "SEK": 0.087, "NOK": 0.085}
 
 
@@ -148,7 +148,7 @@ def main():
         f = funnels[funnel_of(ad1["landing"])]
         seen, own = {ad1["creative_group"]}, []
         for x in sorted(fresh, key=lambda x: -x["reach"]):
-            # owner, 25 Nov: ads 2-6 of the same competitor need at least 14,000 reach and 650 a day
+            # owner, 28 Nov: ads 2-6 of the same competitor need at least 12,000 reach (no per-day minimum)
             if x["ad_id"] == ad1["ad_id"] or x["per_day"] < OWN_PER_DAY or x["reach"] < OWN_REACH or x["creative_group"] in seen:
                 continue
             seen.add(x["creative_group"]); own.append(x)

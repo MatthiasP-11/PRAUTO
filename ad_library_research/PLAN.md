@@ -102,12 +102,12 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 
 **The other ads in the row**
 - **8.** At least 5, at most 6 ads, each with "active since" (days) and reach.
-- **9.** Next come the same competitor's other ads for that funnel, highest reach first, each with at least 650 reach per day (minimums changed 25 Nov, see below).
-- **10. (changed)** Then, if needed, fillers from other competitors: **first look among the other shops on the competitor list**, then further if needed. The exact same product when the creative is hard to edit, or a very similar product when it is easy to swap in ours; at least 650 reach per day (minimums changed 25 Nov, see below).
+- **9.** Next come the same competitor's other ads for that funnel, highest reach first, each with at least 12,000 reach (minimums changed 28 Nov, see below).
+- **10. (changed)** Then, if needed, fillers from other competitors: **first look among the other shops on the competitor list**, then further if needed. The exact same product when the creative is hard to edit, or a very similar product when it is easy to swap in ours; at least 18,000 reach and 800 reach per day (minimums changed 28 Nov, see below).
 - **11a.** With fewer than 5 own creatives, fillers only when their product is the same or very similar; otherwise the funnel is dropped.
 - **11.** If good fillers are scarce, use more of the same competitor's ads.
 - **12.** Order: own ads first, then fillers; most reach first within each group.
-- **Ads 2–6 (owner, 25 Nov):** first the same competitor's other ads for the same product, highest reach first; each at least 14,000 reach and at least 650 reach per day it ran. Only when the competitor doesn't have enough, fillers from other competitors with the same or a very similar product: at least 20,000 reach and at least 1,000 per day. A row that can't reach 5 such ads is dropped.
+- **Ads 2–6 (owner, 28 Nov):** first the same competitor's other ads for the same product, highest reach first; each at least 12,000 reach (no per-day minimum). Only when the competitor doesn't have enough, fillers from other competitors with the same or a very similar product: at least 18,000 reach and at least 800 reach per day. A row that can't reach 5 such ads is dropped.
   From now on, new rows follow this rule. A row with fewer than 5 good ads can no longer be written to the sheet.
 - **13.** Look at every ad. No duplicates, no translations.
 - **No duplicate creatives (owner, 25 Nov):** the 6 ads of a row must all be different creatives. Ads whose picture or video is the same (also when uploaded again under another ad ID) count as one; only the one with the highest reach stays.

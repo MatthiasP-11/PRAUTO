@@ -17,7 +17,7 @@ Ads Meta took down (their text is replaced by "This ad was run by an account or 
 "This content was removed ...") are marked removed_by_meta: they show no creative and no address, so they can only
 be used through Adheart (rule 27), and their shop is unknown.
 
-Kept (written to ads.jsonl): ads with at least 650 reach per day (rule 9, possible fillers). Among them, the Ad 1
+Kept (written to ads.jsonl): ads with at least 12,000 reach (rule 9, owner 28 Nov; fillers need 18,000 and 800 a day). Among them, the Ad 1
 candidates (rules 2 and 5): at least 8 days running, at least 20,000 reach, at least 1,000 reach per day.
 
 Writes nothing to the sheet. Output in data/ad_library/<run id>/:
@@ -44,7 +44,7 @@ from pick_pages import pick, next_due, read_log, page_state  # noqa: E402
 from sheet_state import read_rows, listed, first       # noqa: E402
 
 LOOKBACK = 200
-KEEP_PER_DAY = 650                                     # rule 9: other ads of the same competitor, fillers
+KEEP_REACH, KEEP_PER_DAY = 12000, 0                    # rule 9 (owner, 28 Nov): other ads of the same competitor
 AD1_DAYS, AD1_REACH, AD1_PER_DAY = 8, 20000, 1000      # rule 5
 REMOVED = re.compile(r"account or Page we later disabled|content was removed because it didn.t follow", re.I)
 TWO_PART = {"co.uk", "com.au", "co.nz", "co.za", "com.br", "com.mx", "co.jp", "com.tr", "org.uk", "me.uk"}
@@ -123,7 +123,7 @@ def main():
     pages_log = json.loads((out / "pages.json").read_text()) if (out / "pages.json").exists() else []
     log = read_log()
     o = {"countries": ms.COUNTRIES.split(","), "since": (today - dt.timedelta(days=LOOKBACK)).isoformat(),
-         "min_reach": 1, "min_per_day": KEEP_PER_DAY, "max_pages": 40}
+         "min_reach": KEEP_REACH, "min_per_day": KEEP_PER_DAY, "max_pages": 40}
     cache, state = ms.load_cache(), {}               # state is not reused: every check looks back 200 days
     n_cand = sum(1 for line in open(out / "ads.jsonl") if json.loads(line)["candidate"]) if (out / "ads.jsonl").exists() else 0
     t0, n_shops = time.time(), 0
