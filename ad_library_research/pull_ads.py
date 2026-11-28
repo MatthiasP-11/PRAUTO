@@ -28,6 +28,10 @@ Run from the repo root:
   python3 ad_library_research/pull_ads.py --run-id C-2026-11-24-1 [--tier A] [--shops 20] [--candidates 40]
                                           [--niche Pets]
   --shops: stop after this many shops; --candidates: stop once this many Ad 1 candidates are found.
+  --adheart-first (owner, 28 Nov: Meta's hourly allowance was the bottleneck): Adheart is asked first, for free,
+  which of the shop's pages ran an ad for at least 8 days that was active in the last 90 days. Only those pages
+  are asked from Meta (for reach). The other pages are logged "no recent long-running ads (Adheart)" without a
+  Meta lookup. Adheart doesn't see every ad, so a few products can be missed; the speed gain is large.
 """
 import datetime as dt, json, re, sys, time
 from collections import Counter
@@ -77,6 +81,22 @@ def owner_map(shops):
     return m
 
 
+def adheart_pages(pages, today):
+    """Pages (of `pages`) that Adheart shows with an ad of at least 8 active days, active in the last 90 days."""
+    import adheart
+    since = today - dt.timedelta(days=90)
+    good = set()
+    for i in range(0, len(pages), 10):
+        ids = pages[i:i + 10]
+        q = "page.metaPageId = (" + " OR ".join(f'"{x}"' for x in ids) + ")"
+        for w in (f'startDate > "{today - dt.timedelta(days=200)}"',):
+            for ad in adheart._search_window(f"{q} {w}", 20):
+                act = ad.get("activity") or {}
+                if (act.get("activeDays") or 0) >= AD1_DAYS and (act.get("lastActiveDate") or "") >= since.isoformat():
+                    good.add((ad.get("page") or {}).get("metaPageId"))
+    return [p for p in pages if p in good]
+
+
 def facts(ad, today):
     start = dt.date.fromisoformat(ad["ad_delivery_start_time"][:10])
     stop_s = ad.get("ad_delivery_stop_time")
@@ -90,6 +110,7 @@ def main():
     a = sys.argv[1:]
     arg = lambda k, d=None, f=str: f(a[a.index(k) + 1]) if k in a else d
     run_id = arg("--run-id") or sys.exit(__doc__)
+    ah_first = "--adheart-first" in a
     tier_only, max_shops, max_cand, niche = arg("--tier"), arg("--shops", 10 ** 9, int), arg("--candidates", 10 ** 9, int), arg("--niche")
     out = ROOT / "data" / "ad_library" / run_id
     (out / "_meta").mkdir(parents=True, exist_ok=True)
@@ -115,7 +136,14 @@ def main():
         n_shops += 1
         per_page = {p: Counter() for p in q["pages"]}
         kept = []
-        batches = [q["pages"][i:i + 10] for i in range(0, len(q["pages"]), 10)]
+        ask = q["pages"]
+        if ah_first:
+            try:
+                ask = adheart_pages(q["pages"], today)
+            except Exception as e:                     # Adheart down: fall back to Meta for every page
+                print(f"     Adheart failed ({str(e)[:80]}), asking Meta for every page", flush=True)
+        skipped = [p for p in q["pages"] if p not in ask]
+        batches = [ask[i:i + 10] for i in range(0, len(ask), 10)]
         refused = []                                   # pages Meta refused even alone ("too much data")
         while batches:
             ids = batches.pop(0)
@@ -158,6 +186,12 @@ def main():
                 f.write(json.dumps(k, ensure_ascii=False) + "\n")
         for p in q["pages"]:
             c = per_page[p]
+            if p in skipped:                           # Adheart: nothing recent that ran 8+ days
+                pages_log.append({"Run ID": run_id, "Date": today.isoformat(), "Shop domain": q["shop"],
+                                  "Facebook page ID": p, "Tier": q["tier"], "Ads pulled": 0, "Ad 1 candidates": 0,
+                                  "Rows written": 0, "Result note": "no recent long-running ads (Adheart), Meta not asked",
+                                  "Next check due": next_due(q["tier"], today, 0).isoformat()})
+                continue
             if p in refused:                           # not checked: due again at the next run, not "no ads"
                 pages_log.append({"Run ID": run_id, "Date": today.isoformat(), "Shop domain": q["shop"],
                                   "Facebook page ID": p, "Tier": q["tier"], "Ads pulled": 0, "Ad 1 candidates": 0,
@@ -174,8 +208,8 @@ def main():
         done.append(q["shop"])
         (out / "pages.json").write_text(json.dumps(pages_log, indent=0, ensure_ascii=False))
         (out / "done.json").write_text(json.dumps(done))
-        empty = sum(1 for p in q["pages"] if not per_page[p]["ads"] and p not in refused)
-        print(f"{n_shops:3}. {q['tier']} {q['shop']}: {len(q['pages'])} pages ({empty} empty), "
+        empty = sum(1 for p in q["pages"] if not per_page[p]["ads"] and p not in refused and p not in skipped)
+        print(f"{n_shops:3}. {q['tier']} {q['shop']}: {len(q['pages'])} pages ({len(skipped)} skipped by Adheart, {empty} empty), "
               f"{sum(c['ads'] for c in per_page.values())} ads, {len(kept)} kept, "
               f"{sum(1 for k in kept if k['candidate'])} Ad 1 candidates | total {n_cand} candidates, "
               f"{ms.stats['lookups']} lookups, Meta usage max {ms.stats['max_usage_pct']}%, {time.time() - t0:.0f}s", flush=True)
