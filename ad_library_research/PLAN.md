@@ -130,6 +130,7 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 - **20.** No sex products for now (owner, 23 Nov). **Not OK:** sex toys and such (vibrators, other toys, arousal products used during sex) and erection aids. **OK:** intimacy health (pelvic floor, vaginal dryness, menopause, incontinence, prostate) and libido or potency supplements (rule 19's 10% cap on supplements still applies). Judge by the order page, not the advertorial (Comfortis: "relaxation" in the advertorial, a vibrator on the order page). **Breast enlargement products are OK (owner, 27 Nov).**
 - **23. (changed, owner 24 Nov)** Products in season: the season is worked out from **the date of the search**. Only two things are out (owner, 24 Nov): **summer products in winter** (December–February; e.g. fans and coolers, tanning, sunscreen, mosquito traps, garden weed killers) and **winter products in summer** (June–August; e.g. heaters, warming products, Christmas gifts). In spring and autumn, and for products without a season, everything is fine. **Lead time 3 weeks** (owner, 24 Nov): a product may come back 3 weeks before its own season comes near again, so summer products are fine again from about 8 February and winter products from about 10 August (ZA: the other way round, summer products from about 10 August, winter products from about 8 February). **For ZA the seasons are the other way round** (summer products out in June–August, winter products out in December–February). **Season (owner, 27 Nov):** judged by the launch date (the search date plus about 3 weeks), not the search date. So summer and garden products are out from about 10 November.
 - **24.** Shoes and clothing allowed when fully Funnelish with at most 2 variants.
+- **24a. (owner, 2 Dec)** Sleep pillows and seat cushions are out. All neck pillows stay in. Other pillows are allowed.
 - **21a. Too branded (owner, 27 Nov):** brands that sell through their own brand shop are out.
 - Not offered: Pillowdaddy's neck therapy pillow.
 
@@ -157,6 +158,8 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 - **36.** Gadget shops (kaufjoy and similar): Ad 1 at least 40 days; 1-piece offer about €17 or more.
 - **37, 37a.** The same product from the same competitor in other markets is one row; German ads preferred.
 - **41. (owner, 26 Nov)** Branded competitors whose video ads are hard to edit (for example the German health magazines and Morge): only take their German-language ads, so the videos can be copied as they are.
+- **42. (owner, 2 Dec)** Videos: German videos come first. Videos in other languages only when they are short: about 150 seconds at most.
+- **43. (owner, 2 Dec)** Hard-to-edit videos: when a competitor's videos are long videos in a language other than German, take their best picture ads instead.
 
 ## 8. Build steps
 

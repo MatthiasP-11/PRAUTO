@@ -22,6 +22,9 @@ PRAUTO is the repo and project name. It holds two automations: **flow A, "Produc
 - **No duplicate creatives (owner, 25 Nov):** the 6 ads of a row must all be different creatives. Ads whose picture or video is the same (also when uploaded again under another ad ID) count as one; only the one with the highest reach stays. (PLAN.md rule 13)
   **Videos (owner, 25 Nov):** video ads are not removed as duplicates automatically (the same cover or hook can hide a different variation). The owner checks videos and rejects duplicates by hand. The automatic duplicate check applies to image ads only.
 - **Branded competitors (owner, 26 Nov):** Branded competitors whose video ads are hard to edit (for example the German health magazines and Morge): only take their German-language ads, so the videos can be copied as they are. (PLAN.md rule 41)
+- **No sleep pillows, no seat cushions (owner, 2 Dec):** sleep pillows and seat cushions are out. All neck pillows stay in. Other pillows are allowed. (PLAN.md rule 24a)
+- **Videos (owner, 2 Dec):** German videos come first. Videos in other languages only when they are short: about 150 seconds at most. (PLAN.md rule 42)
+- **Hard-to-edit videos (owner, 2 Dec):** when a competitor's videos are long videos in a language other than German, take their best picture ads instead. (PLAN.md rule 43)
 - **2a. German first (owner, 27 Nov):** searches in German-language markets (DE, AT, CH) come before searches in English-language markets (GB, IE). (PLAN.md rule 2a)
 - **5b. Highest reach first (owner, 27 Nov):** the rows of a run are ordered by Ad 1's reach. Row 1 is the product with the highest-reach Ad 1 found, row 2 the second highest, and so on. (PLAN.md rule 5b)
 - **Drops (owner, 27 Nov):** pills, capsules, drops and supplements in at most 10% of rows (drops count in the 10%). No syrups, food or e-books. (PLAN.md rule 19)
