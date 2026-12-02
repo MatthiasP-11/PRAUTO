@@ -8,6 +8,7 @@ not ZA-only. Each row goes into the next waiting CH row after the last row with 
 B Category from quotation/categories.json (the tab's own drop-down; "Others" when nothing fits), C SKU only for
 relaunches (our SKU from column F), M Brand Name "relaunch" or "new product", O ADV/LIS link, P PP link,
 Q the Ad 1-6 links one per line. Nothing else is touched.
+A row with a problem (no category, relaunch without SKU) is held back and reported; the others are written.
 """
 import json, sys
 from pathlib import Path
@@ -27,13 +28,18 @@ def plan():
             and r.get("Market(s)", "").strip() != "ZA"]
     free = q["next_rows"]
     out, problems = [], []
-    for n, r in enumerate(todo):
+    for r in todo:
         relaunch = r["Kind"] == "Relaunch"
         cat = CATS.get(r["Row key"])
+        bad = []
         if cat not in options:
-            problems.append(f"row {r['_row']}: no category chosen (or not in the list): {cat}")
+            bad.append(f"row {r['_row']}: no category chosen (or not in the list): {cat}")
         if relaunch and not r["SKU"]:
-            problems.append(f"row {r['_row']}: relaunch without SKU in column F")
+            bad.append(f"row {r['_row']}: relaunch without SKU in column F")
+        if bad:  # held back; the rows after it move up
+            problems += bad
+            continue
+        n = len(out)
         ads = [r.get(f"Ad {i}", "").strip() for i in range(1, 7)]
         out.append({"Row key": r["Row key"], "_research_row": r["_row"], "_feedback": r.get("Feedback", ""),
                     "_name": r.get("Product name", ""), "_kind": r["Kind"],
@@ -58,7 +64,7 @@ def main():
         print("\nDry run: nothing written.")
         return
     if problems:
-        sys.exit("Not written: fix the problems first.")
+        print("The rows with a problem are held back; the others are written.")
     send = [{k: v for k, v in o.items() if not k.startswith("_")} for o in out]
     res = rx({"action": "q_write", "rows": send})
     print(json.dumps(res, ensure_ascii=False, indent=1))
