@@ -19,13 +19,48 @@ import datetime as dt, json, re
 from collections import Counter, defaultdict
 from urllib.parse import urlparse
 from common import DATA, ROOT, TODAY, Step, load_memory
-from build_candidates import product_of, ch_matches
 
 SUPP = r"\b(kapsel\w*|capsule\w*|tablette\w*|tablet\w*|pill\w*|gumm(y|ies)|supplement\w*|nahrungserg\w*|pulver|powder|sirup|syrup|e-?book)\b"
 FLAGS = {"supplement? (rule 19)": SUPP,
          "sleep pillow / seat cushion? (rule 24a)": r"(schlafkissen|sleep pillow|sitzkissen|seat cushion|kopfkissen)",
          "sex toy / erection aid? (rule 20)": r"(vibrat\w*|dildo|penis\w*pump|erektion\w*hilfe|cock ring)",
          "nail fungus patch? (owner 2 Dec)": r"(nagelpilz\w*\s*pflaster|fungus patch)"}
+
+
+LOC = {"fr", "de", "dk", "fi", "ie", "nl", "se", "uk", "at", "ch", "be", "en", "no", "it", "es", "gb", "eu", "us", "pl",
+       "ger", "eng", "deu", "fra", "nld", "int"}
+SKIP = {"quiz", "products", "product", "collections", "pages", "adv", "advertorial", "article", "lander", "landing",
+        "landing-page", "sp", "pp", "lp", "pre", "presell", "blog", "listicle", "checkout", "order", "offer", "sales-page", "try"}
+
+
+def product_key(u):
+    """Product name from the landing link, without country, language, version or page words:
+    try.morgeskin.com/eye-bags-de -> eye-bags, /fi/comfortis2/advertorial -> comfortis, /products/talgbalsam -> talgbalsam."""
+    for part in [p for p in urlparse(u or "").path.lower().split("/") if p]:
+        if part in SKIP or part in LOC: continue
+        toks = [t for t in re.split(r"[-_]", part) if t and t not in LOC and not re.fullmatch(r"v?\d+|[a-z]?\d{4,}", t)]
+        name = re.sub(r"\d+$", "", "-".join(toks))
+        if len(name) >= 3 and name not in SKIP: return name
+    return ""
+
+
+GENERIC = {"product", "cream", "serum", "glasses", "joints", "wrinkle", "breast", "anti-wrinkle", "eye-bags", "young",
+           "hair", "teeth", "pain", "sleep", "offer"}
+
+
+def ch_match(link, prod, cat):
+    """CH ClickUp cards for this product: a competitor link with the same shop and product name, or the product
+    name (at least 5 letters, not a common word) in the card's competitor links, product name or task name."""
+    h, out = host(link), []
+    for c in cat:
+        if c.get("market") != "CH": continue
+        links = [str(c.get("comp_adv") or ""), str(c.get("comp_pp") or "")]
+        same = any(l and host(l.strip().strip('"')) == h and product_key(l.strip().strip('"')) == prod for l in links)
+        hay = " ".join(links + [c.get("product") or "", c.get("name") or ""]).lower()
+        named = len(prod) >= 5 and prod not in GENERIC and re.search(r"(?<![a-z])" + re.escape(prod), hay)
+        if same or named:
+            out.append({"sku": c["sku"], "product": c.get("product"), "status": c.get("status"), "url": c.get("url"), "same_funnel": same})
+    return sorted(out, key=lambda c: not c["same_funnel"])
 
 
 def host(u):
@@ -55,7 +90,13 @@ with Step("step 4 products and cheap checks") as s:
             if d in parent or d in shops: return find(d)
         return h
     # used ads
-    used = set(json.loads((DATA / "used_ads_raw.json").read_text())["fb"])
+    f = DATA / "used_ads_raw.json"
+    if not f.exists():                         # rebuild after a wipe: the receiver's used-ad record (about 80 s)
+        import urllib.request
+        from keys import secret
+        b = json.dumps({"action": "used_ads", "secret": secret("AUTO_PR_SECRET")}).encode()
+        f.write_text(urllib.request.urlopen(urllib.request.Request(secret("AUTO_PR_URL"), b, {"Content-Type": "application/json"}), timeout=400).read().decode())
+    used = set(json.loads(f.read_text())["fb"])
     cat = json.loads((ROOT / "data" / "catalogue.json").read_text())
     for c in cat: used |= set(c.get("used_fb_ids") or [])
     from rx import rx
@@ -64,7 +105,7 @@ with Step("step 4 products and cheap checks") as s:
     for r in alr:
         for v in r.values(): used |= set(re.findall(r"(?:id=|/s_)(\d{8,})", str(v)))
         for k in ("ADV/LIS link", "PP link"):
-            if r.get(k): in_tab.add((comp_of(host(r[k])), product_of(r[k])))
+            if r.get(k): in_tab.add((comp_of(host(r[k])), product_key(r[k])))
     s.note(f"used ads {len(used)}, rows in tab {len(alr)}")
 
     groups, byname = defaultdict(list), defaultdict(list)
@@ -72,7 +113,7 @@ with Step("step 4 products and cheap checks") as s:
     for i, a in mem.items():
         if a["reach"] < 12000: continue
         if not a.get("link"): no_link += 1; continue
-        a = dict(a, id=i, days=days(a), comp=comp_of(host(a["link"])), prod=product_of(a["link"]))
+        a = dict(a, id=i, days=days(a), comp=comp_of(host(a["link"])), prod=product_key(a["link"]))
         a["per_day"] = a["reach"] // a["days"]
         a["used"] = i in used
         groups[(a["comp"], a["prod"])].append(a)
@@ -81,7 +122,8 @@ with Step("step 4 products and cheap checks") as s:
     why, out = Counter(), []
     for (comp, prod), xs in groups.items():
         if not prod or len(prod) < 3: why["no product name in link"] += 1; continue
-        fresh = [x for x in xs if not x["used"]]
+        if all("quiz" in x["link"].lower() for x in xs): why["quiz funnel (rule 6)"] += 1; continue
+        fresh = [x for x in xs if not x["used"] and "quiz" not in x["link"].lower()]
         if not fresh: why["all ads used"] += 1; continue
         ad1 = None
         for win in (30, 60, 90):
@@ -108,7 +150,8 @@ with Step("step 4 products and cheap checks") as s:
 
         text = " ".join((x.get("body", "") + " " + x.get("title", "")) for x in picks).lower()
         flags = [f for f, rx_ in FLAGS.items() if re.search(rx_, text)]
-        ch = ch_matches(ad1["link"], prod, cat)
+        if "/products/" in ad1["link"]: flags.append("shop product page, maybe own brand shop (rule 21a)")
+        ch = ch_match(ad1["link"], prod, cat)
         out.append({"competitor": comp, "product": prod, "funnel": ad1["link"].split("?")[0],
                     "shop_tier": shops.get(comp, {}).get("tier", ""), "funnelish": shops.get(comp, {}).get("funnelish", ""),
                     "ad1": {k: ad1[k] for k in ("id", "reach", "days", "per_day", "start", "stop", "window", "page_name")},

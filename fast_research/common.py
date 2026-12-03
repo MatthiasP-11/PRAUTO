@@ -19,7 +19,7 @@ TODAY = dt.date.today()
 
 
 def load_memory():
-    f = DATA / "memory.json"
+    f = DATA / (__import__("os").environ.get("FAST_MEM") or "memory.json")
     if not f.exists() and (SAVED / "memory.json.gz").exists():
         f.write_bytes(gzip.decompress((SAVED / "memory.json.gz").read_bytes()))
     return json.loads(f.read_text()) if f.exists() else {"ads": {}, "pages": {}}
