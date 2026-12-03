@@ -1,0 +1,29 @@
+Meta ads on the 40 test pages since 1 June: 22681; reach >= 12k: 638; >= 20k: 401
+of the >=12k ads, Adheart has 439; of all ads, 12605
+
+Keep only ads with at least D days running (Adheart):
+ D | ads kept | share of all | >=12k ads kept | share of >=12k
+ 0 |  12605 |  100% |   439 |  100%
+ 3 |   8146 |   65% |   417 |   95%
+ 5 |   5441 |   43% |   395 |   90%
+ 7 |   4092 |   32% |   357 |   81%
+10 |   2855 |   23% |   289 |   66%
+14 |   1849 |   15% |   228 |   52%
+21 |   1023 |    8% |   156 |   36%
+30 |    542 |    4% |   102 |   23%
+
+Keep only ads with at least C copies:
+ 1 |  12605 |  100% |   439 |  100%
+ 2 |    665 |    5% |    79 |   18%
+ 3 |    196 |    2% |    29 |    7%
+ 5 |     36 |    0% |    10 |    2%
+10 |      3 |    0% |     1 |    0%
+
+Rank by days x copies, keep the top share:
+top   5% (  630 ads) ->   27% of the >=12k ads
+top  10% ( 1260 ads) ->   42% of the >=12k ads
+top  20% ( 2521 ads) ->   63% of the >=12k ads
+top  30% ( 3781 ads) ->   80% of the >=12k ads
+top  50% ( 6302 ads) ->   92% of the >=12k ads
+
+Pages whose top ad (>=20k) is in the page's top 5 by the free signal: 9 of 37
