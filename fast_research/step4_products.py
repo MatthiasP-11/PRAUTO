@@ -1,0 +1,132 @@
+"""Step 4: group the big ads by product, run the cheap checks first, and build the short list for Claude to judge.
+
+Cheap checks, in this order (each product gets the first reason it fails; counts are printed):
+  1. no landing link from Adheart            -> "no link"
+  2. used ads (three research tabs, ClickUp, "Ad Library Research") are taken out ad by ad
+  3. Ad 1 (rules 1-6): not used, ran in the last 30 days (else 60, else 90), >= 8 days, >= 20,000 reach, >= 1,000 a day
+  4. ads 2-6 (rule 9, 28 Nov): the same competitor's other ads for the product, >= 12,000; fillers from other
+     competitors with the same product name >= 18,000 and >= 800 a day; one per picture (rule 13; videos with the
+     same creative group are kept but marked, the owner checks videos); videos not in German longer than 150 s out
+     (rule 42). Under 5 ads -> "under 5 ads"
+  5. words in the ads that point to a rule (supplements 19, sleep pillow/seat cushion 24a, sex toys 20, nail fungus
+     patches) -> marked, not dropped: Claude judges them
+  6. ClickUp CH match -> Relaunch (SKU, status) or New funnel (rule 32); already in "Ad Library Research" -> marked
+Slow checks (funnel page, price, variants, picture) come after, only on the short list.
+Writes data/fast/shortlist.json and fast_research/shortlist.md (copy for the owner). Writes nothing to the sheet.
+    python3 fast_research/step4_products.py
+"""
+import datetime as dt, json, re
+from collections import Counter, defaultdict
+from urllib.parse import urlparse
+from common import DATA, ROOT, TODAY, Step, load_memory
+from build_candidates import product_of, ch_matches
+
+SUPP = r"\b(kapsel\w*|capsule\w*|tablette\w*|tablet\w*|pill\w*|gumm(y|ies)|supplement\w*|nahrungserg\w*|pulver|powder|sirup|syrup|e-?book)\b"
+FLAGS = {"supplement? (rule 19)": SUPP,
+         "sleep pillow / seat cushion? (rule 24a)": r"(schlafkissen|sleep pillow|sitzkissen|seat cushion|kopfkissen)",
+         "sex toy / erection aid? (rule 20)": r"(vibrat\w*|dildo|penis\w*pump|erektion\w*hilfe|cock ring)",
+         "nail fungus patch? (owner 2 Dec)": r"(nagelpilz\w*\s*pflaster|fungus patch)"}
+
+
+def host(u):
+    h = urlparse(u or "").netloc.lower()
+    return h[4:] if h.startswith("www.") else h
+
+
+def days(a):
+    end = dt.date.fromisoformat(a["stop"]) if a["stop"] else TODAY
+    return max(1, (min(end, TODAY) - dt.date.fromisoformat(a["start"])).days + 1)
+
+
+with Step("step 4 products and cheap checks") as s:
+    mem = load_memory()["ads"]
+    P = json.loads((DATA / "pages.json").read_text())
+    shops = P["shops"]
+    # competitor = a shop and its other stores (union of the "Other stores" chains)
+    parent = {}
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x: parent[x] = parent[parent[x]]; x = parent[x]
+        return x
+    for d, v in shops.items():
+        for o in v["others"]: parent[find(o)] = find(d)
+    def comp_of(h):
+        for d in (h, ".".join(h.split(".")[-2:])):
+            if d in parent or d in shops: return find(d)
+        return h
+    # used ads
+    used = set(json.loads((DATA / "used_ads_raw.json").read_text())["fb"])
+    cat = json.loads((ROOT / "data" / "catalogue.json").read_text())
+    for c in cat: used |= set(c.get("used_fb_ids") or [])
+    from rx import rx
+    alr = rx({"action": "alr_rows"}).get("rows", [])
+    in_tab = set()
+    for r in alr:
+        for v in r.values(): used |= set(re.findall(r"(?:id=|/s_)(\d{8,})", str(v)))
+        for k in ("ADV/LIS link", "PP link"):
+            if r.get(k): in_tab.add((comp_of(host(r[k])), product_of(r[k])))
+    s.note(f"used ads {len(used)}, rows in tab {len(alr)}")
+
+    groups, byname = defaultdict(list), defaultdict(list)
+    no_link = 0
+    for i, a in mem.items():
+        if a["reach"] < 12000: continue
+        if not a.get("link"): no_link += 1; continue
+        a = dict(a, id=i, days=days(a), comp=comp_of(host(a["link"])), prod=product_of(a["link"]))
+        a["per_day"] = a["reach"] // a["days"]
+        a["used"] = i in used
+        groups[(a["comp"], a["prod"])].append(a)
+        byname[a["prod"]].append(a)
+
+    why, out = Counter(), []
+    for (comp, prod), xs in groups.items():
+        if not prod or len(prod) < 3: why["no product name in link"] += 1; continue
+        fresh = [x for x in xs if not x["used"]]
+        if not fresh: why["all ads used"] += 1; continue
+        ad1 = None
+        for win in (30, 60, 90):
+            c = [x for x in fresh if x["days"] >= 8 and x["reach"] >= 20000 and x["per_day"] >= 1000
+                 and (TODAY - dt.date.fromisoformat(x["stop"] or TODAY.isoformat())).days <= win]
+            if c: ad1 = max(c, key=lambda x: x["reach"]); ad1["window"] = win; break
+        if not ad1: why["no Ad 1 (8 days, 20k, 1,000 a day, last 90 days)"] += 1; continue
+
+        def ok_video(x):
+            de = "de" in [l.lower() for l in x.get("lang") or []]
+            return not ("VIDEO" in x.get("media", []) and not de and x.get("video_s", 0) > 150)
+        picks, groups_seen, notes = [ad1], {ad1.get("collation")}, []
+        own = sorted((x for x in fresh if x is not ad1 and x["reach"] >= 12000 and ok_video(x)), key=lambda x: -x["reach"])
+        fill = sorted((x for x in byname[prod] if x["comp"] != comp and not x["used"] and x["reach"] >= 18000
+                       and x["per_day"] >= 800 and ok_video(x)), key=lambda x: -x["reach"])
+        for x in own + fill:
+            if len(picks) == 6: break
+            same = x.get("collation") and x["collation"] in groups_seen
+            if same and "VIDEO" not in x.get("media", []): continue          # same picture: keep the higher reach one
+            if same: notes.append(f"ad {x['id']} may be the same video as another")
+            if x["comp"] != comp: notes.append(f"filler {x['id']} from {x['comp']}")
+            picks.append(x); groups_seen.add(x.get("collation"))
+        if len(picks) < 5: why["under 5 ads"] += 1; continue
+
+        text = " ".join((x.get("body", "") + " " + x.get("title", "")) for x in picks).lower()
+        flags = [f for f, rx_ in FLAGS.items() if re.search(rx_, text)]
+        ch = ch_matches(ad1["link"], prod, cat)
+        out.append({"competitor": comp, "product": prod, "funnel": ad1["link"].split("?")[0],
+                    "shop_tier": shops.get(comp, {}).get("tier", ""), "funnelish": shops.get(comp, {}).get("funnelish", ""),
+                    "ad1": {k: ad1[k] for k in ("id", "reach", "days", "per_day", "start", "stop", "window", "page_name")},
+                    "ads": [{"id": x["id"], "reach": x["reach"], "media": x.get("media"), "video_s": x.get("video_s"),
+                             "adheart": x.get("has_media", False), "lang": x.get("lang")} for x in picks],
+                    "kind": "Relaunch" if ch else "New funnel", "clickup": ch[:3],
+                    "in_tab": (comp, prod) in in_tab, "flags": flags, "notes": notes,
+                    "text": (ad1.get("title", "") + " | " + ad1.get("body", ""))[:300]})
+    out.sort(key=lambda r: -r["ad1"]["reach"])      # rule 5b
+    (DATA / "shortlist.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    why["no link from Adheart (ads)"] = no_link
+    s.note(f"{len(groups)} products; short list {len(out)} (new to the tab {sum(not r['in_tab'] for r in out)}); dropped: " +
+           ", ".join(f"{k} {v}" for k, v in why.most_common()))
+
+    L = [f"# Short list {TODAY} (test version, not checked by hand yet)\n",
+         "| # | Product | Competitor | Kind | Ad 1 reach | Ads | Flags | In tab |", "|---|---|---|---|---|---|---|---|"]
+    for n, r in enumerate(out, 1):
+        k = r["kind"] + (" " + ", ".join(f"{c['sku']} ({c['status']})" for c in r["clickup"]) if r["clickup"] else "")
+        L.append(f"| {n} | {r['product']} | {r['competitor']} | {k} | {r['ad1']['reach']:,} | {len(r['ads'])} | "
+                 f"{'; '.join(r['flags'])} | {'yes' if r['in_tab'] else ''} |")
+    (ROOT / "fast_research" / "shortlist.md").write_text("\n".join(L) + "\n")

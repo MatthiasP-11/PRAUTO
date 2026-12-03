@@ -39,3 +39,15 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
 
 ### 3 Dec: owner said "build the test version"
 - Next: build the pipeline in `fast_research/`, run it, compare its rows with the current "Ad Library Research" rows.
+- Rebuilt after the wipe (12:12): ClickUp catalogue (`product_research/catalogue.py`, 2,170 cards) and the used-ad record
+  (receiver `used_ads`, saved in `data/fast/used_ads_raw.json`). Both are rebuilt by those two commands in a new session.
+- Code written: `common.py` (memory + step log), `step1_pages.py` (pages from the competitor list by tier),
+  `step2_reach.py` (Meta, 10 pages per question, memory), `step3_links.py` (Adheart by ad ID: link, creative group,
+  video length; **Adheart only finds older ads by ID when a date range is given**), `step4_products.py` (group by
+  product, cheap checks, short list). Memory copy: `fast_research/memory/memory.json.gz`. Timings: `runs.md`.
+- Tier A: 1,744 pages from 180 shops (tiers A–C: 3,911 pages). Step 2 started 12:18, about 30 pages per 2 minutes.
+
+## How to continue in a new session
+1. `cd` to the repo root, check out this branch.
+2. `python3 product_research/catalogue.py` (ClickUp) and the receiver's `used_ads` call (see step 4) if `data/` is gone.
+3. `python3 fast_research/step1_pages.py --tiers A`, then step2, step3, step4 (the memory copy is reloaded automatically).
