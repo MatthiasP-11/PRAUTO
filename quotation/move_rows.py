@@ -6,7 +6,7 @@
 Rules (owner, 27 Nov; quotation/PLAN.md): only rows with Approved ticked and "Moved to quotation sheet" not ticked,
 not ZA-only. Each row goes into the next waiting CH row after the last row with Category / Brand Name / links.
 B Category from quotation/categories.json (the tab's own drop-down; "Others" when nothing fits), C SKU only for
-relaunches (our SKU from column F), M Brand Name "relaunch" or "new product", O ADV/LIS link, P PP link,
+relaunches (our SKU from column F plus our ClickUp funnel version, e.g. CHP561_ADV2; quotation/funnel_version.py), M Brand Name "relaunch" or "new product", O ADV/LIS link, P PP link,
 Q the Ad 1-6 links one per line. Nothing else is touched.
 A row with a problem (no category, relaunch without SKU) is held back and reported; the others are written.
 """
@@ -16,11 +16,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "competitor_list"))
 from rx import rx
+from funnel_version import match, CAT
+import subprocess
 
 CATS = json.loads((ROOT / "quotation" / "categories.json").read_text())
 
 
 def plan():
+    if not CAT.exists():  # the ClickUp catalogue lives in data/, which is lost with each cloud computer
+        subprocess.run([sys.executable, str(ROOT / "product_research" / "catalogue.py")], check=True)
     rows = rx({"action": "alr_rows"})["rows"]
     q = rx({"action": "q_inspect", "n": 200})
     options = next(iter(q["category_lists"].values())) or []
@@ -36,6 +40,13 @@ def plan():
             bad.append(f"row {r['_row']}: no category chosen (or not in the list): {cat}")
         if relaunch and not r["SKU"]:
             bad.append(f"row {r['_row']}: relaunch without SKU in column F")
+        sku = ""
+        if relaunch and r["SKU"]:  # owner, 2-3 Dec: SKU with our ClickUp funnel version, e.g. CHP561_ADV2
+            ver, how, names = match(r["SKU"], r.get("ADV/LIS link", ""), r.get("PP link", ""), name=r.get("Product name", ""))
+            if ver:
+                sku = f"{r['SKU'].replace(' ', '')}_{ver}"
+            else:
+                bad.append(f"row {r['_row']}: no ClickUp funnel version matches ({how}): {names}")
         if bad:  # held back; the rows after it move up
             problems += bad
             continue
@@ -44,7 +55,7 @@ def plan():
         out.append({"Row key": r["Row key"], "_research_row": r["_row"], "_feedback": r.get("Feedback", ""),
                     "_name": r.get("Product name", ""), "_kind": r["Kind"],
                     "row": free[n]["row"], "_sku_there": free[n]["sku"],
-                    "category": cat, "sku": r["SKU"] if relaunch else "",
+                    "category": cat, "sku": sku,
                     "brand": "relaunch" if relaunch else "new product",
                     "adv": r.get("ADV/LIS link", "").strip(), "pp": r.get("PP link", "").strip(),
                     "fb": "\n".join(a for a in ads if a)})
