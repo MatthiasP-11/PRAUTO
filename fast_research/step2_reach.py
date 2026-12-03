@@ -16,11 +16,15 @@ if "--max-pages" in sys.argv:
     todo = todo[:int(sys.argv[sys.argv.index("--max-pages") + 1])]
 since0 = (TODAY - dt.timedelta(days=LOOKBACK)).isoformat()
 countries = json.dumps(m.COUNTRIES.split(","))
+# Light questions (3 Dec, after Meta's limit stopped tier A at 400 pages in 2 hours): no per-country breakdown (it
+# made each question heavy) and up to 1,000 ads per question. Without the breakdown the UK reach is missing
+# (eu_total_reach leaves the UK out); German markets come first (rule 2a), UK reach can be added for the short list.
+FIELDS = "id,page_id,page_name,ad_delivery_start_time,ad_delivery_stop_time,eu_total_reach,ad_creative_link_captions,ad_creative_bodies,ad_creative_link_titles,languages"
 
 
 def ask(ids, status, since):
     params = {"search_page_ids": json.dumps(ids), "ad_reached_countries": countries, "ad_active_status": status,
-              "ad_delivery_date_min": since, "fields": m.FIELDS, "limit": 200}
+              "ad_delivery_date_min": since, "fields": FIELDS, "limit": 1000}
     n = 0
     for _ in range(200):
         while True:
@@ -31,7 +35,7 @@ def ask(ids, status, since):
                 params["limit"] //= 2
         for a in d.get("data", []):
             n += 1
-            r = m.total_reach(a)
+            r = a.get("eu_total_reach") or 0
             if r < KEEP: continue
             mem["ads"][a["id"]] = {"page": a.get("page_id"), "page_name": a.get("page_name"), "reach": r,
                                    "start": a["ad_delivery_start_time"][:10], "stop": (a.get("ad_delivery_stop_time") or "")[:10],

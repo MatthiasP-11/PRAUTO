@@ -51,3 +51,9 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
 1. `cd` to the repo root, check out this branch.
 2. `python3 product_research/catalogue.py` (ClickUp) and the receiver's `used_ads` call (see step 4) if `data/` is gone.
 3. `python3 fast_research/step1_pages.py --tiers A`, then step2, step3, step4 (the memory copy is reloaded automatically).
+- 12:28 the cloud computer restarted; step 2 was restarted where it stopped (nothing lost: memory saved after each batch).
+- **14:29 Meta's limit is the real ceiling:** in 2 hours only 400 of 1,744 tier A pages; usage rose 62% → 85% from our
+  own questions (pauses of 5 minutes). 65,580 ads seen for 210 pages, only 1 in 20 with ≥5,000 reach: we pay for
+  thousands of small ads. Change: lighter questions (no per-country breakdown, 1,000 ads per question instead of 200).
+  Cost: UK-only reach missing (eu_total_reach leaves the UK out); add it later for the short list only.
+- Also learned: steps 2 and 3 must not run at the same time (both write the memory file).
