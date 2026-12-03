@@ -117,8 +117,12 @@ def main():
     today = dt.date.today()
     shops = listed(read_rows())
     owners = owner_map(shops)
-    plan = pick(niche, today)
+    plan = pick(niche, today, allow_d=bool(arg("--shops-file")), recheck_all="--recheck-all" in a)
     queue = [q for q in plan["queue"] if not tier_only or q["tier"] in tier_only]
+    if arg("--shops-file"):                          # only these shops, in the file's order (a JSON list of domains)
+        want = json.loads(Path(arg("--shops-file")).read_text())
+        pos = {d: i for i, d in enumerate(want)}
+        queue = sorted((q for q in queue if q["shop"] in pos), key=lambda q: pos[q["shop"]])
     done = json.loads((out / "done.json").read_text()) if (out / "done.json").exists() else []
     pages_log = json.loads((out / "pages.json").read_text()) if (out / "pages.json").exists() else []
     log = read_log()

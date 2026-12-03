@@ -160,6 +160,9 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 - **41. (owner, 26 Nov)** Branded competitors whose video ads are hard to edit (for example the German health magazines and Morge): only take their German-language ads, so the videos can be copied as they are.
 - **42. (owner, 2 Dec)** Videos: German videos come first. Videos in other languages only when they are short: about 150 seconds at most.
 - **43. (owner, 2 Dec)** Hard-to-edit videos: when a competitor's videos are long videos in a language other than German, take their best picture ads instead.
+- **44. Write with a warning instead of holding back (owner, 3 Dec):** when a row only lacks something I can't check (page doesn't load, price unreadable, product form unclear), I write it with the open point in Match note. Hard rule failures (supplement limit, too branded, ads already used, under 5 ads) stay out.
+- **45. Count all the ads before saying "too few" (owner, 3 Dec):** before I drop a product for too few ads, I pull all of that competitor's ads with at least 12,000 reach from GetHookd, Adheart and AdTruffle.
+- **46. Use the fast sources first (owner, 3 Dec):** I use GetHookd, Adheart and AdTruffle first, and Meta only when none of them has a reach number. I don't wait while Meta is at its usage limit.
 
 ## 8. Build steps
 

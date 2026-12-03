@@ -94,7 +94,7 @@ def page_state(lines, tier, today):
     return (nxt is None or nxt <= today), last, streak, nxt
 
 
-def pick(niche=None, today=None):
+def pick(niche=None, today=None, allow_d=False, recheck_all=False):
     today = today or dt.date.today()
     shops = listed(read_rows())
     log = read_log()
@@ -130,7 +130,8 @@ def pick(niche=None, today=None):
             ok, last, streak, nxt = page_state(log.get(p, []), page_tier[p], today)
             if streak >= 3:
                 ask_owner.append(p)             # empty at its first, 30-day and 90-day checks: owner decides
-            if not ok:
+            # recheck_all (owner, 2 Dec): the rules changed on 2 Dec, so pages last checked before then are searched again
+            if not ok and not (recheck_all and last and last < dt.date(2026, 12, 2)):
                 continue
             if p in pulled:
                 shared.append(p)
@@ -138,7 +139,7 @@ def pick(niche=None, today=None):
                 due.append(p)
         if not due and not shared:
             continue
-        if t == "D" and abc_unchecked:
+        if t == "D" and abc_unchecked and not allow_d:   # allow_d: a hand-picked shop list (pull_ads --shops-file)
             skipped_d += 1
             continue
         pulled.update(due)
