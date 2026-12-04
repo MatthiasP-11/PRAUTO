@@ -90,3 +90,11 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
   fix 1 did not add sheet Ad 1s. → Step 2b (UK) started 15:0x, only for shops in the competitor list.
 - Next: step 2b's result, page filter for Adheart's discovered pages (keep a page only if most of its ads go to listed shops),
   then judge the top of the short list by hand.
+
+### 4 Dec evening: UK step (2b)
+- Adheart: 779 pages with UK ads (listed shops only). Meta with the per-country breakdown: about 3 min per 10 pages,
+  then stuck from 20:28 at 85% usage (one group of pages with very many UK ads); the cloud computer restarted at
+  ~15:05 and again at ~23:14, each time stopping the step. Saved: 2,340 ads new or raised through UK reach.
+- 4 of the 17 UK-only sheet Ad 1s found (26 of 79 in total). Short list rebuilt 23:15: **92 rows** (86 new), 6 with a UK-raised Ad 1.
+- Lesson: UK reach with the breakdown is too heavy for whole pages. Next version: ask only the short list's ads (or the
+  ≥12k ads Adheart shows in GB) by ad ID, and let step 2b remember which pages are done, so a restart goes on.
