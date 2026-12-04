@@ -6,3 +6,4 @@
 - 2026-12-03 18:47 | step 2 reach (1314 pages) | 3467 s | Meta questions 466, highest usage 83%, paused 0 s | 248713 ads seen, 12425 ads >= 5000 reach in memory
 - 2026-12-04 10:18 | step 3 Adheart links (6109 ads) | 17 s | Meta questions 0, highest usage 0%, paused 0 s | Adheart knows 5457 of 6109 ads
 - 2026-12-04 10:18 | step 4 products and cheap checks | 6 s | Meta questions 0, highest usage 0%, paused 0 s | used ads 19198, rows in tab 79; 772 products; short list 100 (new to the tab 92); dropped: no link from Adheart (ads) 682, no Ad 1 (8 days, 20k, 1,000 a day, last 90 days) 516, under 5 ads 121, all ads used 19, no product name in link 16
+- 2026-12-04 10:46 | step 1 pages (tiers A) | 922 s | Meta questions 0, highest usage 0%, paused 0 s | Adheart: 464 shops and other stores, 112052 ads looked at, 5050 pages not in the competitor list; 6794 pages (1744 from the competitor list) from 180 shops

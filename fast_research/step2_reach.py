@@ -3,7 +3,7 @@
 First time for a page: all ads of the last LOOKBACK days. Next times: running ads again (their reach grows) and
 stopped ads only since the last ask minus a week. Ads under KEEP reach are not kept. Memory saved after every
 batch, so a stopped run goes on where it stopped (pages asked today are skipped).
-    python3 fast_research/step2_reach.py [--max-pages N]
+    python3 fast_research/step2_reach.py [--only-new] [--max-pages N]
 """
 import datetime as dt, json, sys
 from common import DATA, KEEP, LOOKBACK, TODAY, Step, load_memory, save_memory
@@ -12,6 +12,8 @@ import meta_search as m
 pages = json.loads((DATA / "pages.json").read_text())["pages"]
 mem = load_memory()
 todo = [p for p in pages if mem["pages"].get(p, {}).get("asked") != TODAY.isoformat()]
+if "--only-new" in sys.argv:                  # pages never asked (e.g. the ones Adheart just found)
+    todo = [p for p in todo if p not in mem["pages"]]
 if "--max-pages" in sys.argv:
     todo = todo[:int(sys.argv[sys.argv.index("--max-pages") + 1])]
 since0 = (TODAY - dt.timedelta(days=LOOKBACK)).isoformat()
