@@ -15,7 +15,11 @@ import meta_search as m
 
 P = json.loads((DATA / "pages.json").read_text())
 tiers, shops = P["tiers"], P["shops"]
-doms = sorted({d for d in shops if shops[d]["tier"] in tiers} | {o for d in shops if shops[d]["tier"] in tiers for o in shops[d]["others"]})
+from common import ROOT
+notcomp = {l.strip().lower() for l in (ROOT / "ad_library_research" / "not_competitors.txt").read_text().split() if l.strip()}
+# only shops that are in the competitor list themselves (4 Dec: the "other stores" chains also hold big brands)
+doms = sorted(d for d in ({d for d in shops if shops[d]["tier"] in tiers} | {o for d in shops if shops[d]["tier"] in tiers for o in shops[d]["others"]})
+              if d in shops and d not in notcomp)
 since = (TODAY - dt.timedelta(days=LOOKBACK)).isoformat()
 
 

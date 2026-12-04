@@ -16,6 +16,7 @@ Writes data/fast/shortlist.json and fast_research/shortlist.md (copy for the own
     python3 fast_research/step4_products.py
 """
 import datetime as dt, json, re
+from urllib.parse import unquote
 from collections import Counter, defaultdict
 from urllib.parse import urlparse
 from common import DATA, ROOT, TODAY, Step, load_memory
@@ -36,7 +37,8 @@ SKIP = {"quiz", "products", "product", "collections", "pages", "adv", "advertori
 def product_key(u):
     """Product name from the landing link, without country, language, version or page words:
     try.morgeskin.com/eye-bags-de -> eye-bags, /fi/comfortis2/advertorial -> comfortis, /products/talgbalsam -> talgbalsam."""
-    for part in [p for p in urlparse(u or "").path.lower().split("/") if p]:
+    path = re.sub(r"[^a-z0-9/_-]", "", unquote(urlparse(u or "").path.lower()))
+    for part in [p for p in path.split("/") if p]:
         if part in SKIP or part in LOC: continue
         toks = [t for t in re.split(r"[-_]", part) if t and t not in LOC and not re.fullmatch(r"v?\d+|[a-z]?\d{4,}", t)]
         name = re.sub(r"\d+$", "", "-".join(toks))
@@ -85,6 +87,14 @@ with Step("step 4 products and cheap checks") as s:
         return x
     for d, v in shops.items():
         for o in v["others"]: parent[find(o)] = find(d)
+    # Fix 3 (4 Dec): only funnels on shops of the competitor list (the "other stores" chains also hold big brands,
+    # gyms, Meta's own pages; 69 of the 73 sheet rows with a link have their funnel on a listed shop), and not in
+    # ad_library_research/not_competitors.txt. The row's competitor is the funnel's own shop, not the chain's first shop.
+    notcomp = {l.strip().lower() for l in (ROOT / "ad_library_research" / "not_competitors.txt").read_text().split() if l.strip()}
+    def shop_of(h):
+        for d in (h, ".".join(h.split(".")[-2:]), ".".join(h.split(".")[-3:])):
+            if d in shops and d not in notcomp: return d
+        return None
     def comp_of(h):
         for d in (h, ".".join(h.split(".")[-2:])):
             if d in parent or d in shops: return find(d)
@@ -105,22 +115,48 @@ with Step("step 4 products and cheap checks") as s:
     for r in alr:
         for v in r.values(): used |= set(re.findall(r"(?:id=|/s_)(\d{8,})", str(v)))
         for k in ("ADV/LIS link", "PP link"):
-            if r.get(k): in_tab.add((comp_of(host(r[k])), product_key(r[k])))
+            if r.get(k): in_tab.add((shop_of(host(r[k])) or host(r[k]), product_key(r[k])))
     s.note(f"used ads {len(used)}, rows in tab {len(alr)}")
 
     groups, byname = defaultdict(list), defaultdict(list)
-    no_link = 0
+    no_link = not_listed = 0
+    ads = []
     for i, a in mem.items():
         if a["reach"] < 12000: continue
         if not a.get("link"): no_link += 1; continue
-        a = dict(a, id=i, days=days(a), comp=comp_of(host(a["link"])), prod=product_key(a["link"]))
+        sh = shop_of(host(a["link"]))
+        if not sh: not_listed += 1; continue
+        a = dict(a, id=i, days=days(a), shop=sh, comp=comp_of(sh), prod=product_key(a["link"]))
         a["per_day"] = a["reach"] // a["days"]
         a["used"] = i in used
-        groups[(a["comp"], a["prod"])].append(a)
+        ads.append(a)
+    # one product under several article names on one shop: join names whose ads share a creative group (Adheart)
+    # or the same ad headline (at least 12 letters); the name of the biggest ad is kept
+    up = {}
+    def fnd(x):
+        up.setdefault(x, x)
+        while up[x] != x: up[x] = up[up[x]]; x = up[x]
+        return x
+    seen_c, seen_t = {}, {}
+    for a in sorted(ads, key=lambda a: -a["reach"]):
+        k = (a["shop"], a["prod"]); fnd(k)
+        for key, store in ((a.get("collation"), seen_c), ((a.get("title") or "").strip().lower(), seen_t)):
+            if not key or (store is seen_t and len(key) < 12): continue
+            key = (a["shop"], key)
+            if key in store: up[fnd(k)] = fnd(store[key])  # first (biggest) name stays root
+            else: store[key] = k
+    merged = Counter()
+    for a in ads:
+        root = fnd((a["shop"], a["prod"]))
+        if root[1] != a["prod"]: merged[(a["prod"], root[1])] += 1
+        a["prod"] = root[1]
+        groups[(a["shop"], a["prod"])].append(a)
         byname[a["prod"]].append(a)
+    s.note(f"funnel shop not in the competitor list: {not_listed} ads; article names joined: {len(merged)}")
 
     why, out = Counter(), []
-    for (comp, prod), xs in groups.items():
+    for (shop, prod), xs in groups.items():
+        comp = xs[0]["comp"]
         if not prod or len(prod) < 3: why["no product name in link"] += 1; continue
         if all("quiz" in x["link"].lower() for x in xs): why["quiz funnel (rule 6)"] += 1; continue
         fresh = [x for x in xs if not x["used"] and "quiz" not in x["link"].lower()]
@@ -152,24 +188,26 @@ with Step("step 4 products and cheap checks") as s:
         flags = [f for f, rx_ in FLAGS.items() if re.search(rx_, text)]
         if "/products/" in ad1["link"]: flags.append("shop product page, maybe own brand shop (rule 21a)")
         ch = ch_match(ad1["link"], prod, cat)
-        out.append({"competitor": comp, "product": prod, "funnel": ad1["link"].split("?")[0],
-                    "shop_tier": shops.get(comp, {}).get("tier", ""), "funnelish": shops.get(comp, {}).get("funnelish", ""),
+        if shops[shop]["funnelish"] in ("Not Funnelish", "Probably not Funnelish"): flags.append("shop not Funnelish")
+        out.append({"competitor": shop, "group": comp, "product": prod, "funnel": ad1["link"].split("?")[0],
+                    "shop_tier": shops[shop].get("tier", ""), "funnelish": shops[shop].get("funnelish", ""),
                     "ad1": {k: ad1[k] for k in ("id", "reach", "days", "per_day", "start", "stop", "window", "page_name")},
                     "ads": [{"id": x["id"], "reach": x["reach"], "media": x.get("media"), "video_s": x.get("video_s"),
                              "adheart": x.get("has_media", False), "lang": x.get("lang")} for x in picks],
                     "kind": "Relaunch" if ch else "New funnel", "clickup": ch[:3],
-                    "in_tab": (comp, prod) in in_tab, "flags": flags, "notes": notes,
+                    "in_tab": (shop, prod) in in_tab, "flags": flags, "notes": notes,
                     "text": (ad1.get("title", "") + " | " + ad1.get("body", ""))[:300]})
     out.sort(key=lambda r: -r["ad1"]["reach"])      # rule 5b
     (DATA / "shortlist.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     why["no link from Adheart (ads)"] = no_link
+    why["funnel shop not in the competitor list (ads)"] = not_listed
     s.note(f"{len(groups)} products; short list {len(out)} (new to the tab {sum(not r['in_tab'] for r in out)}); dropped: " +
            ", ".join(f"{k} {v}" for k, v in why.most_common()))
 
     L = [f"# Short list {TODAY} (test version, not checked by hand yet)\n",
-         "| # | Product | Competitor | Kind | Ad 1 reach | Ads | Flags | In tab |", "|---|---|---|---|---|---|---|---|"]
+         "| # | Product | Shop (tier) | Kind | Ad 1 reach | Ads | Flags | In tab |", "|---|---|---|---|---|---|---|---|"]
     for n, r in enumerate(out, 1):
         k = r["kind"] + (" " + ", ".join(f"{c['sku']} ({c['status']})" for c in r["clickup"]) if r["clickup"] else "")
-        L.append(f"| {n} | {r['product']} | {r['competitor']} | {k} | {r['ad1']['reach']:,} | {len(r['ads'])} | "
+        L.append(f"| {n} | {r['product']} | {r['competitor']} ({r['shop_tier']}) | {k} | {r['ad1']['reach']:,} | {len(r['ads'])} | "
                  f"{'; '.join(r['flags'])} | {'yes' if r['in_tab'] else ''} |")
     (ROOT / "fast_research" / "shortlist.md").write_text("\n".join(L) + "\n")

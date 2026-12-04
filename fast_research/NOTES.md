@@ -76,3 +76,17 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
 - Next fixes: (1) Adheart finds the pages that advertise for the shops now (the competitor list's page IDs are
   incomplete); (2) UK reach only for pages that run UK ads; (3) show the funnel's own shop; merge one product's
   article names; (4) then judge the top of the short list by hand and compare with the current rows.
+
+### 4 Dec: fix 1 run stopped, fix 3
+- Fix 1's Adheart page search found 5,050 more pages. Step 2 on them was stopped by the owner at 2,610 of 5,050
+  (14:55): these pages run huge numbers of ads (476,429 seen), Meta stayed at 85% and paused 17 times, ~100 pages per 30 min.
+  Many are big pages that are not competitors, reached through the "other stores" chains (gyms, Meta, price sites).
+- Step 3: 71 s, Adheart knows 11,488 of 13,961 ads ≥12k. Step 4 without a filter: 379 on the short list, the top full of non-competitors.
+- **Fix 3 (step 4):** only funnels on shops of the competitor list and not in `not_competitors.txt` (69 of the 73 sheet rows
+  with a link pass); the row's shop is the funnel's own shop; article names on one shop are joined when their ads share a
+  creative group or headline (453 names joined); flag "shop not Funnelish". Result: 430 products, **short list 88** (85 new).
+- Sheet comparison: still 22 of 79 Ad 1s in memory. Of the 57 missing: 33 pages not in the tier A list (rows from tiers B/D),
+  23 pages asked but the ad missing (**17 UK-only**, 3 older, 3 other), 1 unknown to Adheart. The 33 extra pages from
+  fix 1 did not add sheet Ad 1s. → Step 2b (UK) started 15:0x, only for shops in the competitor list.
+- Next: step 2b's result, page filter for Adheart's discovered pages (keep a page only if most of its ads go to listed shops),
+  then judge the top of the short list by hand.
