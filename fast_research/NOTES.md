@@ -57,3 +57,22 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
   thousands of small ads. Change: lighter questions (no per-country breakdown, 1,000 ads per question instead of 200).
   Cost: UK-only reach missing (eu_total_reach leaves the UK out); add it later for the short list only.
 - Also learned: steps 2 and 3 must not run at the same time (both write the memory file).
+
+### 3–4 Dec: first full run on tier A
+- Step 1: 1,744 pages from 180 tier A shops (2 min). Step 2: finished 18:47 on 3 Dec; the last 1,314 pages took
+  **58 min, 466 Meta questions, highest 83%, no pauses** (with the light questions). 248,713 ads seen, 12,425 kept (≥5,000).
+  The cloud computer restarted twice during step 2 (12:28 and later); each time step 2 went on where it stopped.
+  Meta was at 64% after 3 hours without our questions: other users do share the limit. What runs out is
+  "total time" (Meta's answer time), not the number of questions.
+- Step 3: 17 s, Adheart knows 5,457 of 6,109 ads ≥12k. Step 4: 6 s, 772 products, **short list 100** (92 not in the tab).
+  Dropped: no Adheart link 682 ads, no Ad 1 516, under 5 ads 121, all ads used 19, no product name 16. See `shortlist.md`.
+- **Comparison with the 79 rows in "Ad Library Research":** only 22 Ad 1s are in the new memory. The 57 missing:
+  33 pages not in the tier A page list (24 rows come from tier B, 7 from D, 3 not in the list, and some tier A shops'
+  pages are missing from the competitor list), **17 UK-only ads (no UK reach since the light questions)**,
+  3 older than 150 days, 3 other, 1 unknown to Adheart.
+- Problems seen in the short list: products named by the article address (one product under several names, e.g.
+  Myko on programgenetycy.pl), competitor groups too wide ("Other stores" chains join unrelated shops, e.g. it.com
+  with SaaS ads), the competitor shown is the group's first shop, not the funnel's shop.
+- Next fixes: (1) Adheart finds the pages that advertise for the shops now (the competitor list's page IDs are
+  incomplete); (2) UK reach only for pages that run UK ads; (3) show the funnel's own shop; merge one product's
+  article names; (4) then judge the top of the short list by hand and compare with the current rows.
