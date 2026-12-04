@@ -10,7 +10,7 @@ relaunches (our SKU from column F plus our ClickUp funnel version, e.g. CHP561_A
 Q the Ad 1-6 links one per line. Nothing else is touched.
 A row with a problem (no category, relaunch without SKU) is held back and reported; the others are written.
 """
-import json, sys
+import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,7 +41,10 @@ def plan():
         if relaunch and not r["SKU"]:
             bad.append(f"row {r['_row']}: relaunch without SKU in column F")
         sku = ""
-        if relaunch and r["SKU"]:  # owner, 2-3 Dec: SKU with our ClickUp funnel version, e.g. CHP561_ADV2
+        given = re.search(r"_(ADV|LIS|PP)\d*$", r["SKU"].strip(), re.I) if relaunch else None
+        if given:  # the owner already wrote the version in column F (e.g. CHP582_ADV): used as it is
+            sku = r["SKU"].strip().replace(" ", "")
+        elif relaunch and r["SKU"]:  # owner, 2-3 Dec: SKU with our ClickUp funnel version, e.g. CHP561_ADV2
             ver, how, names = match(r["SKU"], r.get("ADV/LIS link", ""), r.get("PP link", ""), name=r.get("Product name", ""))
             if ver:
                 sku = f"{r['SKU'].replace(' ', '')}_{ver}"
