@@ -5,7 +5,7 @@ Out: shops in too_branded.txt or pages showing "Health Routine" (owner, 5 Dec), 
 Writes data/fast/judged.json and fast_research/judged.md.
     python3 fast_research/step6_judge.py
 """
-import json, re
+import json, re, sys
 from common import DATA, ROOT, TODAY
 
 EUR = {"EUR": 1, "GBP": 1.17, "CHF": 1.05, "USD": 0.92, "SEK": 0.088, "DKK": 0.134, "NOK": 0.085, "kr": 0.09}
@@ -27,6 +27,15 @@ def price_eur(f):
     return None, ""
 
 
+sys.path.insert(0, str(ROOT / "competitor_list"))
+from rx import rx
+TAB = rx({"action": "alr_rows"})["rows"]
+# product names already in the tab (first word of "Product name", e.g. "Velodent"), with the rows the owner rejected
+TAB_NAMES = {re.sub(r"[^a-z]", "", (r.get("Product name") or "").split()[0].lower()): r["_row"] for r in TAB if r.get("Product name")}
+SUPP = re.compile(r"kapsel|capsul|capsule|tablett|tablet|pill|gummies|pulver|powder", re.I)
+EROT = re.compile(r"erektion|erection|érection|erectie|erektion|potenz|viagra|vibrat|libido|orgasm", re.I)
+TAN = re.compile(r"bräun|bruin|bronzage|bronz|solbränna|self.?tan|tanning|teint dor", re.I)
+ARTICLE = re.compile(r"written by|geschreven door|geschrieben von|par dr|von dr|av dr|by dr|skrivet av", re.I)
 BRANDED = {l.strip() for l in (ROOT / "fast_research" / "too_branded.txt").read_text().splitlines() if l.strip() and not l.startswith("#")}
 out = []
 for n, r in enumerate(S, 1):
@@ -35,6 +44,14 @@ for n, r in enumerate(S, 1):
     opts = [len(v) for v in f.get("variants", [])]
     why = []
     if r["in_tab"]: why.append("already in the tab")
+    nm = re.sub(r"[^a-z]", "", (name(f).split()[-1] if name(f) else r["product"]).lower())
+    if len(nm) >= 4 and nm in TAB_NAMES and not r["in_tab"]: why.append(f"same product name as tab row {TAB_NAMES[nm]}")
+    txt = (f.get("order_text") or "") + " " + (f.get("adv_text") or "") + " " + r.get("text", "")
+    if TODAY.month in (12, 1, 2) and TAN.search(txt): why.append("tanning product in winter (rule 23)")
+    if EROT.search(txt): r["flags"].append("erection / sex product? (rule 20)")
+    if SUPP.search(f.get("order_text") or ""): r["flags"].append("capsules or tablets? (rule 19)")
+    if f.get("pp_link") == r["funnel"] and not f.get("adv_link") and ARTICLE.search(f.get("order_text") or ""):
+        r["flags"].append("PP link may be the advertorial: find the order page")
     if r["competitor"] in BRANDED or f.get("health_routine"): why.append("too branded: Health Routine (owner, 5 Dec)")
     if not f.get("online"):
         if r["kind"] == "Relaunch": r["flags"].append("competitor funnel offline: only with our own CH funnel (rule 44a)")
