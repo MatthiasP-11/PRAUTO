@@ -114,3 +114,13 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
 - With the owner's OK: all 79 existing rows got "Flow C" (`fill_found_by.py`; read back: no other cell changed).
 - 9 rows written, run E-2026-12-05-1, **sheet rows 81–89** (`step7_write.py`, rows built from `check_1205.md`).
   Row 85 Relivra has no product picture (none on the funnel pages; Adheart previews refuse direct download).
+
+### 5 Dec: owner's feedback on rows 81-89
+- 81, 86, 87 too branded (German health magazines, brand "Health Routine"); 88 not enough potential; 84 skip (owner saw
+  12k for Ad 1; Meta says 67,686, of which 67,164 NL: asked the owner where they saw 12k).
+- Duplicate pictures in 82, 83, 85, 89: step 4 only used Adheart's creative group. New `dedupe_rows.py` uses picture
+  fingerprints (flow C's `creatives.py`, rule 13). Fixed: row 83 (3 duplicates replaced by other HemRelief ads), row 89
+  (ad 5 removed: same video cover as ad 1, owner's call; 5 ads left). Rows 82 (3 different ads) and 85 (4) can't reach
+  5 different ads: to be deleted (owner's OK; the receiver won't delete rows with Feedback).
+- Row 85: the PP link was the advertorial (/sp page); the funnel checker didn't click through.
+- To build in: picture fingerprints in step 4 (before the short list); health-magazine shops as too branded (owner to OK).
