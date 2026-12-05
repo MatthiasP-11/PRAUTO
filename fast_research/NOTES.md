@@ -98,3 +98,12 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
 - 4 of the 17 UK-only sheet Ad 1s found (26 of 79 in total). Short list rebuilt 23:15: **92 rows** (86 new), 6 with a UK-raised Ad 1.
 - Lesson: UK reach with the breakdown is too heavy for whole pages. Next version: ask only the short list's ads (or the
   ≥12k ads Adheart shows in GB) by ad ID, and let step 2b remember which pages are done, so a restart goes on.
+
+### 5 Dec: hand check of the short list
+- Bug found: Meta's taken-down ads all carry the same text ("…not following our Advertising Standards"), so joining
+  article names by headline merged different products on one shop. Fixed (that text is ignored). Short list: 111.
+- Step 5 (`step5_funnels.py`, uses flow C's funnel checker): 111 funnels in 6 min; 95 online, 92 Funnelish, 91 order pages.
+- Step 6 (`step6_judge.py`): hard checks → 73 left; read by Claude → **9 good rows** (`check_1205.md`).
+- Lessons: (1) the German health magazines' big ads are mostly capsule sets (supplement cap); (2) many "new" products
+  are products already in the tab under another name or shop (veneers, mullein pen): step 4 should compare product
+  names from the order page, not only the link; (3) sex toys / erection aids and season can be checked from page text.

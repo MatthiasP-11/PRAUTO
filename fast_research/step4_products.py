@@ -141,7 +141,7 @@ with Step("step 4 products and cheap checks") as s:
     for a in sorted(ads, key=lambda a: -a["reach"]):
         k = (a["shop"], a["prod"]); fnd(k)
         for key, store in ((a.get("collation"), seen_c), ((a.get("title") or "").strip().lower(), seen_t)):
-            if not key or (store is seen_t and len(key) < 12): continue
+            if not key or (store is seen_t and (len(key) < 12 or "advertising standards" in key)): continue   # Meta's taken-down text
             key = (a["shop"], key)
             if key in store: up[fnd(k)] = fnd(store[key])  # first (biggest) name stays root
             else: store[key] = k
