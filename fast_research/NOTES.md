@@ -124,3 +124,6 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
   5 different ads: to be deleted (owner's OK; the receiver won't delete rows with Feedback).
 - Row 85: the PP link was the advertorial (/sp page); the funnel checker didn't click through.
 - To build in: picture fingerprints in step 4 (before the short list); health-magazine shops as too branded (owner to OK).
+- Owner 5 Dec: rule added: "Health Routine" health-magazine shops are too branded (`too_branded.txt`; step 5 also
+  looks for the brand in the page code; step 6 puts them out: 18 short-list rows). Rows 82 and 85: owner said delete;
+  the receiver keeps rows with Feedback, so the owner deletes them by hand.

@@ -1,0 +1,7 @@
+# Flow E rule (owner, 5 Dec): German health-magazine shops that sell under the brand "Health Routine" are too branded
+# (rule 21a). These shops are out, and so is any funnel whose page shows "Health Routine" (step 5 checks the page code).
+marien-apotheken.de
+mein-vitalmagazin.de
+gesundheits-redaktion.de
+gesundheits-horizont.de
+blutzucker-helden.de

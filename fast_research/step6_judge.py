@@ -1,6 +1,6 @@
 """Step 6: hard checks on the short list after the funnel pages were opened (step 5), then a table for Claude's
 judgement (rules that need reading: supplements 19, sex toys and erection aids 20, season 23, too branded 21a).
-Out: funnel not online (unless Relaunch: rule 44a, our own funnel), Ad 1 funnel not Funnelish, quiz (rule 18),
+Out: shops in too_branded.txt or pages showing "Health Routine" (owner, 5 Dec), funnel not online (unless Relaunch: rule 44a, our own funnel), Ad 1 funnel not Funnelish, quiz (rule 18),
 1-piece price over EUR 65 (rule 16), more than 2 variant options (rule 17), already in "Ad Library Research".
 Writes data/fast/judged.json and fast_research/judged.md.
     python3 fast_research/step6_judge.py
@@ -27,6 +27,7 @@ def price_eur(f):
     return None, ""
 
 
+BRANDED = {l.strip() for l in (ROOT / "fast_research" / "too_branded.txt").read_text().splitlines() if l.strip() and not l.startswith("#")}
 out = []
 for n, r in enumerate(S, 1):
     f = F.get(r["funnel"].split("#")[0], {})
@@ -34,6 +35,7 @@ for n, r in enumerate(S, 1):
     opts = [len(v) for v in f.get("variants", [])]
     why = []
     if r["in_tab"]: why.append("already in the tab")
+    if r["competitor"] in BRANDED or f.get("health_routine"): why.append("too branded: Health Routine (owner, 5 Dec)")
     if not f.get("online"):
         if r["kind"] == "Relaunch": r["flags"].append("competitor funnel offline: only with our own CH funnel (rule 44a)")
         else: why.append("funnel not online")
