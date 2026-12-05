@@ -1,5 +1,5 @@
 /**
- * Competitor spreadsheet receiver (version 10). Bound to the "Funnelish Competitors" spreadsheet.
+ * Competitor spreadsheet receiver (version 11). Bound to the "Funnelish Competitors" spreadsheet.
  * Flow B writes the "Funnelish Competitors" tab; flow C (Ad Library Research) writes only its own two tabs,
  * "Ad Library Research" (results) and "Activity log", and only reads the competitor list.
  * Every request is JSON with the shared secret: { "secret": "<AUTO_PR_SECRET>", "action": "...", ... }
@@ -57,7 +57,7 @@
  *
  * After changing the code: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 10;
+var VERSION = 11;
 var COMP_TAB = 'Funnelish Competitors';
 var COMP_HEADER = ['Shop domain', 'Active / not active', 'Other stores (same competitor)', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
                    'Facebook page names', 'Top product names', 'Markets / languages', 'Main niches', 'Found in',
@@ -84,7 +84,8 @@ var ALR_HEADER = (function () {
     h.push('Ad ' + i + ': reach');
   }
   // version 8 (owner, 27 Nov): column AK, ticked when the row was moved to the quotation sheet
-  return h.concat(['Moved to quotation sheet', 'Why it passed', 'Match note', 'Run ID', 'Row key']);
+  // version 11 (owner, 5 Dec): last column "Found by" says which flow found the row (Flow C or Flow E: Faster Research)
+  return h.concat(['Moved to quotation sheet', 'Why it passed', 'Match note', 'Run ID', 'Row key', 'Found by']);
 })();
 var ALR_DROPDOWNS = {
   'Kind': ['Relaunch', 'New funnel'],   // owner's rules 32-34: proven relaunch, else new funnel
@@ -92,7 +93,8 @@ var ALR_DROPDOWNS = {
   'Category': ['Health', 'Beauty', 'Home', 'Pets', 'Gadgets', 'Outdoor', 'Fashion', 'Jewelry', 'Kids', 'Hobby', 'Other'],
   'Proven competitor': ['Yes', 'No'],
   'Tier': ['A', 'B', 'C', 'D'],
-  'Original country': COUNTRIES
+  'Original country': COUNTRIES,
+  'Found by': ['Flow C', 'Flow E: Faster Research']
 };
 var LOG_HEADER = ['Run ID', 'Date', 'Shop domain', 'Facebook page ID', 'Tier', 'Ads pulled', 'Ad 1 candidates',
                   'Rows written', 'Result note', 'Next check due'];
@@ -339,6 +341,14 @@ function alrSetup_(ss) {
       old.insertColumnAfter(c); old.getRange(1, c + 1).setValue('Ad 1: started on'); old.setColumnWidth(c + 1, 90); added = true;
     }
   }
+  // version 11: add "Found by" as the last column of a tab that has all the other columns (nothing else moves)
+  var foundAdded = false;
+  if (old && old.getLastRow() > 0 && !headerOk_(old, ALR_HEADER) && headerOk_(old, ALR_HEADER.slice(0, -1))) {
+    var fc = ALR_HEADER.length;
+    if (old.getMaxColumns() < fc) old.insertColumnsAfter(old.getMaxColumns(), fc - old.getMaxColumns());
+    old.getRange(1, fc - 1).copyTo(old.getRange(1, fc), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+    old.getRange(1, fc).setValue('Found by'); old.setColumnWidth(fc, 150); foundAdded = true;
+  }
   var a = newTab_(ss, ALR_TAB, ALR_HEADER, comp), sh = a.sh, n = sh.getMaxRows() - 1;
   var body = function (name) { return sh.getRange(2, alrCol_(name), n, 1); };
   // Approved: tick boxes are added per row on append; the cell turns green when ticked
@@ -369,7 +379,7 @@ function alrSetup_(ss) {
   lg.getRange(2, 2, lg.getMaxRows() - 1, 1).setNumberFormat('yyyy-mm-dd');
   lg.getRange(2, 10, lg.getMaxRows() - 1, 1).setNumberFormat('yyyy-mm-dd');
   lg.getRange(2, 4, lg.getMaxRows() - 1, 1).setNumberFormat('@');   // page IDs stay text, not rounded numbers
-  return { ok: true, version: VERSION, results_tab_new: a.fresh, log_tab_new: g.fresh, started_on_added: added,
+  return { ok: true, version: VERSION, results_tab_new: a.fresh, log_tab_new: g.fresh, started_on_added: added, found_by_added: foundAdded,
            results_url: ss.getUrl() + '#gid=' + sh.getSheetId(), log_url: ss.getUrl() + '#gid=' + lg.getSheetId() };
 }
 
