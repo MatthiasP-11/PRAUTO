@@ -107,3 +107,10 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
 - Lessons: (1) the German health magazines' big ads are mostly capsule sets (supplement cap); (2) many "new" products
   are products already in the tab under another name or shop (veneers, mullein pen): step 4 should compare product
   names from the order page, not only the link; (3) sex toys / erection aids and season can be checked from page text.
+
+### 5 Dec: flow named, rows written
+- Owner named it **Flow E: Faster Research**. Owner chose a last column "Found by" in "Ad Library Research" instead of a
+  new tab; `comp_receiver.gs` version 11 published by the owner 5 Dec (new column, drop-down Flow C / Flow E).
+- With the owner's OK: all 79 existing rows got "Flow C" (`fill_found_by.py`; read back: no other cell changed).
+- 9 rows written, run E-2026-12-05-1, **sheet rows 81–89** (`step7_write.py`, rows built from `check_1205.md`).
+  Row 85 Relivra has no product picture (none on the funnel pages; Adheart previews refuse direct download).
