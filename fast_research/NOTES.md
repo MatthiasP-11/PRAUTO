@@ -127,3 +127,8 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
 - Owner 5 Dec: rule added: "Health Routine" health-magazine shops are too branded (`too_branded.txt`; step 5 also
   looks for the brand in the page code; step 6 puts them out: 18 short-list rows). Rows 82 and 85: owner said delete;
   the receiver keeps rows with Feedback, so the owner deletes them by hand.
+
+## Run E-2026-12-05-2 (5 Dec, owner asked for 6 more rows)
+- Tiers A+B: 1,304 tier B pages in 22 min (596 Meta questions). Short list 223, after picture check 197, funnels online 164, to judge 99.
+- Written: rows 88-91 (SynKlar, DiabeFit, Nervpulsa, Negléra CHP422). QuitRitual (altheavive.com) dropped at the end: its ads repeat. DiabeFit: one ad removed (same picture in German and French).
+- Only 4 of 6 found. Main reasons for the rest: capsules, erection products, same product as rows already in the tab, own brand shops, order page not available, price over €65, relaunch not run in CH.
