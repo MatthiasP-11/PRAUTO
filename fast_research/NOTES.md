@@ -132,3 +132,10 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
 - Tiers A+B: 1,304 tier B pages in 22 min (596 Meta questions). Short list 223, after picture check 197, funnels online 164, to judge 99.
 - Written: rows 88-91 (SynKlar, DiabeFit, Nervpulsa, Negléra CHP422). QuitRitual (altheavive.com) dropped at the end: its ads repeat. DiabeFit: one ad removed (same picture in German and French).
 - Only 4 of 6 found. Main reasons for the rest: capsules, erection products, same product as rows already in the tab, own brand shops, order page not available, price over €65, relaunch not run in CH.
+
+## Owner feedback 7 Dec on rows 81-91
+- Approved: 82 HemRelief (owner deleted ad 6), 87 Respirae, 90 Nervpulsa, 91 Negléra.
+- Too branded: 81, 84, 85 (all Health Routine shops, written before that rule; the rule now keeps them out).
+- Not enough potential: 83 Repelix, 86 Affinera.
+- 88 SynKlar: ads 3-6 too weak (255-573 reach a day over 60-90 days). Approved rows 90/91 have ads of about 470-3,100 a day.
+- 89 DiabeFit: the owner rejected this product before (row 9 DiabeCheck: "can't run this specific product"). Lesson: step 6 must also check rows the owner rejected by feedback, not only the same name.
