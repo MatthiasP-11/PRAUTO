@@ -32,6 +32,13 @@ from rx import rx
 TAB = rx({"action": "alr_rows"})["rows"]
 # product names already in the tab (first word of "Product name", e.g. "Velodent"), with the rows the owner rejected
 TAB_NAMES = {re.sub(r"[^a-z]", "", (r.get("Product name") or "").split()[0].lower()): r["_row"] for r in TAB if r.get("Product name")}
+# 9 Dec: products the owner rejected before (Feedback, not approved). Words of 5+ letters of their "Product name"
+# (e.g. "DiabeCheck (needle-free glucose meter)"); a candidate sharing 2 words, or the first 5 letters of the name,
+# is marked for Claude to compare (row 89 DiabeFit was row 9 DiabeCheck again).
+STOP = {"cream", "serum", "spray", "drops", "device", "against", "relief", "natural", "therapy", "health", "products"}
+def words(t): return {w for w in re.findall(r"[a-zäöüé]{5,}", (t or "").lower()) if w not in STOP}
+REJECTED = [(r["_row"], r.get("Product name") or "", words(r.get("Product name"))) for r in TAB
+            if r.get("Product name") and r.get("Approved") not in (True, "TRUE", "true") and str(r.get("Feedback") or "").strip()]
 SUPP = re.compile(r"kapsel|capsul|capsule|tablett|tablet|pill|gummies|pulver|powder", re.I)
 EROT = re.compile(r"erektion|erection|érection|erectie|erektion|potenz|viagra|vibrat|libido|orgasm", re.I)
 TAN = re.compile(r"bräun|bruin|bronzage|bronz|solbränna|self.?tan|tanning|teint dor", re.I)
@@ -46,6 +53,11 @@ for n, r in enumerate(S, 1):
     if r["in_tab"]: why.append("already in the tab")
     nm = re.sub(r"[^a-z]", "", (name(f).split()[-1] if name(f) else r["product"]).lower())
     if len(nm) >= 4 and nm in TAB_NAMES and not r["in_tab"]: why.append(f"same product name as tab row {TAB_NAMES[nm]}")
+    cand = words(" ".join([name(f), r["product"], r.get("text", ""), (f.get("order_text") or "")[:300]]))
+    stem = re.sub(r"[^a-z]", "", (name(f) or r["product"]).lower())[:5]
+    for row, pn, w in REJECTED:
+        if len(w & cand) >= 2 or (len(stem) == 5 and re.sub(r"[^a-z]", "", pn.lower())[:5] == stem):
+            r["flags"].append(f"like rejected row {row} ({pn[:40]}): compare"); break
     txt = (f.get("order_text") or "") + " " + (f.get("adv_text") or "") + " " + r.get("text", "")
     if TODAY.month in (12, 1, 2) and TAN.search(txt): why.append("tanning product in winter (rule 23)")
     if EROT.search(txt): r["flags"].append("erection / sex product? (rule 20)")

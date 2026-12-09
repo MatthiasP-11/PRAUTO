@@ -10,6 +10,15 @@ from urllib.parse import urlparse, unquote
 from common import DATA, ROOT, Step, load_memory
 sys.path[:0] = [str(ROOT / "ad_library_research")]
 import creatives as C
+import datetime as dt
+from common import TODAY
+
+OWN_PER_DAY = 470          # 9 Dec (owner): ads 2-6 at least 470 reach a day, like step 4
+
+
+def per_day(x):
+    end = dt.date.fromisoformat(x["stop"]) if x["stop"] else TODAY
+    return x["reach"] / max(1, (min(end, TODAY) - dt.date.fromisoformat(x["start"])).days + 1)
 
 LOC = {"uk", "de", "fr", "nl", "se", "dk", "fi", "be", "at", "ch", "ie", "en", "no", "it", "es", "pl", "nlbe", "ww"}
 
@@ -28,10 +37,14 @@ with Step("step 4b pictures") as s:
     S = json.loads((DATA / "shortlist.json").read_text())
     used = set(json.loads((DATA / "used_ads_raw.json").read_text())["fb"])
     for c in json.loads((ROOT / "data" / "catalogue.json").read_text()): used |= set(c.get("used_fb_ids") or [])
+    sys.path.insert(0, str(ROOT / "competitor_list"))
+    from rx import rx
+    for row in rx({"action": "alr_rows"}).get("rows", []):     # ads already in "Ad Library Research" rows
+        for v in row.values(): used |= set(re.findall(r"(?:id=|/s_)(\d{8,})", str(v)))
     # by shop, for speed
     byshop = {}
     for i, x in mem.items():
-        if x["reach"] >= 12000 and x.get("link") and i not in used:
+        if x["reach"] >= 12000 and x.get("link") and i not in used and per_day(x) >= OWN_PER_DAY:
             byshop.setdefault(host(x["link"]), []).append(i)
     out, dropped, fixed = [], 0, 0
     for r in S:

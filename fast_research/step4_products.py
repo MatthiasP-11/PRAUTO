@@ -4,7 +4,7 @@ Cheap checks, in this order (each product gets the first reason it fails; counts
   1. no landing link from Adheart            -> "no link"
   2. used ads (three research tabs, ClickUp, "Ad Library Research") are taken out ad by ad
   3. Ad 1 (rules 1-6): not used, ran in the last 30 days (else 60, else 90), >= 8 days, >= 20,000 reach, >= 1,000 a day
-  4. ads 2-6 (rule 9, 28 Nov): the same competitor's other ads for the product, >= 12,000; fillers from other
+  4. ads 2-6 (rule 9, 28 Nov): the same competitor's other ads for the product, >= 12,000 and >= 470 a day (9 Dec); fillers from other
      competitors with the same product name >= 18,000 and >= 800 a day; one per picture (rule 13; videos with the
      same creative group are kept but marked, the owner checks videos); videos not in German longer than 150 s out
      (rule 42). Under 5 ads -> "under 5 ads"
@@ -27,6 +27,8 @@ FLAGS = {"supplement? (rule 19)": SUPP,
          "sex toy / erection aid? (rule 20)": r"(vibrat\w*|dildo|penis\w*pump|erektion\w*hilfe|cock ring)",
          "nail fungus patch? (owner 2 Dec)": r"(nagelpilz\w*\s*pflaster|fungus patch)"}
 
+
+OWN_PER_DAY = 470
 
 LOC = {"fr", "de", "dk", "fi", "ie", "nl", "se", "uk", "at", "ch", "be", "en", "no", "it", "es", "gb", "eu", "us", "pl",
        "ger", "eng", "deu", "fra", "nld", "int"}
@@ -172,7 +174,10 @@ with Step("step 4 products and cheap checks") as s:
             de = "de" in [l.lower() for l in x.get("lang") or []]
             return not ("VIDEO" in x.get("media", []) and not de and x.get("video_s", 0) > 150)
         picks, groups_seen, notes = [ad1], {ad1.get("collation")}, []
-        own = sorted((x for x in fresh if x is not ad1 and x["reach"] >= 12000 and ok_video(x)), key=lambda x: -x["reach"])
+        # 9 Dec (owner): ads 2-6 also need at least OWN_PER_DAY reach a day (row 88 SynKlar's ads at 255-573 a day
+        # were too weak; approved rows had about 470-3,100 a day)
+        own = sorted((x for x in fresh if x is not ad1 and x["reach"] >= 12000 and x["per_day"] >= OWN_PER_DAY and ok_video(x)),
+                     key=lambda x: -x["reach"])
         fill = sorted((x for x in byname[prod] if x["comp"] != comp and not x["used"] and x["reach"] >= 18000
                        and x["per_day"] >= 800 and ok_video(x)), key=lambda x: -x["reach"])
         for x in own + fill:

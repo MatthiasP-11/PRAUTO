@@ -32,6 +32,23 @@ countries = json.dumps(m.COUNTRIES.split(","))
 FIELDS = "id,page_id,page_name,ad_delivery_start_time,ad_delivery_stop_time,eu_total_reach,ad_creative_link_captions,ad_creative_bodies,ad_creative_link_titles,languages"
 
 
+class Refused(Exception):
+    pass
+
+
+def ask_each(ids, status, since):
+    """Ask a group; when Meta refuses it, ask its pages one by one and skip (and note) a page that still fails."""
+    try:
+        return ask(ids, status, since)
+    except Refused:
+        if len(ids) == 1:
+            refused.append(ids[0]); print("  Meta refuses page", ids[0], flush=True); return 0
+        return sum(ask_each([p], status, since) for p in ids)
+
+
+refused = []
+
+
 def ask(ids, status, since):
     params = {"search_page_ids": json.dumps(ids), "ad_reached_countries": countries, "ad_active_status": status,
               "ad_delivery_date_min": since, "fields": FIELDS, "limit": 1000}
@@ -40,9 +57,10 @@ def ask(ids, status, since):
         while True:
             try:
                 d = m.call(params); break
-            except m.TooMuchData:
-                if params["limit"] <= 10: return n
-                params["limit"] //= 2
+            except (m.TooMuchData, SystemExit) as e:   # 9 Dec: some page groups get Meta error 500 every time
+                if isinstance(e, SystemExit) and "error 500" not in str(e): raise
+                if params["limit"] <= 25: raise Refused(str(e)[:80])
+                params["limit"] //= 4
         for a in d.get("data", []):
             n += 1
             r = a.get("eu_total_reach") or 0
@@ -67,13 +85,14 @@ with Step(f"step 2 reach ({len(todo)} pages)") as s:
         old = [p for p in ids if p in mem["pages"]]
         new = [p for p in ids if p not in mem["pages"]]
         if new:
-            total += ask(new, "ALL", since0)
+            total += ask_each(new, "ALL", since0)
         if old:
             last = min(mem["pages"][p]["asked"] for p in old)
-            total += ask(old, "ACTIVE", since0)
-            total += ask(old, "INACTIVE", max(since0, (dt.date.fromisoformat(last) - dt.timedelta(days=7)).isoformat()))
+            total += ask_each(old, "ACTIVE", since0)
+            total += ask_each(old, "INACTIVE", max(since0, (dt.date.fromisoformat(last) - dt.timedelta(days=7)).isoformat()))
         for p in ids: mem["pages"][p] = {"asked": TODAY.isoformat()}
         save_memory(mem)
         if i % 100 == 0:
             print(f"  {i + len(ids)}/{len(todo)} pages, {total} ads seen, {len(mem['ads'])} kept, usage max {m.stats['max_usage_pct']}%", flush=True)
+    if refused: s.note(f"Meta refused {len(refused)} pages: {', '.join(refused[:10])}")
     s.note(f"{total} ads seen, {len(mem['ads'])} ads >= {KEEP} reach in memory")
