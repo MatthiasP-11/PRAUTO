@@ -10,7 +10,7 @@ in ad_library_research/not_competitors.txt. Ads without a link don't count eithe
   drop   otherwise
 The answer is remembered in data/fast/page_filter.json (and the memory copy in fast_research/memory/) for
 RECHECK days, so the next run only asks Adheart about new pages. step2_reach.py skips the dropped pages.
-    python3 fast_research/page_filter.py [--share 0.5] [--recheck-shop DOMAIN]
+    python3 fast_research/page_filter.py [--share 0.5] [--recheck-shop DOMAIN[,DOMAIN...]]
 """
 import concurrent.futures as cf, datetime as dt, gzip, json, sys
 from urllib.parse import urlparse
@@ -64,8 +64,8 @@ if __name__ == "__main__":
     old = (TODAY - dt.timedelta(days=RECHECK)).isoformat()
     todo = [p for p in P["pages"] if pf.get(p, {}).get("checked", "") < old]
     if "--recheck-shop" in sys.argv:              # ask again pages that counted this shop (e.g. after it left the list)
-        d = sys.argv[sys.argv.index("--recheck-shop") + 1]
-        todo += [p for p in P["pages"] if p in pf and d in pf[p].get("shops", []) and p not in todo]
+        ds = set(sys.argv[sys.argv.index("--recheck-shop") + 1].split(","))   # one domain or several, comma-separated
+        todo += [p for p in P["pages"] if p in pf and ds & set(pf[p].get("shops", [])) and p not in todo]
     with Step(f"page filter ({len(todo)} pages to ask Adheart, {len(P['pages'])} in all)") as s:
         with cf.ThreadPoolExecutor(6) as ex:
             for n, (p, ads, more) in enumerate(ex.map(page_ads, todo), 1):

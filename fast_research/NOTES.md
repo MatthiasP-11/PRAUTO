@@ -181,3 +181,12 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
   (weed killers, out from November) or prices over €65.
 - To do: trysoviren.com-type shops (many pages, thousands of ads) should be left out of the Meta step; the C/D page filter keeps
   pages with no Adheart ads, which makes the C/D step big.
+
+## 9 Dec: 80 shops with huge ad volumes removed (owner's OK)
+
+Groups 1 and 2 of `competitor_list/heavy_shops_proposal_2026-12-09.md` (52 big stores, brands, link sites, dating and
+ticket sites; 28 general gadget shops such as trysoviren.com) were deleted from "Funnelish Competitors" (2,315 → 2,235
+rows, copies in `competitor_list/removed_2026-12-09.jsonl`), added to `not_listed.jsonl` and
+`ad_library_research/not_competitors.txt`. Group 3 (27 shops) stays. The page filter rechecked the 1,100 pages that
+counted these shops: 790 were kept before, 23 now (of the pages with 100+ ads: 429 before, 17 now). In all the filter
+now keeps 10,473 of 21,935 pages (was 11,240). `--recheck-shop` takes several domains, comma-separated.
