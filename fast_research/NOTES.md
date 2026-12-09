@@ -156,3 +156,10 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
 - 5-day cut: 0 of the 57 useful ads on kept pages ran under 5 days (Meta's dates). A page-level cut (skip pages whose
   newest ads are all under 5 days) would drop pages with good ads (newest ads are always young): not used.
 - Ask the owner: add kickstarter.com to `ad_library_research/not_competitors.txt`.
+
+### 9 Dec: kickstarter.com removed (owner: "fully removed, it's irrelevant")
+- Row 1128 kickstarter.com deleted from "Funnelish Competitors" (no owner notes; copy in `competitor_list/removed_2026-12-09.jsonl`;
+  read back: 2,315 shops, no kickstarter row). Added to `competitor_list/not_listed.jsonl` and `ad_library_research/not_competitors.txt`.
+- Page filter: `--recheck-shop kickstarter.com` asked Adheart again for the 242 pages that counted it (96 s): **kept 3,391 of 12,896**
+  (was 3,583); 0 Kickstarter pages kept.
+- Still mentioned: row 845 gesundimaltermagazin.de lists kickstarter.com under "Other stores" (asked the owner before changing it).

@@ -23,3 +23,4 @@
 - 2026-12-05 17:11 | step 5 funnel pages (197) | 911 s | Meta questions 0, highest usage 0%, paused 0 s | online 164, Funnelish 161, order page 159, quiz 5, bot check 0
 - 2026-12-08 16:35 | step 1 pages (tiers AB) | 1263 s | Meta questions 0, highest usage 0%, paused 0 s | Adheart: 925 shops and other stores, 212332 ads looked at, 9846 pages not in the competitor list; 12896 pages (3050 from the competitor list) from 371 shops
 - 2026-12-08 17:44 | page filter (12896 pages to ask Adheart, 12896 in all) | 4114 s | Meta questions 0, highest usage 0%, paused 0 s | kept 3583 of 12896 pages (share 50%); from the competitor list kept 1681 of 1744; found by Adheart kept 1902 of 11152
+- 2026-12-09 09:03 | page filter (242 pages to ask Adheart, 12896 in all) | 96 s | Meta questions 0, highest usage 0%, paused 0 s | kept 3391 of 12896 pages (share 50%); only on the competitor list kept 1681 of 1744; found by Adheart (some also on the list) kept 1710 of 11152
