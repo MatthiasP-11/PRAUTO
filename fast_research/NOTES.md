@@ -190,3 +190,15 @@ rows, copies in `competitor_list/removed_2026-12-09.jsonl`), added to `not_liste
 `ad_library_research/not_competitors.txt`. Group 3 (27 shops) stays. The page filter rechecked the 1,100 pages that
 counted these shops: 790 were kept before, 23 now (of the pages with 100+ ads: 429 before, 17 now). In all the filter
 now keeps 10,473 of 21,935 pages (was 11,240). `--recheck-shop` takes several domains, comma-separated.
+
+## Run E-2026-12-09-2 (9 Dec, owner asked for 10 more rows; "fast sources first, Meta only if they don't do the job")
+- Feedback on rows 92-100: 94, 95, 97, 98 approved; 92 too expensive (€59.99), 93 summer product, 96/99 self-adjusting
+  glasses skipped (with row 88: 3 times), 100 already tested with the same ads.
+- Start 18:05. Meta was at 85% from the first question: stopped. GetHookd (Funnelish shops, our countries, >= 12k reach):
+  1,626 ads, 641 new to the memory (`add_gethookd.py`), Adheart knew 555. Steps 4-6 in 2 minutes; 115 to judge.
+- **Rows 101-105 written 18:21** (16 min): BackFlex/Orthogürtel CHP842 (918k, 'too aggressive now', competitor offline,
+  our CH funnel loads), SwellCalm CHP749 (kinzeno.com), ThroatCalm CHP359 drops (rubelena.com offline, our funnel loads),
+  NeuroNeck Pro (curalishealth.com, new), WattSaver (vevaro.nl, new). Pictures from our CH funnels for the relaunches.
+- Left out: LashGlam CHP1172 (4 of its ads are already our used ads, rule 34a), LashVive CHP1190 ('ready for launch'),
+  step 4 grouped different products of one shop (orthotal knee/foot bandages, kinzeno roller/hip): fixed by hand.
+- AdTruffle's API needs the Growth plan (refused). Meta step restarted for the last 5 rows (3,451 pages left).
