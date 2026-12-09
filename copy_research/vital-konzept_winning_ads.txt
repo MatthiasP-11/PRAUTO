@@ -1,0 +1,1493 @@
+=== arthrovital | ads 7 | maxdays 30 | IMAGE | de | https://www.vital-konzept.ch/arthrovital/adv
+H: Mein Arzt sagte mir, ich brauche eine Knieoperation. Dann fand ich das hier.
+D: ArthroVital Massagegel lindert Gelenk- und Knieschmerzen mit einer tief wirkenden Naturformel — ohne Tabletten, ohne Rezept. Jetzt entdecken.
+Mehr als zwei Jahre habe ich Schmerzen beim Treppensteigen, beim Aufstehen, beim einfachen Spazierengehen akzeptiert. Ich dachte, das gehört jetzt dazu.
+
+Schmerzmittel halfen — aber nur für ein paar Stunden. Dann war der Schmerz wieder da.
+
+Bis ich ArthroVital entdeckte: ein Massagegel mit natürlichen Inhaltsstoffen wie Arnika und Teufelskralle, das direkt in das Gewebe eindringt — dort, wo andere Cremes nie hinkommen.
+
+Keine Injektionen. Keine Tabletten. Keine Nebenwirkungen.
+
+„Nach wenigen Wochen konnte ich mich wieder frei bewegen — ohne Medikamente." — Elisabeth K., 67
+
+Von Physiotherapeuten empfohlen. 100 % natürlich.
+
+=== balancia | ads 7 | maxdays 113 | VIDEO | de | https://www.vital-konzept.ch/balancia/adv
+H: Was Ihr Zahnarzt nicht erreicht
+D: 60 Tage Geld-zurück-Garantie.
+Zahnbürste 2mm, Zahnseide 3mm, Zahnstocker 4mm – der Boden einer 7mm-Tasche bleibt unerreicht. Nur Ihr Speichelfluss kommt dort hin. Balancia™ setzt genau an diesem Punkt an. Klinisch erforscht, über 12'000 Bewertungen.
+
+=== balancia | ads 4 | maxdays 109 | DCO | en | https://www.vital-konzept.ch/balancia/adv
+H: {{product.name}}
+D: {{product.description}}
+{{product.brand}}
+
+=== balancia | ads 4 | maxdays 109 | IMAGE | de | https://www.vital-konzept.ch/balancia/adv
+H: Zahnstein weg. Ohne Bohren.
+D: Löst Zahnstein, ohne Bohren oder OP.
+Zahnstein lässt sich nicht wegputzen – er muss aufgelöst werden. Balancia™ Tropfen mit Bienengift und Tideglusib lösen harten Zahnstein und stoppen Zahnfleischbluten, ganz ohne Bohren oder OP. Täglich ein paar Tropfen, keine Kratzer, kein Zahnarztstuhl.
+
+=== balancia | ads 2 | maxdays 107 | DPA | de | https://www.vital-konzept.ch/balancia/adv
+H: {{product.name}}
+D: 
+Zahnbürste, Zahnseide, Zahnstocher – keines erreicht den Grund einer 7mm-Tasche. Nur eine Flüssigkeit im Körper schafft das: Ihr Speichel. Balancia™ setzt genau dort an. Klinisch erforscht, über 15'000 Bewertungen.
+
+=== balancia | ads 1 | maxdays 104 | VIDEO | de | https://www.vital-konzept.ch/balancia/adv
+H: Was Zahnbürste und Seide nicht erreichen
+D: Erreicht, was Bürste und Seide nicht schaffen.
+Ihre Zahnbürste erreicht 2mm. Zahnseide 3mm. Doch Zahnfleischtaschen können bis 7mm tief sein – und genau dort sitzt das Problem. Balancia™ Tropfen nutzen den natürlichen Speichelfluss, um dorthin zu gelangen, wo kein Werkzeug hinkommt.
+
+=== balancia | ads 1 | maxdays 100 | DPA | de | https://www.vital-konzept.ch/balancia/adv
+H: {{product.name}}
+D: 
+Zahnfleischrückgang beginnt oft unbemerkt – bis die Zahnhälse freiliegen und jeder kalte Schluck wehtut. Balancia™ setzt direkt am Zahnfleischrand an. Über 15'000 Bewertungen. Jetzt Verfügbarkeit prüfen.
+
+=== balancia | ads 5 | maxdays 98 | VIDEO | de | https://www.vital-konzept.ch/balancia/adv
+H: Wenn Zahnfleisch blutet, liegt der Grund oft tiefer.
+D: Erreicht, was Bürste und Seide nicht schaffen.
+Zahnfleisch, das beim Zähneputzen blutet, ist meist kein Zufall. Es zeigt oft, dass sich unter dem Zahnfleischrand bereits etwas verändert hat – an Stellen, die Bürste und Zahnseide gar nicht erreichen. Balancia™ Tropfen nutzen einen natürlichen Wirkstoffkomplex, der genau dort ansetzt.
+
+=== balancia | ads 15 | maxdays 86 | VIDEO | de | https://www.vital-konzept.ch/balancia/adv
+H: Zahnfleisch blutet trotz Zähneputzen?
+D: Bienengift gegen Zahnfleischentzündungen – ohne Rezept.
+Zahnfleischbluten, empfindliche Zähne, zurückgehendes Zahnfleisch – die meisten hören nur: "besser putzen". Das Problem bleibt trotzdem. Balancia™ setzt mit Bienengift direkt an der Entzündung an, statt nur Symptome zu überdecken. Erste Veränderungen spüren viele bereits nach wenigen Tagen.
+
+=== balancia | ads 11 | maxdays 80 | IMAGE | de | https://www.vital-konzept.ch/balancia/adv
+H: Zahnstein lösen ohne Kratzer
+D: Ohne Kratzer, ohne Bohrer, ohne OP.
+Zahnstein, Zahnfleischbluten, die Angst vor dem nächsten Kratzer beim Zahnarzt – viele schieben den Termin deshalb auf. Balancia™ setzt mit Bienengift direkt an der Ursache an, ganz ohne mechanisches Kratzen.
+
+=== balancia | ads 1 | maxdays 75 | IMAGE | de | https://www.vital-konzept.ch/balancia/adv
+H: Zahnfleisch blutet? Der Grund liegt tiefer.
+D: Erreicht, was Bürste und Seide nicht schaffen.
+Zahnfleisch, das beim Zähneputzen blutet, ist meist kein Zufall. Es zeigt oft, dass sich unter dem Zahnfleischrand bereits etwas verändert hat – an Stellen, die Bürste und Zahnseide gar nicht erreichen. Balancia™ Tropfen nutzen den natürlichen Speichelfluss, um genau dorthin zu gelangen.
+
+=== balancia | ads 6 | maxdays 74 | IMAGE | de | https://www.vital-konzept.ch/balancia/adv
+H: Nur heute reduziert – Balancia®
+D: Gratis Versand in die ganze Schweiz.
+Zahnstein, Zahnfleischbluten, Angst vor dem Bohrer – viele schieben den Zahnarzttermin deshalb auf. Balancia™ mit Bienengift ist aktuell stark nachgefragt, die Aktion läuft nur noch kurze Zeit.
+
+=== balancia | ads 4 | maxdays 71 | IMAGE | de | https://www.vital-konzept.ch/balancia/adv
+H: Zahnstein-Sorgen? Balancia kann helfen.
+D: Ergänzt deine tägliche Zahnpflege.
+Zahnstein und Zahnfleischreizungen sind lästig. Balancia ist eine Mundspülung mit natürlichen Extrakten, die deine tägliche Zahnpflege unterstützt.
+
+=== balancia | ads 1 | maxdays 41 | VIDEO | de | https://www.vital-konzept.ch/balancia/adv
+H: Sieht deine Pflege auch so aus?
+D: Für Zähne und Zahnfleisch.
+Zähne und Zahnfleisch hängen enger zusammen, als viele denken. Balancia unterstützt mit natürlichen Extrakten beides – einfach ein paar Tropfen täglich.
+
+=== balanciafr | ads 13 | maxdays 110 | IMAGE | fr | https://www.vital-konzept.ch/balanciafr/adv
+H: Renforcez vos gencives – sans substances chimiques agressives
+D: Soin naturel des gencives au venin d’abeille. Premiers effets souvent visibles dès 7 jours.
+Saignements des gencives au brossage ? Se brosser davantage n’a rien changé ? Balancia™ agit directement sur l’inflammation grâce au venin d’abeille – sans substances chimiques agressives. De nombreuses personnes remarquent les premiers changements en seulement 7 jours.
+
+=== balanciafr | ads 14 | maxdays 104 | VIDEO | fr | https://www.vital-konzept.ch/balanciafr/adv
+H: Ce que brosse et fil dentaire n'atteignent pas
+D: Atteint ce que brosse et fil dentaire ne peuvent pas.
+Votre brosse à dents atteint 2mm. Le fil dentaire, 3mm. Pourtant les poches parodontales peuvent atteindre 7mm de profondeur — et c'est exactement là que se situe le problème. Les gouttes Balancia™ utilisent le flux salivaire naturel pour atteindre ce qu'aucun outil ne peut atteindre.
+
+=== balanciafr | ads 1 | maxdays 101 | VIDEO | fr | https://www.vital-konzept.ch/balanciafr/adv
+H: 7mm de profondeur — seule la salive y arrive
+D: Atteint ce que brosse et fil dentaire ne peuvent pas.
+Des gencives rouges et qui saignent proviennent souvent d'une zone profonde, sous la ligne gingivale — là où aucune brosse n'accède. Les gouttes Balancia™ agissent via le flux salivaire jusqu'au fond de la poche.
+
+=== balanciafr | ads 6 | maxdays 98 | IMAGE | fr | https://www.vital-konzept.ch/balanciafr/adv
+H: Vos gencives saignent ? Voici pourquoi.
+D: Atteint ce que la brosse ne peut pas.
+12'847 avis, 4,9 étoiles sur Trustpilot. Les gouttes Balancia™ ont été conçues pour agir précisément là où la brosse à dents et le fil dentaire n'arrivent pas. Garantie satisfait ou remboursé 60 jours.
+
+=== balanciafr | ads 12 | maxdays 95 | VIDEO | fr | https://www.vital-konzept.ch/balanciafr/adv
+H: Gencives qui saignent ? La cause est souvent plus profonde.
+D: Atteint ce que la brosse et le fil dentaire ne peuvent pas faire.
+Des gencives qui saignent en se brossant les dents ne sont généralement pas un hasard. Cela indique souvent qu'un changement s'est déjà produit sous la ligne de la gencive – à des endroits que la brosse et le fil dentaire n'atteignent pas. Les gouttes Balancia™ utilisent un complexe d'actifs naturels qui agit précisément à cet endroit.
+
+=== balanciafr | ads 5 | maxdays 89 | VIDEO | de | https://www.vital-konzept.ch/balanciafr/adv
+H: Wenn Zahnfleisch blutet, liegt der Grund oft tiefer.
+D: Erreicht, was Bürste und Seide nicht schaffen.
+Zahnfleisch, das beim Zähneputzen blutet, ist meist kein Zufall. Es zeigt oft, dass sich unter dem Zahnfleischrand bereits etwas verändert hat – an Stellen, die Bürste und Zahnseide gar nicht erreichen.
+
+=== balanciafr | ads 3 | maxdays 89 | DCO | de | https://www.vital-konzept.ch/balanciafr/adv
+H: Wenn Zahnfleisch blutet, liegt der Grund oft tiefer.
+D: Erreicht, was Bürste und Seide nicht schaffen.
+Viele Nutzer bemerken nach einigen Wochen regelmässiger Anwendung weniger Rötung, frischeren Atem und ein insgesamt gepflegteres Zahnfleisch.
+
+=== balanciafr | ads 11 | maxdays 86 | VIDEO | fr | https://www.vital-konzept.ch/balanciafr/adv
+H: Les gencives saignent malgré un brossage rigoureux ?
+D: Du venin d'abeille contre l'inflammation des gencives – sans ordonnance.
+Saignement des gencives, dents sensibles, gencives qui se rétractent – la plupart des gens n'entendent qu'une chose : « brossez-vous mieux ». Le problème persiste pourtant. Balancia™ agit directement sur l'inflammation grâce au venin d'abeille, au lieu de simplement masquer les symptômes. Beaucoup ressentent déjà un changement après quelques jours.
+
+=== balanciafr | ads 2 | maxdays 83 | VIDEO | fr | https://www.vital-konzept.ch/balanciafr/adv
+H: « Brossez-vous mieux » n'a jamais fonctionné.
+D: Du venin d'abeille contre l'inflammation des gencives – sans ordonnance.
+Vous vous brossez soigneusement les dents et pourtant vos gencives saignent. C'est parce que la brosse à dents ne combat pas l'inflammation elle-même. Balancia™ utilise le venin d'abeille – un actif naturel peu connu – pour agir précisément là où le problème prend naissance.
+
+=== balanciafr | ads 7 | maxdays 77 | IMAGE | fr | https://www.vital-konzept.ch/balanciafr/adv
+H: Tartre éliminé sans détartrage
+D: Agit dès les premiers jours
+Gencives qui saignent, dents sensibles — vous vous brossez bien pourtant rien ne change. C'est parce que la brosse ne combat pas l'inflammation elle-même. Balancia™ agit avec le venin d'abeille, directement sur la cause.
+
+=== balanciafr | ads 6 | maxdays 71 | IMAGE | fr | https://www.vital-konzept.ch/balanciafr/adv
+H: Réduit aujourd'hui seulement – Balancia®
+D: Livraison gratuite dans toute la Suisse.
+Tartre, saignement des gencives, peur de la fraise du dentiste – beaucoup repoussent leur rendez-vous pour cette raison. Balancia™ au venin d'abeille est actuellement très demandé, l'offre ne dure plus que quelques jours.
+
+=== balanciafr | ads 5 | maxdays 67 | IMAGE | fr | https://www.vital-konzept.ch/balanciafr/adv
+H: Des soucis de tartre ? Balancia peut aider.
+D: Complète votre hygiène bucco-dentaire quotidienne.
+Le tartre et les irritations des gencives sont désagréables. Balancia est un bain de bouche aux extraits naturels qui accompagne votre hygiène bucco-dentaire quotidienne.
+
+=== balanciafr | ads 5 | maxdays 64 | IMAGE | fr | https://www.vital-konzept.ch/balanciafr/adv
+H: Pour les dents et les gencives.
+D: Pour les dents et les gencives.
+Les dents et les gencives sont plus liées qu'on ne le pense. Balancia soutient les deux grâce à des extraits naturels – quelques gouttes par jour suffisent.
+
+=== collivio | ads 10 | maxdays 39 | IMAGE | de | https://www.vital-konzept.ch/collivio/adv
+H: Zahnfleischrückgang stoppen – ohne Operation.
+D: Zahnfleischrückgang entsteht oft schleichend und wird häufig erst bemerkt, wenn die Zähne optisch länger wirken oder Kälte und Wärme unangenehm auffallen. Viele denken dabei sofort an eine Zahnfleischtransplantation. Doch bevor ein chirurgischer Eingriff nötig ist, kann eine gezielte, täglic...
+Zahnfleischrückgang bemerkt, aber vor einer Operation zurückgeschreckt? Sie sind nicht allein. Immer mehr Menschen über 50 setzen zuerst auf eine sanfte, natürliche Unterstützung für ihr Zahnfleisch — bevor sie über einen Eingriff nachdenken. Ohne aggressive Chemie, ohne Warten auf den Operationstermin.
+
+=== collivio | ads 1 | maxdays 39 | VIDEO | de | https://www.vital-konzept.ch/collivio/adv
+H: Zahnfleischrückgang stoppen – ohne Operation.
+D: Zahnfleischrückgang entsteht oft schleichend und wird häufig erst bemerkt, wenn die Zähne optisch länger wirken oder Kälte und Wärme unangenehm auffallen. Viele denken dabei sofort an eine Zahnfleischtransplantation. Doch bevor ein chirurgischer Eingriff nötig ist, kann eine gezielte, tägliche Unterstützung des Zahnfleischgewebes mit Kollagen ein sinnvoller erster Schritt sein — sanft, ohne aggressive Inhaltsstoffe und ohne medizinischen Eingriff.
+Zahnfleischrückgang bemerkt, aber vor einer Operation zurückgeschreckt? Sie sind nicht allein. Immer mehr Menschen über 50 setzen zuerst auf eine sanfte, natürliche Unterstützung für ihr Zahnfleisch — bevor sie über einen Eingriff nachdenken. Ohne aggressive Chemie, ohne Warten auf den Operationstermin.
+
+=== collivio | ads 10 | maxdays 35 | IMAGE | de | https://www.vital-konzept.ch/collivio/adv
+H: Festeres Zahnfleisch beginnt mit 20 Sekunden
+D: Kollagen-Peptide für die tägliche Zahnfleischpflege
+Nur 20 Sekunden jeden Abend. Mehr braucht es nicht.
+
+Collivio ist ein Kollagenpulver, das entlang des Zahnfleischrandes wirkt — sanft, aber gezielt.
+
+Kleine Peptide mit nur 500 Dalton unterstützen die natürliche Kollagenbildung im Zahnfleischgewebe.
+
+Für ein strafferes, rosigeres Zahnfleisch — ganz bequem zu Hause.
+
+Jetzt mit 50 % Rabatt und kostenlosem Versand in die Schweiz.
+
+=== collivio | ads 11 | maxdays 32 | IMAGE | de | https://www.vital-konzept.ch/collivio/adv
+H: Zahnfleisch schützen, bevor es zu spät ist
+D: Kollagen-Pflege für gesundes Zahnfleisch. Jetzt entdecken.
+Zahnfleischrückgang passiert schleichend – und wenn er einmal da ist, kommt er nicht zurück. Collivio Collagen Care Powder versorgt dein Zahnfleisch täglich mit Kollagen und hilft, den Rückgang zu stoppen. Einfach morgens anwenden. Dein Lächeln wird es dir danken.
+
+=== contivelle | ads 17 | maxdays 54 | IMAGE | de | https://www.vital-konzept.ch/contivelle/adv
+H: Sag peinlichen Blasenunfällen in nur 1 Woche Lebewohl!
+D: Die Blasenkontrolle hängt eng mit dem Beckenboden zusammen. Ist diese Muskulatur geschwächt, kann bei Husten, Lachen oder Bewegung ungewollt Urin austreten. Einlagen fangen diesen lediglich auf, während gezieltes Beckenbodentraining an der Muskulatur selbst ansetzt. Contivelle wurde entwickelt, u...
+Ärzte sind verblüfft: Diese neue Methode aus der Schweiz stellt die Blasenkontrolle ganz ohne Tabletten oder Operation wieder her!
+
+=== contivelle | ads 1 | maxdays 54 | IMAGE | de | https://www.vital-konzept.ch/contivelle/adv
+H: Volle Kontrolle in 11 Minuten
+D: Schon nach 11 Minuten spürbar.
+Lachen, Husten, Niesen und plötzlich ist es passiert. Contivelle setzt gezielt an der Ursache an, nicht nur am Symptom. Schon nach 11 Minuten spürbar.
+
+=== contivelle | ads 1 | maxdays 54 | IMAGE | de | https://www.vital-konzept.ch/contivelle/adv
+H: Ohne Windeln, Tabletten oder Peinlichkeiten
+D: Ohne Windeln, Tabletten oder Peinlichkeiten.
+"Ich habe Inkontinenz besiegt – ohne Windeln, Tabletten oder Peinlichkeiten." Alles, was es brauchte, war ein einfacher Trick, den ich seither täglich mache. So beschreiben viele Frauen ihre Erfahrung mit Contivelle.
+
+=== contivelle | ads 5 | maxdays 51 | IMAGE | de | https://www.vital-konzept.ch/contivelle/adv
+H: Ein Nässer sollte nicht Ihren Tag bestimmen
+D: Heute 50% Rabatt.
+Einlage anlegen. Kleidung kontrollieren. Immer wissen, wo die nächste Toilette ist.
+
+Für viele Frauen ist das Alltag, und kaum jemand spricht darüber.
+
+Die Contivelle™ Inkontinenz-Creme ist ein anderer Ansatz für die tägliche Unterstützung der Blasenkontrolle. Einfach in die Routine integriert, diskret und ohne Tabletten.
+
+=== contivelle | ads 3 | maxdays 47 | DCO | de | https://www.vital-konzept.ch/contivelle/adv
+H: Blasenkontrolle ohne Tabletten
+D: Gezielt für den Beckenboden
+«Ich dachte, das gehört halt zum Älterwerden dazu.»
+So sagen es viele Frauen über 50. Dabei steckt oft ein geschwächter Beckenboden dahinter – und der lässt sich trainieren.
+Contivelle unterstützt die Blasenkontrolle mit einer einfachen täglichen Routine.
+Ohne Tabletten, ganz diskret zu Hause.
+
+=== contivelle | ads 2 | maxdays 42 | IMAGE | de | https://www.vital-konzept.ch/contivelle/adv
+H: Natürliche Pflege statt Einlagen
+D: Natürliche Creme, diskret
+Lachen, husten, niesen – für viele Frauen ab 50 jedes Mal ein kurzer Schreckmoment.
+Oft heisst die Antwort dann: Einlagen, Jahr für Jahr.
+Contivelle ist eine natürliche Creme, die bei der Blasenkontrolle hilft.
+Einfach auftragen und den Alltag wieder gelassener angehen.
+
+=== contivelle | ads 5 | maxdays 40 | IMAGE | de | https://www.vital-konzept.ch/contivelle/adv
+H: Wieder unbeschwert lachen, husten und niesen
+D: Natürliche Unterstützung der Blasenkontrolle
+Lachen, husten, niesen: Für viele Frauen über 50 sind das Momente, in denen sie kurz die Luft anhalten.
+
+Die Contivelle Inkontinenz Creme unterstützt die Blasenkontrolle auf natürliche Weise. Einfach täglich auftragen, ganz ohne Tabletten.
+
+Jetzt für CHF 35 statt CHF 70, mit Geld-zurück-Garantie.
+
+=== contivelle | ads 2 | maxdays 37 | IMAGE | de | https://www.vital-konzept.ch/contivelle/adv
+H: Endlich sorgenfrei — mit einer einfachen Morgenroutine.
+D: Tägliche Pflege für einen starken Beckenboden.
+Husten, Niesen, Lachen — und jedes Mal diese Angst.
+
+Viele Frauen kennen das Gefühl, den Alltag um Einlagen und Toiletten herum zu planen. Und viele glauben, das gehöre einfach dazu.
+
+Contivelle™ ist eine tägliche Pflege, die in 30 Sekunden aufgetragen wird — morgens, wie eine Creme. Ohne Training, ohne Arzttermin, ohne Umstände.
+
+Entdecken Sie, was viele Frauen bereits für sich entdeckt haben.
+
+=== contivelle | ads 2 | maxdays 30 | IMAGE | de | https://www.vital-konzept.ch/contivelle/adv
+H: Nicht die Muskeln – die Nervensignale
+D: Pflege für die Nervensignale
+Warum kreuzen so viele Frauen ab 50 beim Lachen unauffällig die Beine?
+
+Niesen, Husten, Treppensteigen: Für viele Frauen sind das Momente, in denen die Blase nicht mehr ganz mitmacht. Kaum jemand spricht darüber.
+
+Was viele nicht wissen: Oft liegt es nicht nur an den Muskeln, sondern an den feinen Nervensignalen, die die Blase steuern.
+
+Contivelle™ ist eine Creme mit L-Carnitin, Magnesium und B-Vitaminen, die genau dort unterstützt.
+
+Mehr erfahren 👉
+
+=== corevia | ads 1 | maxdays 32 | IMAGE | de | https://www.vital-konzept.ch/corevia/adv
+H: Warum Bauchfett nach 40 kein Willensproblem ist
+D: If you struggle to breathe, suffer from a persistent cough, wheezing, frequent colds, or chronic respiratory issues, read this article now before doing anything else.
+Die meisten Frauen, die mit hartnäckigem Bauchfett kämpfen, machen nicht etwas falsch — sie wissen einfach nicht, warum es wirklich passiert.
+
+Ab 40 verändert sich der Hormonhaushalt. Der Körper speichert Fett anders, der Stoffwechsel verlangsamt sich — und keine Diät der Welt ändert das, weil keine Diät an der Ursache ansetzt.
+
+Corevia™ wurde entwickelt, um genau dort anzusetzen. Kein Hunger. Keine Chemie. Keine Abhängigkeit. Einfach das Pflaster — und der Körper beginnt wieder, so zu arbeiten, wie er sollte.
+
+Viele Frauen berichten bereits nach wenigen Tagen von einem leichteren, weniger aufgeblähten Gefühl. Ohne ihr Leben umzustellen. Ohne Nebenwirkungen.
+
+Risikofrei testen — oder Sie zahlen nichts.
+
+=== corevia | ads 4 | maxdays 32 | IMAGE | de | https://www.vital-konzept.ch/corevia/adv
+H: Warum Bauchfett nach 40 kein Willensproblem ist
+D: Von 98 uf 73 kg. Ohni Sport. Ohni Rezept.
+Die meischte Fraue, wo mit Bauchfett kämpfe, mache nüüt falsch — 
+sie wüsse eifach nöd, warum es wirklich passiert.
+
+Ab 40 verändert sich de Hormonhaushalt. De Körper speichert Fett 
+anders — und kei Diät uf de Wält ändert das.
+
+Corevia™ setzt genau dört aa. Kei Hunger. Kei Chemie. 
+Kei Abhängigkeit. Nur s'Pflaster.
+
+Vieli Fraue berichte scho nach wenige Tage vo eme leichteren Gfühl.
+Ohni Nebewirkige. Ohni Rezept.
+
+Risikofrei teste — oder Sie zahle nüüt.
+
+=== decolleva | ads 6 | maxdays 54 | IMAGE | de | https://www.vital-konzept.ch/decolleva/adv
+H: Volleres Dekolleté – ganz ohne OP
+D: Pflanzlich. Hormonfrei. Ohne OP.
+13'428+ Kundinnen, 4.8/5 Sterne. Teste Decolleva risikofrei mit 60 Tagen Geld-zurück-Garantie.
+
+=== decolleva | ads 8 | maxdays 53 | IMAGE | de | https://www.vital-konzept.ch/decolleva/adv
+H: Volumen und Festigkeit — ganz ohne Operation
+D: Pflanzlicher Komplex mit Pueraria Mirifica. Ohne Hormone, ohne Operation.
+Viele Frauen bemerken es zuerst still und leise: Der BH sitzt anders, das Dekolleté wirkt voller. Décolleva® unterstützt die natürliche Fülle von innen — ohne Operation, ohne Hormone. 30 Tage Geld-zurück-Garantie.
+
+=== decolleva | ads 2 | maxdays 52 | VIDEO | None | https://www.vital-konzept.ch/decolleva/adv
+H: 
+D: 
+
+
+=== decolleva | ads 1 | maxdays 51 | IMAGE | de | https://www.vital-konzept.ch/decolleva/adv
+H: Von Woche 1 bis Woche 12 sichtbar
+D: 12 Wochen dokumentiert – ganz ohne OP
+"Ich habe fast Implantate bekommen. Gut, dass ich es nicht getan habe." So beginnt die Geschichte hinter Decolleva – Woche für Woche dokumentiert. Teste es risikofrei mit 60 Tagen Geld-zurück-Garantie.
+
+=== decolleva | ads 6 | maxdays 48 | IMAGE | de | https://www.vital-konzept.ch/decolleva/adv
+H: Von Tag 1 bis Tag 30 sichtbar
+D: 30 Tage dokumentiert – ganz ohne OP
+"Ich habe fast Implantate bekommen. Gut, dass ich es nicht getan habe." So beginnt die Geschichte hinter Decolleva – Tag für Tag dokumentiert. Teste es risikofrei mit 60 Tagen Geld-zurück-Garantie.
+
+=== decolleva | ads 6 | maxdays 47 | IMAGE | de | https://www.vital-konzept.ch/decolleva/adv
+H: 2 Körbchengrössen mehr – ganz ohne OP
+D: Pflanzlich. Hormonfrei. Ohne OP.
+Mit den Jahren, nach der Schwangerschaft oder der Stillzeit verändert sich oft das Dekolleté. Décolleva® unterstützt die natürliche Festigkeit von innen – pflanzlich, hormonfrei, ohne Operation.
+
+=== decolleva | ads 6 | maxdays 47 | IMAGE | de | https://www.vital-konzept.ch/decolleva/adv
+H: Straffer. Voller. Natürlich.
+D: Pflanzliche Formel zur Unterstützung der natürlichen Festigkeit.
+Mehr Selbstvertrauen beginnt oft mit kleinen Veränderungen. Décolleva® unterstützt die natürliche Festigkeit des Dekolletés – pflanzlich, hormonfrei und einfach täglich einzunehmen.
+
+=== decolleva | ads 6 | maxdays 46 | IMAGE | de | https://www.vital-konzept.ch/decolleva/adv
+H: Von Woche 1 bis Woche 12 sichtbar
+D: 60 Tage dokumentiert — ganz ohne OP
+"Ich habe fast Implantate bekommen. Gut, dass ich es nicht getan habe." So beginnt die Geschichte hinter Décolleva — 60 Tage dokumentiert. Risikofrei testen mit Geld-zurück-Garantie.
+
+=== decolleva | ads 12 | maxdays 43 | IMAGE | de | https://www.vital-konzept.ch/decolleva/adv
+H: Straffer und voller in nur 4 Wochen
+D: Wirkt von innen, nicht nur oberflächlich.
+"Mit 35 merkte ich: tue ich nichts, verliert die Form weiter an Spannkraft." Decolleva Body aktiviert die Zellen im Bindegewebe von innen — erste Veränderungen laut Anwenderinnen bereits nach 4 Wochen.
+
+=== decolleva | ads 6 | maxdays 37 | IMAGE | de | https://www.vital-konzept.ch/decolleva/adv
+H: Straffer und voller – spürbar ab Woche 1
+D: Wirkt von innen, nicht nur oberflächlich.
+Die meisten Frauen reagieren erst, wenn die Form sich bereits verändert hat. Décolleva Body setzt genau dort an, wo der Verlust beginnt – an den Zellen im Bindegewebe, nicht nur an der Oberfläche.
+
+=== decolleva | ads 6 | maxdays 34 | IMAGE | de | https://www.vital-konzept.ch/decolleva/adv
+H: Straffer und voller – viele spüren es schon früh
+D: Wirkt von innen, nicht nur oberflächlich.
+Mein BH sitzt anders. Das war der erste Kommentar von Martina, 47. Décolleva Body setzt an den Zellen im Bindegewebe an, nicht nur an der Oberfläche. Über 4800 Frauen in der Schweiz nutzen es bereits.
+
+=== decolleva | ads 1 | maxdays 31 | IMAGE | de | https://www.vital-konzept.ch/decolleva/adv
+H: Mehr Fülle vorne und hinten. Spürbar ab Tag 7
+D: Wirkt von innen, bei Brust und Po.
+86% massen nach 7 Tagen 2cm mehr. 97% sahen in 30 Tagen eine sichtbare Fülle an Brust und Po. Décolleva Körper wirkt pflanzlich, von innen, ohne Eingriff. Kundenbefragung 2024, n=420.
+
+=== dermfrost | ads 1 | maxdays 94 | DPA | de | https://www.vital-konzept.ch/dermfrost/adv
+H: VitalLeben
+D: 
+Seit über vier Jahren habe ich diese kleinen Hautwucherungen am Hals. Rollkragenpullover im Sommer, Ausreden beim Schwimmbad. Beim Dermatologen erfuhr ich dann, wie einfach das Prinzip eigentlich ist: Die Stelle wird vereist, das Gewebe stirbt ab und fällt in wenigen Tagen von selbst ab — narbenfrei. Genau dieses Prinzip nutzt DermFrost, nur eben zu Hause. Keine Wartezeit, kein Termin, keine Schmerzen. Wenn Ihnen das Verstecken und Aufschieben bekannt vorkommt: Es gibt einen einfacheren Weg. 👇 Mehr erfahren
+
+=== dermfrost | ads 1 | maxdays 39 | IMAGE | de | https://www.vital-konzept.ch/dermfrost/adv
+H: Weg in 7 Tagen – oder Geld zurück
+D: Kryotherapie zu Hause – schmerzfrei und präzise.
+Ich hatte an mehreren Stellen Hautanhängsel – am Auge, am Rücken. Aufgeben wollte ich nicht. Dieses Spray arbeitet mit Kältetherapie, ganz ohne Schneiden. Nach einer Woche war der Unterschied sichtbar. 👇 Mehr erfahren
+
+=== dermfrost | ads 1 | maxdays 31 | IMAGE | de | https://www.vital-konzept.ch/dermfrost/adv
+H: Diese kleinen Hautwucherungen? Es gibt eine Lösung dafür.
+D: Vereist statt geschnitten – ohne Termin.
+Seit über vier Jahren habe ich diese kleinen Hautwucherungen am Hals. Rollkragenpullover im Sommer, Ausreden beim Schwimmbad. Beim Dermatologen erfuhr ich dann, wie einfach das Prinzip eigentlich ist: Die Stelle wird vereist, das Gewebe stirbt ab und fällt in wenigen Tagen von selbst ab — narbenfrei. Genau dieses Prinzip nutzt DermFrost, nur eben zu Hause. Keine Wartezeit, kein Termin, keine Schmerzen. Wenn Ihnen das Verstecken und Aufschieben bekannt vorkommt: Es gibt einen einfacheren Weg. 👇 Mehr erfahren
+
+=== dermfrost | ads 3 | maxdays 31 | IMAGE | de | https://www.vital-konzept.ch/dermfrost/adv
+H: Warum Hautanhängsel nicht von selbst verschwinden — und wie man sie in 3 Sekunden zu Hause entfernt.
+D: Hautfibrome und Warzen lassen sich präzise mit Kältetherapie entfernen — ohne Schmerzen, ohne Narben, ohne Arztbesuch. DermFrost nutzt denselben Mechanismus wie die Dermatologie-Praxis. Für die Anwendung zu Hause. Einfach. Sicher. Wirksam.
+Ich habe diese kleinen Dinger am Hals seit fast vier Jahren. Im Sommer trage ich immer einen Schal. Im Schwimmbad versuche ich, sie zu verstecken.
+
+Was mich am meisten überrascht hat: Der Dermatologe entfernt sie mit Kälte — das Hautgewebe wird gezielt vereist und fällt innerhalb weniger Tage ab, ohne Narbe.
+
+Genau das macht DermFrost — zu Hause, in Sekunden, ohne Termin. Und ohne Schmerzen.
+
+Wenn Sie das kennen — das Bedecken, das Aufschieben: Es muss nicht so bleiben.
+
+👇 Mehr erfahren
+
+=== elurox | ads 1 | maxdays 85 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: Ohne Nikotin. Ohne Pflaster. Ohne Chemie.
+D: Natürlich. Diskret. In der Schweiz erhältlich.
+Oskar, 45, hat jahrelang vergeblich versucht, mit dem Rauchen aufzuhören. Was den Unterschied gemacht hat: ein einfaches Armband, das er seither jeden Tag trägt.
+
+=== elurox | ads 3 | maxdays 70 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: Kontrolle in 72 Stunden zurück
+D: If you struggle to breathe, suffer from a persistent cough, wheezing, frequent colds, or chronic respiratory issues, read this article now before doing anything else.
+Haben Sie genug davon, ständig an die nächste Zigarette zu denken?
+Spüren Sie bereits in nur 72 Stunden mehr Kontrolle – ganz ohne Stress oder Entzug.
+Machen Sie jetzt den ersten Schritt in ein rauchfreies Leben.
+
+=== elurox | ads 1 | maxdays 70 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: Kontrolle zurück
+D: If you struggle to breathe, suffer from a persistent cough, wheezing, frequent colds, or chronic respiratory issues, read this article now before doing anything else.
+Haben Sie genug davon, ständig an die nächste Zigarette zu denken?
+Spüren Sie bereits in nur 72 Stunden mehr Kontrolle – ganz ohne Stress oder Entzug.
+Machen Sie jetzt den ersten Schritt in ein rauchfreies Leben.
+
+=== elurox | ads 1 | maxdays 70 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: Endlich wieder die Kontrolle zurück.
+D: If you struggle to breathe, suffer from a persistent cough, wheezing, frequent colds, or chronic respiratory issues, read this article now before doing anything else.
+Haben Sie genug davon, dass eine Gewohnheit Ihren Alltag bestimmt?
+
+Viele Menschen berichten von mehr Kontrolle und einem besseren Gefühl im Alltag – Schritt für Schritt und in ihrem eigenen Tempo.
+
+Vielleicht ist heute der richtige Zeitpunkt für Ihren ersten Schritt.
+
+👉 Mehr erfahren
+
+=== elurox | ads 1 | maxdays 69 | VIDEO | de | https://www.vital-konzept.ch/elurox/adv
+H: Endlich wieder die Kontrolle zurück.
+D: 
+Haben Sie genug davon, dass eine Gewohnheit Ihren Alltag bestimmt?
+
+Viele Menschen berichten von mehr Kontrolle und einem besseren Gefühl im Alltag – Schritt für Schritt und in ihrem eigenen Tempo.
+
+Vielleicht ist heute der richtige Zeitpunkt für Ihren ersten Schritt.
+
+👉 Mehr erfahren
+
+=== elurox | ads 6 | maxdays 68 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: In 7 Tagen weniger Verlangen
+D: Natürliche Unterstützung beim Rauchstopp – ohne Chemie.
+Kennen Sie das ständige Verlangen nach der nächsten Zigarette? Das Gehirn sendet ein Signal – und dieses Signal lässt sich beeinflussen. Das Elurox™ Hämatit-Armband unterstützt Sie dabei, dieses Verlangen in nur 7 Tagen spürbar zu reduzieren. Ganz natürlich, ohne Pflaster, ohne Nikotin.
+
+=== elurox | ads 6 | maxdays 65 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Le secret : un aimant de 17'000 Gauss
+D: Aimant premium 17'000 Gauss. Sans nicotine.
+Son médecin n'en revenait pas. Pas de patch, pas de gomme, juste un aimant porté au poignet chaque jour. Voici pourquoi 35000 Suisses lui font confiance.
+
+=== elurox | ads 6 | maxdays 63 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: 85'000 Suisses l'ont déjà essayé
+D: Naturel. Recommandé par des médecins.
+Oscar 45 ans a essayé pendant des années d'arrêter de fumer sans succès. Ce qui a fait la différence: un simple bracelet qu'il porte chaque jour.
+
+=== elurox | ads 6 | maxdays 62 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Son médecin n'en revenait pas
+D: Recommandé par des médecins en Suisse.
+Mon médecin n'en revenait pas. C'est ce qu'elle a entendu après avoir arrêté de fumer sans un seul symptôme de sevrage. Pas de patch, pas de gomme, pas de chimie. Juste un geste simple, répété chaque jour.
+
+=== elurox | ads 6 | maxdays 61 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Rupture de stock en pharmacie
+D: N°1 en pharmacie cette semaine
+Dans plusieurs pharmacies suisses, ce bracelet part plus vite qu'il n'est réapprovisionné. La raison : un aimant premium porté au poignet qui agit sur le réflexe main bouche. Naturel, sans nicotine, recommandé par des médecins. 50% cette semaine.
+
+=== elurox | ads 5 | maxdays 60 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: Endlich aufgehört – ohne Drama
+D: Kein Pflaster. Kein Kaugummi. Nur Unterstützung, wenn Sie sie brauchen.
+Pflaster probiert. Kaugummi probiert. Nichts hat gehalten. Das Elurox™ Hämatit-Armband setzt an einem anderen Punkt an – beim Verlangen selbst, nicht bei der Nikotinzufuhr. Viele Ex-Raucher berichten von spürbar weniger Verlangen innerhalb der ersten Woche.
+
+=== elurox | ads 6 | maxdays 59 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Sans nicotine. Sans patch. Sans chimie.
+D: Naturel. Discret. Disponible en Suisse.
+Oscar, 45 ans, a essayé pendant des années d'arrêter de fumer, sans succès. Ce qui a fait la différence : un simple bracelet qu'il porte depuis chaque jour.
+
+=== elurox | ads 6 | maxdays 59 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Reprenez le contrôle en 72 heures
+D: If you struggle to breathe, suffer from a persistent cough, wheezing, frequent colds, or chronic respiratory issues, read this article now before doing anything else.
+Vous en avez assez de penser constamment à votre prochaine cigarette ?
+
+Ressentez davantage de contrôle en seulement 72 heures – sans stress.
+
+Faites le premier pas dès aujourd'hui vers une vie sans tabac.
+
+=== elurox | ads 5 | maxdays 59 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Café, stress, repas – vos 3 moments
+D: Votre bracelet-ancre pour les moments difficiles.
+Café. Stress. Après le repas. C'est précisément dans ces trois moments qu'on tend automatiquement la main vers une cigarette – sans même y penser. Elurox est une petite ancre discrète au poignet qui vous aide, exactement à ce moment-là, à marquer une pause. Plus de 35'000 personnes en Suisse l'utilisent déjà. 50% de réduction cette semaine.
+
+=== elurox | ads 5 | maxdays 58 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: Pflaster und Kaugummi haben nicht geholfen
+D: Natürlich. Ohne Nikotin. Von Ärztinnen empfohlen.
+Sie haben schon vieles versucht – Pflaster, Kaugummi, reine Willenskraft. Das Elurox™ Hämatit-Armband setzt woanders an: beim Verlangen selbst. Kein Nikotin, keine Chemie.
+
+=== elurox | ads 6 | maxdays 55 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: Tag 1: 20. Tag 20: 0.
+D: Schrittweise reduzieren statt abrupt aufhören.
+Tag 1: 20 Zigaretten. Tag 10: 5. Tag 20: 0. Viele Kundinnen und Kunden reduzieren schrittweise – nicht von heute auf morgen. Das Elurox™ Armband begleitet genau diesen Prozess, ganz ohne Druck.
+
+=== elurox | ads 2 | maxdays 55 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Café, stress, repas – vos 3 pièges
+D: Votre ancre discrète pour les moments à risque.
+Café. Stress. Après le repas. Trois moments où la main part vers une cigarette sans même y penser. Elurox est une petite ancre au poignet qui vous aide à marquer une pause juste à ce moment-là.
+
+=== elurox | ads 5 | maxdays 53 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: Rauchfrei in nur 5 Tagen
+D: Rauchfrei in 5 Tagen. Ohne Nikotin.
+Über 18'000 Schweizerinnen und Schweizer haben mit Elurox™ in nur 5 Tagen mit dem Rauchen aufgehört. Ganz ohne Nikotin, ganz ohne Pflaster – nur die magnetische Kraft am Handgelenk. Jetzt mit 60 Tage Geld-zurück-Garantie testen.
+
+=== elurox | ads 4 | maxdays 53 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Pas un manque de volonté
+D: Votre ancre pour les moments a risque.
+Cafe. Stress. Apres le repas. Trois moments ou la main part vers une cigarette sans meme y penser. Elurox est une petite ancre au poignet qui vous aide a marquer une pause a ces moments precis.
+
+=== elurox | ads 6 | maxdays 52 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: Hör auf zu rauchen – auf deine Art
+D: Diskret. Einfach. Ohne Nikotin.
+Aufhören ist schwer – nicht wegen fehlender Willenskraft, sondern wegen der Gewohnheit dahinter. Elurox™ begleitet Sie dabei, auf Ihre Art, ganz ohne Nikotin.
+
+=== elurox | ads 7 | maxdays 50 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Café, stress, après le repas
+D: -50 % sur Elurox, CHF 35.–
+Café. Stress. Après le repas.
+Trois moments où la main part vers le paquet sans qu'on y pense.
+
+Souvent, ce n'est pas une question de volonté. C'est un automatisme : le geste arrive avant la réflexion.
+
+Elurox se porte au poignet comme un petit repère. Quand l'envie monte, on le touche, on marque une pause, et la décision redevient consciente.
+
+Discret. Toujours là au bon moment.
+Découvrez Elurox à -50 %.
+
+=== elurox | ads 5 | maxdays 46 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: Über 35'000 Bewertungen. Nr. 1 in Europa.
+D: Über 35'000 verifizierte Bewertungen. Nr. 1 in Europa.
+Über 35'000 Schweizerinnen und Schweizer haben Elurox™ bereits getestet. Nr. 1 bewertet in Europa 2024 und 2025 – dank 17'000 Gauss Premium-Magnet am Handgelenk. Diese Woche mit 50% Rabatt.
+
+=== elurox | ads 6 | maxdays 46 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Touchez le bracelet, pas le paquet
+D: Un repère discret au poignet.
+Le paquet est souvent dans la main avant même qu'on y ait pensé.
+
+Elurox se porte tous les jours comme un rappel. Quand l'envie arrive, on le touche. Une seconde de pause, et le geste redevient un choix.
+
+=== elurox | ads 2 | maxdays 45 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Moins d’envies de fumer. Plus de liberté.
+D: Votre compagnon au quotidien vers une vie sans tabac.
+Beaucoup de fumeurs n’échouent pas par manque de volonté, mais à cause du réflexe quotidien de prendre une cigarette. Elurox vous rappelle chaque jour votre objectif et vous aide à laisser progressivement vos anciennes habitudes derrière vous.
+
+=== elurox | ads 3 | maxdays 44 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Un nouveau réflexe face à l’envie
+D: Un repère discret, toujours au poignet.
+Arrêter de fumer, c’est aussi changer les petits réflexes du quotidien : le café, la pause, l’après-repas.
+Elurox vous accompagne dans votre démarche avec un geste simple à intégrer à votre routine. Un rappel discret, toujours à portée de main.
+
+=== elurox | ads 6 | maxdays 41 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Le réflexe cigarette commence avant l'envie
+D: Un repère discret, toujours au poignet.
+Le café. Le stress. L'après-repas.
+Pour beaucoup de fumeurs, la cigarette n'est pas une décision, c'est un réflexe automatique.
+Elurox est un bracelet à porter au poignet. Il sert de rappel concret pour faire une pause avant d'agir.
+Découvrez comment il fonctionne 👉
+
+=== elurox | ads 6 | maxdays 39 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: Kaffi, Stress, Ässe – dini 3 Momänt
+D: Dis Anker-Armband für schwirigi Momänt.
+Kaffi. Stress. Nach em Ässe. Genau i dene drei Momänt greift mer automatisch zur Zigarette – ohni dra z'dänke. Elurox isch en chliine, diskrete Anker am Handgelenk, wo dir gnau i dem Momänt hilft, churz innezhalte. Über 35'000 Schwiizerinne und Schwiizer nutzed en scho. Jetzt 50% Rabatt.
+
+=== elurox | ads 9 | maxdays 38 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Le café, le stress, l'après-repas
+D: Un petit soutien pour chaque jour.
+Chaque café, le même réflexe.
+Le stress, l'après-repas, la pause… Pour beaucoup de fumeurs, la cigarette arrive avant même d'y penser.
+Elurox est un bracelet à porter au poignet. Il sert de rappel concret pour marquer une pause avant d'agir.
+Ce n'est pas un traitement médical. C'est un repère du quotidien.
+👉 Découvrez Elurox
+
+=== elurox | ads 6 | maxdays 37 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: Dein Anker für schwierige Momente
+D: Der Anker für schwierige Momente.
+Kaffee. Stress. Nach dem Essen. Genau in diesen drei Momenten greift man oft automatisch zur Zigarette – ohne daran zu denken. Elurox ist ein kleiner, diskreter Anker am Handgelenk, der dir genau in diesem Moment hilft, kurz innezuhalten. Über 35'000 nutzen ihn bereits. Jetzt mit 50% Rabatt testen.
+
+=== elurox | ads 9 | maxdays 35 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Sans médicaments. Sans nicotine.
+D: Sans médicaments, sans nicotine.
+Patchs, chewing-gums, volonté seule… beaucoup ont déjà tout essayé.
+Elurox propose une autre approche : un bracelet discret, sans médicaments et sans nicotine, à porter chaque jour au poignet.
+Il ne remplace pas un avis médical. C’est un soutien au quotidien pour celles et ceux qui veulent avancer vers une vie sans tabac.
+
+=== elurox | ads 4 | maxdays 34 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: Ein kleiner Anker für schwierige Momente
+D: Ihre tägliche Erinnerung am Handgelenk.
+Kaffee, Zigarette, Stress, Zigarette … Kennen Sie diesen Kreislauf?
+
+Elurox ist ein Armband, das Sie genau in diesen Momenten an eine kurze Pause erinnert – damit Sie bewusst entscheiden, statt automatisch zu reagieren.
+
+Jetzt für CHF 35.– statt CHF 70.–.
+
+=== elurox | ads 12 | maxdays 32 | IMAGE | fr | https://www.vital-konzept.ch/elurox/adv-fr
+H: Arrêter de fumer, autrement
+D: Sans médicaments, sans nicotine.
+Patchs, chewing-gums, volonté seule… beaucoup ont déjà tout essayé.
+Elurox est un bracelet discret, sans médicaments et sans nicotine, à porter chaque jour au poignet.
+Il ne remplace pas un avis médical. C’est un soutien au quotidien pour celles et ceux qui veulent avancer, à leur rythme.
+Garantie 60 jours, expédié depuis la Suisse.
+
+=== elurox | ads 1 | maxdays 30 | IMAGE | de | https://www.vital-konzept.ch/elurox/adv
+H: In 3 Tagen spürbar weniger Verlangen
+D: Rauchstopp in 3 Tagen – ohne Chemie.
+Ein einfaches Magnetarmband, das bei 9 von 10 Rauchern das Verlangen auf eine Zigarette spürbar reduziert. Ohne Nikotin, ohne Pillen, ohne Chemie – einfach anziehen.
+
+=== flowvita | ads 5 | maxdays 97 | VIDEO | de | https://www.vital-konzept.ch/flowvita/lander
+H: Dein Stoffwechsel ist nicht kaputt. Er ist blockiert.
+D: Ab 40 verlangsamt sich der Lymphfluss spürbar – vergleichbar mit einer Autobahn, die sich langsam staut. Abfallstoffe werden schlechter abtransportiert, was sich als Wassereinlagerungen, ein aufgeblähter Bauch oder schwere Beine zeigen kann. FlowVita ist eine vegane, in der Schweiz hergestellte Tropfen-Formel, die das Lymphsystem gezielt unterstützt und so zu einem flacheren Bauchgefühl und frischerem Aussehen beitragen kann – ganz ohne strenge Diät. Mit 90 Tagen Geld-zurück-Garantie ohne Rückfragen risikofrei testbar.
+Weniger essen wie früher – und der Bauch bleibt trotzdem aufgebläht?
+Das liegt oft nicht an Kalorien, sondern an einem Lymphsystem, das ab 40 langsamer arbeitet.
+FlowVita unterstützt genau diesen Prozess – sanft, pflanzlich, ganz ohne auf dein Glas Wein am Abend zu verzichten.
+
+=== flowvita | ads 3 | maxdays 97 | IMAGE | de | https://www.vital-konzept.ch/flowvita/lander
+H: Dein Stoffwechsel ist nicht kaputt. Er ist blockiert.
+D: Ab 40 verlangsamt sich der Lymphfluss spürbar – vergleichbar mit einer Autobahn, die sich langsam staut. Abfallstoffe werden schlechter abtransportiert, was sich als Wassereinlagerungen, ein aufgeblähter Bauch oder schwere Beine zeigen kann. FlowVita ist eine vegane, in der Schweiz hergestellte ...
+Weniger essen wie früher – und der Bauch bleibt trotzdem aufgebläht?
+Das liegt oft nicht an Kalorien, sondern an einem Lymphsystem, das ab 40 langsamer arbeitet.
+FlowVita unterstützt genau diesen Prozess – sanft, pflanzlich, ganz ohne auf dein Glas Wein am Abend zu verzichten.
+
+=== flowvita | ads 10 | maxdays 88 | VIDEO | de | https://www.vital-konzept.ch/flowvita/lander
+H: Drei Gründe, die für sich sprechen
+D: 100% vegan. Ohne Zusatzstoffe.
+Aufgeblähter Bauch, schwere Beine, wenig Energie ab 40? Oft liegt es nicht an der Ernährung, sondern an einem trägen Lymphsystem. FlowVita: pflanzlich, Schweizer Herstellung, mit Geld-zurück-Garantie.
+
+=== flowvita | ads 7 | maxdays 77 | IMAGE | de | https://www.vital-konzept.ch/flowvita/lander
+H: Weniger Wassereinlagerungen in wenigen Tagen.
+D: Pflanzlich. Vegan. In der Schweiz hergestellt.
+Aufgebläht und schwer trotz gesunder Ernährung? Oft liegt es nicht an der Ernährung, sondern am Lymphsystem. FlowVita unterstützt die natürliche Entwässerung – pflanzlich, in der Schweiz hergestellt, mit Geld-zurück-Garantie.
+
+=== flowvita | ads 1 | maxdays 65 | IMAGE | de | https://www.vital-konzept.ch/flowvita/lander
+H: Dein Stoffwechsel ist nicht kaputt. Er ist blockiert.
+D: Pflanzliche Tropfen. Unterstützt dein Lymphsystem ab 40.
+Aufgeblähter Bauch, schwere Beine, wenig Energie – auch wenn du dich eigentlich gesund ernährst? Das liegt oft nicht an Kalorien, sondern an einem Lymphsystem, das ab 40 langsamer arbeitet. FlowVita unterstützt genau diesen Prozess – pflanzlich, ohne Umstellung.
+
+=== flowvita | ads 4 | maxdays 56 | IMAGE | de | https://www.vital-konzept.ch/flowvita/lander
+H: Drei Gründe, es heute zu versuchen.
+D: 100% vegan. Ohne Zusatzstoffe.
+Aufgebläht, schwer, wenig Energie? Oft liegt es am Lymphsystem, nicht an der Ernährung. FlowVita: pflanzlich, in der Schweiz hergestellt, mit Geld-zurück-Garantie.
+
+=== flowvita | ads 3 | maxdays 49 | IMAGE | de | https://www.vital-konzept.ch/flowvita/lander
+H: Geschwollene Beine? Oft ist es das Lymphsystem.
+D: Pflanzlich. Vegan. In der Schweiz hergestellt.
+Schwere, geschwollene Beine am Abend? Oft liegt es nicht an zu viel Salz, sondern an einem trägen Lymphsystem. FlowVita unterstützt die natürliche Entwässerung, pflanzlich und in der Schweiz hergestellt.
+
+=== flowvita | ads 11 | maxdays 49 | VIDEO | de | https://www.vital-konzept.ch/flowvita/lander
+H: Drei Gründe, FlowVita heute zu versuchen.
+D: Pflanzlich. Vegan. In der Schweiz hergestellt.
+Schwere, geschwollene Beine am Abend? FlowVita unterstützt die natürliche Entwässerung – pflanzlich, vegan und in der Schweiz hergestellt.
+
+=== flowvita | ads 16 | maxdays 47 | VIDEO | de | https://www.vital-konzept.ch/flowvita/lander
+H: Schwere Beine? Oft ist es das Lymphsystem.
+D: Pflanzlich. Vegan. In der Schweiz hergestellt.
+Schwere, geschwollene Beine am Abend? Oft liegt es nicht an zu viel Salz, sondern an einem trägen Lymphsystem. FlowVita unterstützt die natürliche Entwässerung, pflanzlich und in der Schweiz hergestellt.
+
+=== flowvita | ads 1 | maxdays 33 | IMAGE | de | https://www.vital-konzept.ch/flowvita/lander
+H: Dein Lymphsystem hat keine Pumpe
+D: Natürliche Unterstützung fürs Lymphsystem
+Morgens aufgedunsen, abends schwer – und trotzdem trinkst du genug Wasser?
+
+Dein Lymphsystem hat keine eigene Pumpe. Es ist auf Bewegung und Unterstützung angewiesen.
+
+Die FlowVita Lymph-Tropfen sind eine flüssige Pflanzenmischung, die dein Lymphsystem natürlich unterstützt. Täglich 1 Pipette. Keine Diät, kein Aufwand.
+
+=== flowvita | ads 1 | maxdays 31 | IMAGE | de | https://www.vital-konzept.ch/flowvita/lander
+H: Aufgedunsen? Es ist oft nicht Fett
+D: Flüssige Kräuterextrakte
+Morgens das Gesicht, mittags der Bauch, abends die Beine: Fühlst du dich oft aufgedunsen und schwer?
+
+Viele denken sofort an Fett. Dabei spielt oft auch Flüssigkeit eine Rolle, und damit dein Lymphsystem.
+
+FlowVita Lymph-Tropfen sind flüssige Kräuterextrakte mit Birke, Löwenzahn, Brennnessel und Schachtelhalm. Einfach 1 Pipette täglich.
+
+=== fortivon | ads 7 | maxdays 126 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Der Grund, warum 50'000 Männer nicht mehr ohne wollen
+D: Die Wissenschaft dahinter, einfach erklärt.
+Immer mehr Männer über 40 tragen dasselbe unscheinbare Armband. Der Grund dafür ist einfacher, als man denkt – und schon nach wenigen Tagen spürbar.
+
+=== fortivon | ads 5 | maxdays 121 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Erkennen Sie das Original auf Anhieb?
+D: Verkauft von Fortivon. Keine Nachahmungen.
+Immer mehr Kopien von Fortivon tauchen online auf – oft für wenige Franken. Auf den ersten Blick kaum zu unterscheiden. Nach wenigen Wochen zeigt sich der Unterschied: Verarbeitung, Material, Haltbarkeit. Wer sicher gehen will, kauft direkt bei Fortivon.
+
+=== fortivon | ads 6 | maxdays 114 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Sie hat den Unterschied sofort gespürt.
+D: Original direkt vom Hersteller.
+Er war sich nicht sicher, ob es etwas bringt. Bis sie es bemerkt hat. Fortivon soll männliches Selbstvertrauen im Alltag unterstützen – dezent am Handgelenk, jeden Tag spürbar.
+
+=== fortivon | ads 6 | maxdays 105 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Das ist kein Stein. Das ist Wirkung.
+D: Hämatit-Magnet, spürbar in 72 Stunden.
+Viele Männer kennen das Gefühl: der Antrieb fehlt, das Verlangen ist leiser geworden. Fortivon nutzt die natürliche Wirkung von Hämatit, um die Durchblutung zu fördern – diskret am Handgelenk, spürbar im Alltag.
+
+=== fortivon | ads 5 | maxdays 99 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Original oder Fälschung? Der Test entscheidet.
+D: Original von Fortivon. Keine Kopie.
+Er tippt einmal drauf – und weiss sofort, ob es ein Original ist. Immer mehr günstige Kopien sind im Umlauf, die auf den ersten Blick kaum vom Original zu unterscheiden sind. Fortivon zeigt, worauf es wirklich ankommt.
+
+=== fortivon | ads 5 | maxdays 87 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Fälschung oder Original? So testest du's.
+D: Original Fortivon. Diskreter Versand. 60 Tage risikofrei.
+Im Umlauf sind viele Nachahmungen von Fortivon. Die meisten Käufer merken den Unterschied erst zu spät. Wir zeigen dir, woran du das Original in 3 Sekunden erkennst.
+
+=== fortivon | ads 2 | maxdays 81 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Das Armband, über das Men's Health spricht.
+D: Risikofrei testen – oder Sie zahlen nichts.
+Er hat aufgehört, Tabletten zu schlucken. Er trägt jetzt Fortivon™.
+Das Hämatit-Armband für Männer über 40 — mehr Energie, mehr Fokus, mehr Vitalität. Ohne Chemie. Ohne Nebenwirkungen. Einfach tragen.
+7 Tage. Oder Geld zurück.
+
+Erleben Sie wieder mehr Antrieb, mentale Klarheit und das Gefühl, bereit für den Tag zu sein.
+
+=== fortivon | ads 4 | maxdays 78 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Fälschung oder Original? So testest du's
+D: Diskreter Versand. 60 Tage Geld-zurück-Garantie.
+Viele Händler verkaufen Nachahmungen, die aussehen wie das Original — aber nicht dieselbe Qualität haben. Mit diesem einfachen Test erkennst du in Sekunden, was echt ist.
+
+=== fortivon | ads 5 | maxdays 75 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Fortivon. Es Armband. Es Standard.
+D: Heute 50 % Rabatt – direkt vom Hersteller.
+06:30. Kaffee auf dem Balkon, der Tag gehört noch dir. Fortivon ist das Armband, das du morgens anziehst und nicht mehr ablegst. Heute 50 % Rabatt.
+
+=== fortivon | ads 6 | maxdays 69 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Jeden Morgen an. Nie mehr ab.
+D: 60 Tage testen – ohne Risiko.
+Aufstehen. Anziehen. Losgehen.
+
+Fortivon ist ein Armband aus schwarzem Hämatit. Kühl am Morgen, nach ein paar Minuten auf deiner Körperwärme. Ein kleines Ritual, bevor der Tag beginnt.
+
+=== fortivon | ads 9 | maxdays 57 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Das Armband aus Hämatit. 30 Tage testen.
+D: Geld-zurück-Garantie.
+Hämatit-Armband mit poliertem, schwarzem Finish. Klares Design, das zu Hemd und T-Shirt passt. Teste es in Ruhe. Gefällt es dir nicht, bekommst du dein Geld zurück.
+
+=== fortivon | ads 1 | maxdays 53 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Stärke beginnt am Handgelenk.
+D: 72 Stunden testen. Oder Geld zurück.
+Früher warst du der Stärkere. Du weisst es. Und du willst dieses Gefühl zurück.
+
+Fortivon™ ist ein Armband aus polierten, schwarzen Hämatit-Steinen. Kein Gimmick, kein Versprechen auf Wunder. Nur ein Zeichen für dich selbst: Ab heute zählt wieder, wie du dich fühlst.
+
+Trag es 72 Stunden. Entscheide selbst. Oder das Geld zurück.
+
+50% Rabatt – nur für kurze Zeit.
+
+=== fortivon | ads 9 | maxdays 51 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Echt erkennt man sofort.
+D: Original Hämatit-Armband.
+Fälschung oder Original?
+
+Immer mehr Nachahmungen sind im Umlauf. Das Fortivon™ Hämatit-Armband ist das Original: polierte Steine, elastisch, angenehm zu tragen.
+
+Tragen Sie es 72 Stunden und entscheiden Sie selbst. Gefällt es Ihnen nicht, erhalten Sie Ihr Geld zurück.
+
+=== fortivon | ads 4 | maxdays 48 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Keine Pillen. Einfach tragen.
+D: Original Hämatit-Armband.
+Keine Pillen, kein Aufwand. Einfach anziehen und tragen.
+
+Das Fortivon™ Hämatit-Armband ist für Männer gemacht, die etwas Schlichtes und Echtes am Handgelenk wollen. Polierte Steine, elastisch, wasserfest.
+
+Jetzt für CHF 35.– statt CHF 70.–.
+
+=== fortivon | ads 11 | maxdays 45 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Fortivon – das Armband für ihn
+D: Elastisch, ohne Verschluss
+Manche Geschenke landen in der Schublade. Dieses nicht.
+Fortivon ist das schwarze Armband, das er jeden Tag tragen will – edel, elastisch und ohne Verschluss.
+Geliefert in einer edlen Box. Jetzt für CHF 35 statt CHF 70.
+
+=== fortivon | ads 3 | maxdays 42 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: 50% Rabatt. Garantie inklusive.
+D: 50% Rabatt, Garantie inklusive
+Viele Männer haben schon einiges ausprobiert, das am Ende in der Schublade gelandet ist.
+Darum machen wir es einfach: Fortivon kommt mit Garantie.
+So riskieren Sie keinen Franken.
+Jetzt mit 50% Rabatt: CHF 35 statt CHF 70.
+
+=== fortivon | ads 4 | maxdays 39 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Schmuck für Männer? Und ob.
+D: Schlicht, schwarz, robust
+Viele Männer tragen keinen Schmuck. Bis sie das richtige Stück finden.
+
+Fortivon ist ein schlichtes, schwarzes Armband aus robusten Gliedern – gemacht für die Werkstatt, die Baustelle und den Feierabend.
+
+Tragen Sie es und urteilen Sie selbst. Gefällt es Ihnen nicht, erhalten Sie Ihr Geld zurück.
+
+=== fortivon | ads 8 | maxdays 38 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Wirkung in nur 3 Minuten spürbar
+D: Magnetkraft am Handgelenk
+Viele Männer kennen das Gefühl — aber keiner spricht darüber.
+
+Die Energie lässt nach. Die Vitalität fehlt. Und niemand will deswegen zum Arzt.
+
+FORTIVON nutzt die Kraft der Magnete direkt am Handgelenk. Diskret, natürlich und ohne Umwege.
+
+Jetzt entdecken.
+
+=== fortivon | ads 1 | maxdays 34 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Er glaubte nicht daran. Bis jetzt.
+D: Diskreter Versand. 60 Tage Geld-zurück-Garantie.
+Mein Nachbar hat mir dieses Armband empfohlen. Ich war skeptisch. Nach zwei Wochen habe ich den Unterschied selbst gespürt.
+
+=== fortivon | ads 1 | maxdays 34 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Was Männer ab 40 nicht wissen
+D: Aus natürlichen Mineralsteinen
+Müde nach dem Aufstehen. Gelenke, die sich steifer anfühlen als früher. Und ein Bauch, der langsam grösser wird.
+
+Viele Männer ab 40 kennen das — aber kaum einer redet darüber.
+
+Fortivon ist ein Armband aus Naturstein, das einfach getragen wird. Keine Kapseln, keine Cremes, kein Aufwand.
+
+Jetzt entdecken — mit Geld-zurück-Versprechen
+
+=== fortivon | ads 5 | maxdays 31 | IMAGE | de | https://www.vital-konzept.ch/fortivon/adv
+H: Ohne Tabletten. Ohne Nebenwirkungen.
+D: Magnetisches Armband für Männer. Ohne Rezept. Ohne Nebenwirkungen.
+Keine Tabletten. Kein Rezept. Kein unangenehmes Gespräch beim Arzt.
+
+Viele Männer ab 40 suchen nach einer diskreten Lösung — ohne Chemie, ohne Nebenwirkungen, ohne Warten.
+
+Fortivon ist ein magnetisches Armband, das am Handgelenk getragen wird. Einfach anlegen und den Tag geniessen.
+
+Nicht überzeugt? Geld zurück.
+
+https://www.vital-konzept.ch/fortivon/adv
+
+=== glowvita | ads 6 | maxdays 40 | IMAGE | de | https://www.vital-konzept.ch/glowvita/adv
+H: Endlich wieder selbstsicher
+D: 30 Tage Geld-zurück-Garantie
+Endlich wieder Kleider tragen — ohne nachzudenken.
+Nicht weil sich etwas verstecken lässt. Sondern weil sich die Haut wirklich verändert hat.
+GlowVita Kollagen Körperlotion mit 14-fachem Kollagen-Komplex. Aktive Peptid-Technologie. Hergestellt in der Schweiz.
+Erste sichtbare Ergebnisse in 7 Tagen. 30 Tage Geld-zurück-Garantie.
+👇 Jetzt entdecken
+
+=== glowvita | ads 13 | maxdays 33 | IMAGE | de | https://www.vital-konzept.ch/glowvita/adv
+H: Straffe Haut beginnt mit Kollagen
+D: GlowVita™ Kollagen Bodylotion — Spürbar straffere Haut.
+Deine Haut fühlt sich schlaff an — egal welche Creme du benutzt?
+
+Das Problem ist nicht deine Routine. Es fehlt Kollagen.
+
+GlowVita Kollagen Bodylotion versorgt deine Haut mit 10-fachem Kollagengehalt und aktiver Proteintechnologie.
+
+✓ Strafft und festigt die Haut
+✓ Spendet intensive Feuchtigkeit
+✓ Zieht sofort ein — kein klebriges Gefühl
+
+Entdecke den Unterschied →
+
+=== glowvita | ads 8 | maxdays 30 | IMAGE | de | https://www.vital-konzept.ch/glowvita/adv
+H: Straffere Haut mit Kollagen-Pflege
+D: Natürliche Kollagen-Körperlotion für straffere, glattere Haut. 10-fach Collagen-Komplex. Jetzt 50 % sparen.
+Was viele nicht wissen: Herkömmliche Körperlotionen pflegen nur die Oberfläche. Die GlowVita Collagen Körperlotion wurde mit einem 10-fach Collagen-Komplex und aktiver Peptid-Technologie entwickelt – für eine Pflege, die spürbar tiefer geht. Formuliert mit Aloe Vera, Sheabutter, Grüntee-Extrakt und Jojobaöl, unterstützt sie die natürliche Hautelastizität und spendet intensive Feuchtigkeit. Für alle, die sich straffere, glattere Haut wünschen – ohne aggressive Chemikalien. Jetzt mit 50 % Rabatt und 30 Tage Geld-zurück-Garantie.
+
+=== goldglow | ads 8 | maxdays 33 | IMAGE | de | https://www.vital-konzept.ch/goldglow/adv
+H: Natürlich gebräunt — ohne Streifen, ohne Orangestich, ohne Sonne
+D: GoldGlow enthält unter anderem Beta-Carotin und wird einfach in ein Getränk gegeben. So entfällt das typische Auftragen klassischer Selbstbräuner komplett: kein Verreiben, keine Handschuhe und keine ungleichmässigen Stellen durch falsches Auftragen. Die Formel ist für die tägliche Anwendung e...
+Sie hat schon zwei Selbstbräuner probiert. Beide haben Flecken hinterlassen, die sie erst Stunden später im Spiegel bemerkt hat. Jetzt trägt sie gar nichts mehr auf die Haut auf — sie gibt einfach ein paar Tropfen in ihr Getränk. Der Unterschied liegt darin, wie GoldGlow angewendet wird.
+
+=== goldglow | ads 2 | maxdays 33 | VIDEO | de | https://www.vital-konzept.ch/goldglow/adv
+H: Natürlich gebräunt — ohne Streifen, ohne Orangestich, ohne Sonne
+D: GoldGlow enthält unter anderem Beta-Carotin und wird einfach in ein Getränk gegeben. So entfällt das typische Auftragen klassischer Selbstbräuner komplett: kein Verreiben, keine Handschuhe und keine ungleichmässigen Stellen durch falsches Auftragen. Die Formel ist für die tägliche Anwendung entwickelt und kommt ganz ohne Sonne oder UV-Belastung aus.
+Sie hat schon zwei Selbstbräuner probiert. Beide haben Flecken hinterlassen, die sie erst Stunden später im Spiegel bemerkt hat. Jetzt trägt sie gar nichts mehr auf die Haut auf — sie gibt einfach ein paar Tropfen in ihr Getränk. Der Unterschied liegt darin, wie GoldGlow angewendet wird.
+
+=== herbaflex | ads 8 | maxdays 50 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: 12 Jahre Knieschmerzen – bis sich alles änderte.
+D: Für mehr Beweglichkeit im Alltag – mit Hyaluronsäure.
+Zwölf Jahre lang war jeder Schritt eine Herausforderung. Treppen, Spaziergänge oder einfaches Aufstehen wurden zur Belastung. Bevor ich einer Operation zustimmte, wollte ich noch eine andere Möglichkeit ausprobieren. Genau dort begann für mich der Unterschied.
+
+=== herbaflex | ads 6 | maxdays 50 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: 12 Jahre Knieschmerzen – dann kam der Unterschied.
+D: Von Orthopäden empfohlene Gelenkcreme mit Hyaluronsäure – ohne OP, ohne Risiko.
+12 Jahre lang habe ich mit meinen Knien gekämpft. Treppen, Spaziergänge, selbst Aufstehen – alles hat wehgetan. Der Arzt sprach von einer Operation. Ich wollte es zuerst mit dieser Gelenkcreme versuchen. Schon nach kurzer Zeit habe ich den Unterschied gespürt – ganz ohne OP, ohne Risiko.
+
+=== herbaflex | ads 6 | maxdays 47 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Diese Gelenkcreme wurde im TV gezeigt – jetzt knapp
+D: Bekannt aus dem TV – aktuell stark gefragt.
+Nach einem TV-Auftritt ist die Nachfrage nach dieser Gelenkcreme mit Hyaluronsäure deutlich gestiegen. Die aktuelle Lieferung im Lager ist bereits knapp – wer sie testen möchte, sollte nicht zu lange warten.
+
+=== herbaflex | ads 15 | maxdays 46 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Nur heute: 4 Cremes gratis dazu
+D: Von orthopädischen Experten empfohlen.
+Gelenkschmerzen gehören für viele einfach zum Älterwerden dazu. Muss das so sein? Herbaflex kombiniert Hyaluronsäure mit Nanotechnologie – aktuell mit 50% Rabatt und 4 Cremes gratis beim Kauf einer.
+
+=== herbaflex | ads 6 | maxdays 44 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Gelenkschmerzen sind kein Schicksal
+D: Von Orthopäden empfohlen.
+Gelenkschmerzen gehören für viele einfach zum Älterwerden dazu. Muss das so sein? Die Kombination aus Hyaluronsäure und Nanotechnologie in Herbaflex zeigt: nicht zwingend.
+
+=== herbaflex | ads 6 | maxdays 43 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Knieschmerzen kommen selten vom Alter
+D: Ohne Operation, ohne Kleben
+Knieschmerzen werden oft aufs Alter geschoben. Meistens steckt aber ein anderer Grund dahinter. Herbaflex setzt genau dort an – aktuell mit 50% Rabatt und 4 Cremes gratis.
+
+=== herbaflex | ads 6 | maxdays 42 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Knieschmerzen kommen selten vom Alter
+D: Zieht schnell ein, fettet nicht
+Knieschmerzen werden oft einfach aufs Alter geschoben. Oft steckt aber eine andere Ursache dahinter – die Gelenkflüssigkeit lässt nach. Herbaflex mit Hyaluronsäure setzt genau dort an.
+
+=== herbaflex | ads 2 | maxdays 41 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Warum Ihr Knie morgens steifer wird
+D: Zieht schnell ein, fettet nicht
+Warum wird Ihr Knie jeden Morgen steifer? Es liegt oft nicht am Alter, sondern an der nachlassenden Gelenkflüssigkeit. Herbaflex mit Hyaluronsäure setzt genau dort an – 4 Wochen, 4 spürbare Veränderungen.
+
+=== herbaflex | ads 1 | maxdays 40 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Steife Gelenke am Morgen? Nicht mehr nötig.
+D: Zieht schnell ein, fettet nicht
+Steife Gelenke am Morgen werden oft einfach aufs Alter geschoben. Oft steckt aber eine andere Ursache dahinter – die Gelenkflüssigkeit lässt nach. Herbaflex wurde entwickelt, um genau hier anzusetzen.
+
+=== herbaflex | ads 8 | maxdays 40 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Bevor Sie an eine Operation denken
+D: Empfohlen von 6'000 Spezialisten
+Viele denken bei Knieschmerzen zuerst an eine Operation. Herbaflex setzt vorher an: mit Hyaluronsäure, die den Knorpel gezielt unterstützt. Über 6'000 Gelenkspezialisten empfehlen diesen Ansatz.
+
+=== herbaflex | ads 3 | maxdays 38 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Endlich Schluss mit den Knieschmerz-Rechnungen
+D: Stoppt die wiederkehrenden Kosten
+Physiotherapie, Spritzen, Cremes, Facharzttermine – die Rechnungen bei Knieschmerzen hören nie auf. Herbaflex setzt an der Ursache an, nicht nur am Symptom. Über 6'000 Gelenkspezialisten empfehlen diesen Ansatz.
+
+=== herbaflex | ads 2 | maxdays 37 | DCO | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Natürliche Linderung für deine Gelenke
+D: Gelenkcreme mit Hyaluronsäure & Glucosamin
+Nicht jede Gelenkcreme ist gleich. Herbaflex setzt auf eine durchdachte Kombination aus Hyaluronsäure, Glucosamin und Ingwer – entwickelt für Menschen, die ihren Gelenken wieder mehr Ruhe geben wollen.
+
+=== herbaflex | ads 9 | maxdays 37 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Steife Knie – muss es wirklich eine Operation sein?
+D: Herbaflex ist eine von Orthopäden empfohlene Gelenkcreme mit Hyaluronsäure. Dank Nanotechnologie zieht sie tief in die Haut ein und unterstützt die natürliche Beweglichkeit Ihrer Gelenke – ohne Nebenwirkungen, ohne Abhängigkeit von Schmerzmitteln.
+Mit 66 sagte mir der Arzt: "Wir müssen Ihr Knie operieren." Ich wollte es zuerst anders versuchen. Diese Gelenkcreme mit Hyaluronsäure hat meinen Knien die Unterstützung gegeben, die ihnen gefehlt hat – ganz ohne OP, ohne Risiko, ohne Reha.
+
+=== herbaflex | ads 2 | maxdays 37 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: In wenigen Tagen spürbar weniger Beschwerden
+D: Ohne OP, ohne Tabletten
+Margarethe (67) hatte jahrelang mit steifen, schmerzenden Knien zu kämpfen – bis sie Herbaflex entdeckte. Die Hyaluronsäure-Gelenkcreme wird von vielen Kundinnen und Kunden für ihre spürbare Wirkung geschätzt. Über 7'000 zufriedene Nutzer vertrauen bereits darauf.
+
+=== herbaflex | ads 8 | maxdays 35 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Was Orthopäden vor der Operation empfehlen
+D: Von Orthopäden empfohlen
+Viele glauben, bei Gelenkschmerzen führe kein Weg an einer Operation vorbei. Über 6'000 Gelenkspezialisten sehen das anders. Herbaflex mit Hyaluronsäure unterstützt den Knorpel genau dort, wo Schmerzen entstehen.
+
+=== herbaflex | ads 1 | maxdays 34 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Operation ist nicht die einzige Lösung
+D: Ohne Operation, ohne Reha-Zeit
+Viele glauben, bei Gelenkschmerzen führe kein Weg an einer Operation vorbei. Über 6.000 Gelenkspezialisten sehen das anders. Herbaflex mit Hyaluronsäure unterstützt den Knorpel dort, wo Schmerzen entstehen, ganz ohne Skalpell.
+
+=== herbaflex | ads 5 | maxdays 33 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Spürbare Linderung in 2 Minuten
+D: Spürbare Wirkung in 2 Minuten
+Ihre Ärzte sprechen von einer Operation. Über 6000 Gelenkspezialisten setzen zuerst auf Herbaflex. Hyaluronsäure wirkt direkt dort, wo es wehtut, spürbar innert Minuten.
+
+=== herbaflex | ads 1 | maxdays 32 | DCO | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Spürbare Linderung in 2 Minuten
+D: Spürbare Wirkung in 2 Minuten
+Steife Gelenke bestimmen nicht Ihren Tag. Herbaflex wirkt gezielt im Gelenkgewebe, spürbare Linderung in nur 2 Minuten.
+
+=== herbaflex | ads 2 | maxdays 31 | IMAGE | de | https://www.vital-konzept.ch/herbaflex/adv
+H: Wieder gerne Treppen steigen
+D: Mit Hyaluronsäure für Gelenke
+Physiotherapie, Spritzen, Termine beim Facharzt – und die Rechnungen hören nicht auf.
+Viele Menschen über 50 geben jedes Jahr viel Geld für ihre Knie aus, oft nur für die Symptome.
+Herbaflex ist eine Gelenkcreme mit Hyaluronsäure, die du einfach zu Hause aufträgst.
+Sanfte Pflege für Knie und Gelenke – ganz ohne Termin.
+
+=== lymphoria | ads 5 | maxdays 39 | VIDEO | de | https://www.vital-konzept.ch/lymphoria/adv
+H: Das ist kein Fett. Das ist Stau.
+D: Unterstützt den natürlichen Lymphfluss — spürbar weniger Schweregefühl.
+Bauch in den Wechseljahren, obwohl sich sonst nichts verändert hat? Oft ist es nicht Fett, sondern gestaute Flüssigkeit im Gewebe. Lymphoria unterstützt die natürliche Drainage.
+
+=== lymphoria | ads 5 | maxdays 36 | IMAGE | de | https://www.vital-konzept.ch/lymphoria/adv
+H: Das ist kein Fett. Das ist Stau.
+D: Pflanzliche Tropfen für die Morgenroutine
+Bauch in den Wechseljahren, obwohl sich sonst nichts verändert hat? Oft ist es nicht Fett, sondern gestaute Flüssigkeit im Gewebe. Lymphoria unterstützt den natürlichen Lymphfluss – ein paar Tropfen am Morgen, mehr braucht es nicht.
+
+=== lymphoria | ads 3 | maxdays 33 | VIDEO | de | https://www.vital-konzept.ch/lymphoria/adv
+H: Das ist kein Fett. Das ist Stau.
+D: Unterstützt den natürlichen Lymphfluss
+Der Bauch wird runder, die Haut spannt, obwohl du nichts geändert hast? Oft ist das nicht Fett, sondern gestaute Flüssigkeit im Gewebe. Lymphoria unterstützt den natürlichen Lymphfluss – ein paar Tropfen am Morgen.
+
+=== mannpulse | ads 15 | maxdays 48 | IMAGE | de | https://www.vital-konzept.ch/mannpulse/adv
+H: Hart in 3 Minuten — ohne Tablette.
+D: MannPulse stimuliert die Prostata direkt und verbessert die Durchblutung im Beckenbereich — der häufigste, aber selten erklärte Grund für nachlassende Erektion nach 50. Nicht-pharmakologisch, von Urologen empfohlen, diskret lieferbar.
+Viele Männer über 55 merken es erst, wenn es schon länger so ist: Die Erektion kommt später. Oder gar nicht mehr. Und die Standardantwort vom Arzt lautet: «Das ist normal in Ihrem Alter.»
+
+Aber das stimmt nicht ganz.
+
+Nach 50 verändert sich die Durchblutung im Beckenbereich. Die Prostata wächst — unmerklich, aber konstant — und drückt dabei auf Nerven und Blutgefässe, die genau die Reaktion steuern, die Sie brauchen. Das ist keine Schwäche. Das ist Anatomie.
+
+Pillen bekämpfen das Symptom. Aber das Problem bleibt.
+
+MannPulse setzt anders an: Durch gezielte Prostatastimulation wird die Durchblutung direkt dort aktiviert, wo sie gebraucht wird — ohne Wirkstoff, ohne Wartezeit, ohne Arztrezept.
+
+Diskrete Lieferung. Einfache Anwendung. Kein Abo.
+
+→ Jetzt informieren
+
+=== mannpulse | ads 9 | maxdays 40 | IMAGE | de | https://www.vital-konzept.ch/mannpulse/adv
+H: Neue Technologie für mehr Vitalität
+D: Bewährte Technologie aus der Urologie — jetzt für zu Hause.
+Viele Männer über 40 kennen das Gefühl: Die Energie lässt nach, die Leistungsfähigkeit sinkt.
+Mannpulse nutzt eine bewährte Technologie, die von Urologen eingesetzt wird — jetzt auch für die Anwendung zu Hause.
+Kompakt, diskret und einfach in der Handhabung.
+👉 Mehr erfahren über den Link
+
+=== mannpulse | ads 11 | maxdays 37 | IMAGE | de | https://www.vital-konzept.ch/mannpulse/adv
+H: Black Friday: 50 % Rabatt auf Mannpulse™
+D: Diskretes 3-in-1-Gerät für Männer. Ohne Medikamente.
+Mannpulse™ vereint drei Funktionen in einem diskreten Gerät für zu Hause.
+Kein Rezept, kein Arztbesuch – einfach regelmässig anwenden und die Wirkung spüren.
+Jetzt im Black Friday Sale: 50 % Rabatt.
+
+=== mannpulse | ads 5 | maxdays 33 | IMAGE | de | https://www.vital-konzept.ch/mannpulse/adv
+H: 15 Minuten am Tag. 60 Tage Garantie.
+D: Mikro-Vibrationen in 3 Zonen.
+Ab 40 verändert sich der Körper — leise, aber spürbar.
+
+Die Durchblutung im Beckenbereich nimmt ab. Energie und Vitalität lassen nach. Viele Männer merken es, sprechen aber nicht darüber.
+
+Mannpulse arbeitet mit gezielten Mikro-Vibrationen in 3 Zonen gleichzeitig. 15–20 Minuten am Tag reichen, um die natürliche Durchblutung zu unterstützen.
+
+Medizinisches Silikon. Wasserdicht. Kein Rezept nötig.
+
+60 Tage testen — oder Geld zurück. → Jetzt entdecken
+
+=== maxrise | ads 2 | maxdays 114 | IMAGE | de | https://www.vital-konzept.ch/maxrise/adv
+H: Ohne Tabletten. Ohne Rezept. Diskret.
+D: Natürliche Unterstützung. Diskret. Einfach.
+«Ich wollte keine Tabletten mehr – die Nebenwirkungen waren mir zu unsicher.» Dann habe ich MaxRise entdeckt: ein diskretes Spray mit natürlichen Wirkstoffen wie Teufelskralle und L-Arginin. Einfach anwenden, ohne Rezept, ohne dass jemand etwas merkt.
+
+=== maxrise | ads 4 | maxdays 112 | IMAGE | de | https://www.vital-konzept.ch/maxrise/adv
+H: 50% Rabatt – nur heute gültig
+D: Natürliches Spray. Diskret. Mit Garantie.
+MaxRise ist ein Spray mit natürlichen Wirkstoffen wie Bockshornklee, Ginseng und L-Arginin – einfach anzuwenden, diskret verpackt. Aktuell mit 50% Rabatt erhältlich, nur für kurze Zeit.
+
+=== maxrise | ads 1 | maxdays 109 | IMAGE | de | https://www.vital-konzept.ch/maxrise/adv
+H: Natürliches Spray für Männer
+D: Natürliches Spray. Diskret. Mit Garantie.
+Viele Männer suchen nach einer natürlichen Alternative zu Tabletten. MaxRise kombiniert pflanzliche Inhaltsstoffe in einem einfach anzuwendenden Spray – diskret geliefert und aktuell mit 50 % Rabatt.
+
+=== maxrise | ads 3 | maxdays 105 | IMAGE | de | https://www.vital-konzept.ch/maxrise/adv
+H: Ohne Tabletten. Ohne Nebenwirkungen. In 39 Sekunden.
+D: Viele Männer über 50 suchen eine Alternative zu herkömmlichen Mitteln – ohne Rezept, ohne Nebenwirkungen. MaxRise ist ein diskretes Mundspray mit natürlichen Wirkstoffen (Teufelskralle, L-Arginin), das in etwa 39 Sekunden wirkt und bis zu 4 Stunden anhält. Direkt und diskret nach Hause gelief...
+«Ich wollte keine Tabletten mehr. Die Nebenwirkungen waren schlimmer als das Problem selbst.»
+
+Dann habe ich MaxRise entdeckt. Ein diskretes Spray mit natürlichen Wirkstoffen. Wirkt in 39 Sekunden – ohne Rezept, ohne Nebenwirkungen, ohne dass jemand etwas wissen muss.
+
+Meine Frau hat neulich gesagt: «Ich erkenne meinen Mann wieder.»
+
+Es muss nicht so bleiben.
+
+=== maxrise | ads 3 | maxdays 98 | IMAGE | de | https://www.vital-konzept.ch/maxrise/adv
+H: Bis zu 4 Stunden Wirkung
+D: Pflanzlich. Diskret geliefert.
+Kein Stress, keine Uhr im Kopf. MaxRise unterstützt mit Tongkat Ali, Teufelskralle und L-Arginin auf natürliche Weise deine Ausdauer – diskret als Spray, ganz ohne Tabletten.
+
+=== maxrise | ads 1 | maxdays 95 | IMAGE | de | https://www.vital-konzept.ch/maxrise/adv
+H: Natürliche Unterstützung, diskret
+D: Pflanzlich. Diskret geliefert. Mit Garantie.
+Viele Männer suchen eine natürliche Alternative zu Tabletten. MaxRise ist ein pflanzliches Spray mit Bockshornklee, Oryza Sativa und L-Arginin – einfach angewendet, diskret geliefert.
+
+=== maxrise | ads 3 | maxdays 94 | IMAGE | de | https://www.vital-konzept.ch/maxrise/adv
+H: Wirkt bereits in 43 Sekunden
+D: Diskret, pflanzlich, sofort einsetzbar.
+Viele Männer setzen auf Tabletten – dabei gibt es eine diskretere Lösung. MaxRise ist ein pflanzliches Spray, das direkt vor Ort wirkt und laut Erfahrungsberichten innert Sekunden spürbar sein soll.
+
+=== maxrise | ads 2 | maxdays 86 | IMAGE | de | https://www.vital-konzept.ch/maxrise/adv
+H: Schluss mit Männerbrust – dank Cortisol-Regulierung
+D: Gegen Männerbrust – pflanzlich, diskret.
+Diäten und Training allein bringen bei Männerbrust oft nichts – weil Cortisol eine grosse Rolle spielt. MaxRise unterstützt mit Bockshornklee und L-Arginin auf natürliche Weise die Hormonbalance. Einfach als Spray, diskret anwendbar.
+
+=== maxrise | ads 1 | maxdays 36 | DPA | de | https://www.vital-konzept.ch/maxrise/adv
+H: {{product.name}}
+D: 
+«Ich wollte keine Tabletten mehr. Die Nebenwirkungen waren schlimmer als das Problem selbst.»
+
+Dann habe ich MaxRise entdeckt. Ein diskretes Spray mit natürlichen Wirkstoffen. Wirkt in 39 Sekunden – ohne Rezept, ohne Nebenwirkungen, ohne dass jemand etwas wissen muss.
+
+Meine Frau hat neulich gesagt: «Ich erkenne meinen Mann wieder.»
+
+Es muss nicht so bleiben.
+
+=== nagelvita | ads 6 | maxdays 96 | IMAGE | de | https://www.vital-konzept.ch/nagelvita/adv
+H: Nagelpilz bekämpfen – ohne Cremes, ohne Pillen
+D: Bis zu 7 Tage Testphase
+Cremes abgesetzt, Pillen vergessen – und der Nagelpilz war trotzdem noch da? Das FungiFix Spray mit Bienenpropolis wurde extra für hartnäckige Fälle entwickelt. Ein Sprüh pro Tag, keine Salben, keine Tabletten.
+
+=== nagelvita | ads 4 | maxdays 87 | IMAGE | de | https://www.vital-konzept.ch/nagelvita/adv
+H: Verfärbte Nägel? Das hilft wirklich.
+D: Mit natürlichem Bienengift
+Verfärbte, brüchige Nägel? NagelVita Nagelspray mit Bienengift wirkt direkt am Nagel – einfach täglich aufsprühen, ganz ohne Tabletten.
+
+=== nagelvita | ads 1 | maxdays 84 | IMAGE | de | https://www.vital-konzept.ch/nagelvita/adv
+H: Nagelpilz kommt zurück – wissen Sie warum?
+D: Ehrlicher Produktvergleich 2026
+8 von 10 Nagelpilz-Behandlungen schlagen fehl – meist weil zu früh abgesetzt wird oder der Wirkstoff nicht tief genug vordringt. Wir haben die 5 meistgenutzten Produkte 2026 verglichen. Das Ergebnis überrascht.
+
+=== nagelvita | ads 6 | maxdays 84 | IMAGE | de | https://www.vital-konzept.ch/nagelvita/adv
+H: In nur 2 Tagen sichtbar besser
+D: Sichtbare Resultate nach 2 Tagen
+Wie in der Höhle der Löwen Schweiz gezeigt: Ein Spray, das Nagelpilz direkt an der Wurzel bekämpft – erste Veränderungen bereits nach 2 Tagen sichtbar.
+
+=== nagelvita | ads 6 | maxdays 81 | IMAGE | de | https://www.vital-konzept.ch/nagelvita/adv
+H: Nagelpilz? Nicht mehr lange.
+D: Wirkt gezielt gegen Nagelpilz
+Verfärbte, brüchige Nägel sind kein Schicksal. NagelVita FungiFix mit Bienenpropolis wirkt gezielt gegen Nagelpilz. Einfach täglich aufsprühen, keine Cremes, keine Pillen.
+
+=== nagelvita | ads 6 | maxdays 75 | IMAGE | de | https://www.vital-konzept.ch/nagelvita/adv
+H: In 7 Tagen sichtbar dickere Nägel
+D: In Tagen sichtbar besser
+Kein Eincremen, keine Wartezeit beim Arzt. FungiFix wird täglich aufgesprüht und wirkt direkt an der Nagelwurzel – erste Veränderungen zeigen sich oft schon nach wenigen Tagen.
+
+=== nagelvita | ads 8 | maxdays 72 | IMAGE | de | https://www.vital-konzept.ch/nagelvita/adv
+H: Nagelpilz weg in 48 Stunden – ganz ohne Salbe
+D: In 48 Stunden sichtbar besser
+FungiFix mit Bienenpropolis wird einfach täglich aufgesprüht – keine Salbe, kein Rezept. Erste Veränderungen zeigen viele Anwenderinnen bereits nach 48 Stunden.
+
+=== nagelvita | ads 7 | maxdays 69 | IMAGE | de | https://www.vital-konzept.ch/nagelvita/adv
+H: Nagelpilz weg in 48 Stunden
+D: 60 Tage Geld-zurück-Garantie
+FungiFix mit Bienenpropolis wird einfach täglich aufgesprüht. Kein Eincremen, kein Rezept. Über 200000 Schweizerinnen und Schweizer haben es bereits ausprobiert, viele berichten von ersten Veränderungen innert 48 Stunden.
+
+=== nagelvita | ads 7 | maxdays 67 | IMAGE | de | https://www.vital-konzept.ch/nagelvita/adv
+H: Nagelpilz bekämpfen – ohne Cremes, ohne Pillen
+D: Bis zu 7 Tage bis zur sichtbaren Besserung
+Cremes abgesetzt, Pillen vergessen – und der Nagelpilz war trotzdem noch da? FungiFix mit Bienenpropolis wurde für hartnäckige Fälle entwickelt. Einmal täglich sprühen, keine Salben, keine Geräte.
+
+=== nagelvita | ads 5 | maxdays 64 | IMAGE | de | https://www.vital-konzept.ch/nagelvita/adv
+H: 10 Jahre Nagelpilz. Jetzt sichtbar besser.
+D: Ohne Cremes oder Pillen
+"10 Jahre Nagelpilz. Cremes, Pillen, nichts hat wirklich geholfen." – so beginnt die Geschichte hinter NagelVita. Ein Spray, täglich angewendet, ohne Pillen oder Salben. Jetzt selbst testen.
+
+=== nagelvita | ads 6 | maxdays 52 | IMAGE | de | https://www.vital-konzept.ch/nagelvita/adv
+H: Wie im Schweizer Fernsehen gesehen
+D: Wie im Schweizer TV gesehen
+Wie in der Höhle der Löwen Schweiz gesehen: FungiFix mit Bienenpropolis wirkt gezielt gegen Nagelpilz – einfach täglich aufsprühen, kein Umweg über Salbe oder Rezept.
+
+=== nagelvita | ads 1 | maxdays 49 | DPA | de | https://www.vital-konzept.ch/nagelvita/adv
+H: {{product.name}}
+D: 
+Schuhe aus, Socken aus – und wieder dieser Blick auf den Nagel, den du am liebsten versteckst. Cremes und Lacke hast du probiert, ohne sichtbaren Erfolg. NagelVita mit Bienenpropolis unterstützt die tägliche Pflege genau dort, wo sie gebraucht wird. Einfach anzuwenden, ganz diskret zuhause.
+👉 Jetzt Verfügbarkeit prüfen
+
+=== nagelvita | ads 1 | maxdays 40 | DPA | de | https://www.vital-konzept.ch/nagelvita/adv
+H: VitalLeben
+D: 
+Schuhe aus, Socken aus – und wieder dieser Blick auf den Nagel, den du am liebsten versteckst. Cremes und Lacke hast du probiert, ohne sichtbaren Erfolg. NagelVita mit Bienenpropolis unterstützt die tägliche Pflege genau dort, wo sie gebraucht wird. Einfach anzuwenden, ganz diskret zuhause.
+👉 Jetzt Verfügbarkeit prüfen
+
+=== nervara | ads 5 | maxdays 76 | IMAGE | de | https://www.vital-konzept.ch/nervara/adv2
+H: Mehr Gefühl in nur 72 Stunden!
+D: Spüre den Unterschied schon nach wenigen Tagen und gewinne mehr Sicherheit im Alltag. Entdecke, wie sich deine Sensibilität Schritt für Schritt verbessert.
+Leidest du unter Taubheitsgefühlen oder Nervenbeschwerden, die dich im Alltag einschränken? Viele Anwender berichten bereits innerhalb von 72 Stunden von einer spürbar verbesserten Sensibilität. Geh wieder sicherer, nimm mehr wahr und geniesse den Alltag – auf natürliche Weise.
+
+=== nervara | ads 1 | maxdays 34 | IMAGE | de | https://www.vital-konzept.ch/nervara/adv2
+H: Bis zu 50% Rabatt – nur solange Vorrat reicht
+D: Bis zu 50% Rabatt – jetzt sichern.
+Kribbeln, Brennen und Taubheit in Füssen, Beinen oder Hüfte – viele kennen das Gefühl, keinen festen Boden mehr zu spüren. Nervara™ wird direkt eingecremt, ohne Tabletten, ohne Chemie. Aktuell mit reduziertem Lagerbestand zu einem stark vergünstigten Preis erhältlich.
+
+=== nervara | ads 1 | maxdays 34 | IMAGE | de | https://www.vital-konzept.ch/nervara/adv2
+H: Linderung spürbar in 30 Sekunden
+D: 60 Tage Geld-zurück-Garantie.
+Brennende Füsse am Abend, Kribbeln beim Gehen, taube Zehen – viele kennen dieses Gefühl. Nervara wird direkt auf die Haut aufgetragen und hilft, Beschwerden spürbar zu beruhigen.
+
+=== nervara | ads 1 | maxdays 33 | VIDEO | de | https://www.vital-konzept.ch/nervara/adv2
+H: Nervenschmerzen spürbar lindern – ganz ohne Tabletten
+D: Natürliche Formel. Einfach einreiben, spürbare Wirkung.
+Kribbeln, Brennen, Taubheit in den Füssen – viele kennen das seit Jahren. Nervara™ ist eine Creme zum Einreiben, ohne Tabletten und ohne Chemie.
+
+=== nervara | ads 3 | maxdays 32 | IMAGE | de | https://www.vital-konzept.ch/nervara/adv2
+H: Einmassieren statt schlucken
+D: 60 Tage Geld-zurück-Garantie
+Magnesium probiert. Vitamine probiert. Fussbäder, warme Socken, Hochlagern.
+
+Und trotzdem kommen das Kribbeln und Brennen in den Füssen immer wieder.
+
+Nervara geht einen anderen Weg: Die Creme wird direkt dort einmassiert, wo man es spürt. Nichts zum Schlucken, nichts, was erst durch den Magen muss.
+
+Capsaicin, Menthol und MSM sorgen für ein wärmendes, dann kühlendes Gefühl, das viele als wohltuend empfinden.
+
+60 Tage testen – mit Geld-zurück-Garantie.
+
+=== nervara | ads 1 | maxdays 31 | IMAGE | de | https://www.vital-konzept.ch/nervara/adv2
+H: Kein Vitamin. Direkt auf die Haut.
+D: Einmassieren statt schlucken
+Viele greifen bei Kribbeln und Brennen zuerst zu Vitamin B12. Bei einem Mangel ist das sinnvoll, aber es wirkt langsam, über Wochen.
+
+Und was tun Sie am Abend, wenn die Füsse brennen und an Schlaf nicht zu denken ist?
+
+Nervara setzt dort an, wo Sie es spüren: direkt auf der Haut. Capsaicin, Menthol und MSM sorgen für ein wärmendes, dann kühlendes Gefühl, das viele als spürbar beruhigend beschreiben.
+
+Kein Vitamin. Keine Tablette. Einfach einmassieren.
+
+👉 Jetzt 60 Tage risikofrei testen.
+
+=== nervara | ads 7 | maxdays 31 | IMAGE | de | https://www.vital-konzept.ch/nervara/adv2
+H: Weniger Brennen und Kribbeln
+D: 60 Tage Geld zurück Garantie
+Brennende Füsse am Abend, Kribbeln beim Gehen, ein taubes Gefühl in den Zehen. Viele kennen dieses Gefühl. Nervara wird direkt auf die Haut aufgetragen und hilft, solche Beschwerden spürbar zu beruhigen.
+
+=== nuvell | ads 10 | maxdays 64 | IMAGE | de | https://www.vital-konzept.ch/nuvell/adv
+H: Warum der Bauch nie mitmacht.
+D: Ab einem gewissen Alter verlangsamt sich der Stoffwechsel spürbar — besonders im Bauchbereich reagiert der Körper kaum noch auf Diät oder Training. Nuvell wurde entwickelt, um genau hier anzusetzen: eine natürliche Rezeptur, die den trägen Stoffwechsel sanft reaktiviert, ganz ohne strenge Di...
+Diät, Sport, Verzicht — und der Bauch bewegt sich trotzdem nicht? Das liegt selten am Willen. Meist ist es der Stoffwechsel, der sich verlangsamt hat. Eine Kundin beschrieb es so: "Ich habe alles versucht, nur mein Bauch nicht."
+
+=== nuvell | ads 6 | maxdays 52 | IMAGE | de | https://www.vital-konzept.ch/nuvell/adv
+H: Stoffwechsel-Tropfen für die Nacht
+D: Thermo-Aktiv-Tropfen für die Nacht
+Tagsüber klappt alles. Und um 21 Uhr steht man trotzdem wieder vor dem Kühlschrank.
+
+Das hat selten mit fehlendem Willen zu tun. Stress, unregelmässige Mahlzeiten und wenig Schlaf machen den Abend oft zur schwierigsten Zeit des Tages.
+
+Darum setzen viele auf eine einfache Abendroutine: die Thermo-Aktiv-Tropfen von Nuvell. Mit Grüntee-Extrakt, Garcinia Cambogia und Chrom.
+
+Aktuell 35 CHF statt 70 CHF. Zahlung bei Lieferung.
+
+=== nuvell | ads 4 | maxdays 51 | IMAGE | de | https://www.vital-konzept.ch/nuvell/adv
+H: Warum Verzicht selten funktioniert
+D: Natürliche Tropfen für jeden Tag
+Tagsüber läuft alles nach Plan. Und dann, am Abend, steht man plötzlich wieder vor dem Kühlschrank.
+
+Das hat selten mit fehlendem Willen zu tun. Schlaf, Stress und unregelmässiges Essen hängen zusammen – und genau deshalb hilft eine feste Routine mehr als jeder Vorsatz.
+
+Nuvell ist ein Nahrungsergänzungsmittel in Tropfenform mit L-Carnitin, Cholin, Grüntee-Extrakt und Chrom. Kein Wundermittel – sondern ein kleiner, fester Teil deines Alltags, zusammen mit ausgewogener Ernährung und Bewegung.
+
+👉 Jetzt mehr erfahren
+
+=== nuvell | ads 5 | maxdays 49 | IMAGE | de | https://www.vital-konzept.ch/nuvell/adv
+H: Zwei Tropfen vor dem Essen
+D: Zwei Tropfen vor jeder Mahlzeit
+Tagsüber klappt alles. Und um 21 Uhr steht man trotzdem wieder vor dem Kühlschrank.
+
+Das hat selten mit fehlendem Willen zu tun. Unregelmässige Mahlzeiten, Stress und wenig Schlaf machen den Abend oft zur schwierigsten Zeit des Tages.
+
+Darum setzen viele auf ein kleines, festes Ritual: zwei Tropfen Nuvell vor dem Essen – ein bewusster Moment, bevor man zugreift.
+
+Mit Chrom, das zur Aufrechterhaltung eines normalen Blutzuckerspiegels beiträgt.
+
+Aktuell mit 50% Rabatt.
+
+=== nuvell | ads 9 | maxdays 45 | IMAGE | de | https://www.vital-konzept.ch/nuvell/adv
+H: Tropfen statt Diätplan
+D: Zahlung bei Lieferung
+Wieder eine Diät abgebrochen? Das liegt selten an fehlender Disziplin, sondern oft an Plänen, die nicht in den Alltag passen.
+
+Nuvell setzt auf eine einfache Routine: pflanzliche Tropfen mit Grüntee-Extrakt, Garcinia Cambogia und Chrom. Chrom trägt zu einem normalen Stoffwechsel bei.
+
+Kein Shake, kein Mixen, kein Diätplan.
+
+=== nuvell | ads 7 | maxdays 42 | IMAGE | de | https://www.vital-konzept.ch/nuvell/adv
+H: Stoffwechsel-Tropfen mit Chrom
+D: Zahlung bei Lieferung
+Shakes, die man nach zwei Wochen nicht mehr sehen kann. Kapseln, die man vergisst. Diätbücher, die im Regal verstauben.
+
+Nuvell ist bewusst einfach: Tropfen, ohne Mixen, ohne Kalorienzählen, ohne komplizierten Plan.
+
+Mit Grüntee-Extrakt, Garcinia Cambogia und Chrom. Chrom trägt zu einem normalen Stoffwechsel bei.
+
+Aktuell 50% Rabatt: nur 35 CHF. Zahlung bei Lieferung.
+
+=== nuvell | ads 7 | maxdays 36 | IMAGE | de | https://www.vital-konzept.ch/nuvell/adv
+H: Tropfen statt Diätplan
+D: Zahlung bei Lieferung
+Wieder eine Diät abgebrochen? Das liegt selten an fehlender Disziplin, sondern oft an Plänen, die nicht in den Alltag passen.
+
+Nuvell ist eine einfache Routine: pflanzliche Tropfen mit Grüntee-Extrakt, Garcinia Cambogia und Chrom. Chrom trägt zu einem normalen Stoffwechsel von Makronährstoffen bei.
+
+Zwei Tropfen vor dem Essen, ohne Mixen und ohne komplizierten Plan.
+
+Jetzt Nuvell entdecken.
+
+=== nuvell | ads 11 | maxdays 34 | IMAGE | de | https://www.vital-konzept.ch/nuvell/adv
+H: Heisshunger? Eine einfache Routine
+D: Zahlung bei Lieferung
+Heisshunger am Abend? Viele kennen das und fragen sich, ob es noch einen anderen Weg gibt als noch mehr Verzicht.
+
+Nuvell ist ein Nahrungsergänzungsmittel in Tropfenform mit Grüntee-Extrakt, Garcinia Cambogia und Chrom. Chrom trägt zu einem normalen Stoffwechsel von Makronährstoffen bei.
+
+Zwei Tropfen vor dem Essen, mehr braucht es nicht.
+
+=== nuvell | ads 8 | maxdays 32 | IMAGE | de | https://www.vital-konzept.ch/nuvell/adv
+H: Zwei Tropfen vor dem Essen
+D: Hilft, den Appetit zu zügeln
+Abends kommt der Heisshunger – und mit ihm wanken die guten Vorsätze.
+Viele kennen das. Oft liegt es nicht an der Willenskraft, sondern am Appetit.
+Nuvell: zwei Tropfen vor dem Essen, 100 % natürlich.
+Jetzt mit 50 % Rabatt entdecken.
+
+=== oxipure | ads 17 | maxdays 70 | IMAGE | de | https://www.vital-konzept.ch/oxipure/adv
+H: Was sich über Nacht in Ihrer Lunge ansammelt
+D: Update: Veliora™ 7200 mg ist schneller ausverkauft als erwartet! Bestelle JETZT und erhalte 70% RABATT + KOSTENLOSEN Versand
+Morgendlicher Husten, zäher Schleim, das Gefühl, nie richtig durchzuatmen? Das ist nicht nur eine Frage des Alters oder des Rauchens – auch die natürlichen Reinigungsmechanismen der Atemwege spielen eine Rolle. OxiPure unterstützt Ihre Atemwege auf natürliche Weise – ganz ohne komplizierte Veränderungen im Alltag.
+
+=== oxipure | ads 2 | maxdays 64 | IMAGE | de | https://www.vital-konzept.ch/oxipure/adv
+H: Morgens Husten? Das steckt oft dahinter
+D: Königskerzen-Extrakt zur Unterstützung der Atemwege.
+Morgens husten, zäher Schleim, das Gefühl, nie ganz durchzuatmen? Viele Menschen halten das für normal. Dabei spielen auch die natürlichen Reinigungsmechanismen der Atemwege eine Rolle. OxiPure mit Königskerzen-Extrakt unterstützt Ihre Atemwege auf natürliche Weise. Einfach, täglich, in wenigen Tropfen.
+
+=== oxipure | ads 2 | maxdays 61 | IMAGE | de | https://www.vital-konzept.ch/oxipure/adv
+H: Königskerze: altes Pflanzenwissen, neu entdeckt
+D: Königskerzen-Extrakt zur Unterstützung der Atemwege.
+Morgens husten, zäher Schleim, das Gefühl, nie ganz durchzuatmen? Viele halten das für normal. Dabei spielen die natürlichen Reinigungsmechanismen der Atemwege eine Rolle. OxiPure mit Königskerzen-Blattextrakt unterstützt Deine Atemwege – ganz einfach in Tropfenform, jeden Tag. Teste es 30 Tage mit Geld-zurück-Garantie.
+
+=== oxipure | ads 10 | maxdays 58 | IMAGE | de | https://www.vital-konzept.ch/oxipure/adv
+H: Atemnot auf der Treppe? Lies das.
+D: Königskerzen-Extrakt für die Atemwege.
+Keuchen beim Schuhebinden. Pause auf halber Treppe. Viele sagen sich: «Das ist halt das Alter.»
+
+Deine Atemwege verdienen mehr Aufmerksamkeit. OxiPure ist ein Königskerzen-Extrakt in Tropfenform und unterstützt Deine Atemwege im Alltag.
+
+Einfach täglich einnehmen. 30 Tage mit Geld-zurück-Garantie testen.
+
+=== oxipure | ads 3 | maxdays 55 | IMAGE | de | https://www.vital-konzept.ch/oxipure/adv
+H: Das gelbe Kraut für die Atemwege
+D: Königskerzen-Extrakt für die Atemwege.
+«Das ist halt das Alter.» Das hören viele, wenn das Atmen im Alltag anstrengender wird.
+
+Dabei können Sie Ihre Atemwege jeden Tag unterstützen. OxiPure enthält Königskerzen-Extrakt, eine Pflanze, die traditionell für die Atemwege geschätzt wird.
+
+Täglich 4 Tropfen. Jetzt 2 kaufen, 1 gratis. 30 Tage Geld-zurück-Garantie.
+
+=== oxipure | ads 1 | maxdays 49 | IMAGE | de | https://www.vital-konzept.ch/oxipure/adv
+H: Das gelbe Kraut für die Atemwege
+D: Königskerzen-Extrakt für die Atemwege
+«Das ist halt das Alter.» Das hören viele, wenn das Atmen im Alltag anstrengender wird.
+
+Dabei können Sie Ihre Atemwege jeden Tag unterstützen. OxiPure enthält Königskerzen-Extrakt, eine Pflanze, die traditionell für die Atemwege geschätzt wird.
+
+Täglich 4 Tropfen. Jetzt 2 kaufen, 1 gratis. 30 Tage Geld-zurück-Garantie.
+
+=== oxipure | ads 9 | maxdays 45 | IMAGE | de | https://www.vital-konzept.ch/oxipure/adv
+H: Das Geheimnis heisst OxiPure
+D: Pflege für die Atemwege
+Wenn sich jede Treppe anfühlt wie ein Berg …
+Viele Menschen über 60 kennen dieses Gefühl nur zu gut.
+OxiPure sind Tropfen, die die Atemwege im Alltag unterstützen.
+Nur 4 Tropfen am Tag – eine einfache Routine.
+
+=== oxipure | ads 10 | maxdays 41 | IMAGE | de | https://www.vital-konzept.ch/oxipure/adv
+H: Wieder frei durchatmen
+D: Hilft, Schleim zu lösen
+Viele Menschen kennen das: Morgens fühlen sich die Atemwege schwer und verschleimt an.
+
+OxiPure enthält Blattextrakt der Königskerze (Mullein), einer Pflanze, die traditionell zur Pflege der Atemwege verwendet wird.
+
+Die Tropfen helfen, festsitzenden Schleim zu lösen, damit die Atemwege ihn leichter abtransportieren können.
+
+Jetzt OxiPure entdecken, ab CHF 35.
+
+=== oxipure | ads 9 | maxdays 39 | IMAGE | de | https://www.vital-konzept.ch/oxipure/adv
+H: Endlich wieder frei atmen
+D: Löst die harte Schleimschicht
+Viele Menschen spüren es: Treppen werden anstrengender, der Atem kürzer.
+
+Der Grund ist oft eine verhärtete Schleimschicht, die sich über Jahre in den Atemwegen aufbaut. Sie lässt sich nicht einfach abhusten.
+
+OxiPure unterstützt den Körper dabei, diese Schicht sanft zu lösen — Schritt für Schritt, von innen heraus.
+
+Jetzt entdecken — mit 30 Tage Geld-zurück-Garantie.
+
+=== oxipure | ads 9 | maxdays 35 | IMAGE | de | https://www.vital-konzept.ch/oxipure/adv
+H: Was Lungenfachärzte schon lange wissen
+D: Tropfen unter die Zunge — am Magen vorbei direkt zur Lunge.
+Viele Menschen merken es erst, wenn das Treppensteigen schwerer wird. Die Lunge kämpft — und die meisten Mittel kommen gar nicht dort an, wo sie gebraucht werden.
+
+OxiPure wirkt anders: Die Tropfen gelangen direkt über die Mundschleimhaut in den Körper — am Magen vorbei. Dort unterstützen sie die Lunge dabei, festsitzenden Schleim zu lösen.
+
+Eine Pipette unter die Zunge, jeden Morgen. So einfach.
+
+→ Jetzt OxiPure entdecken
+
+=== prostarel | ads 8 | maxdays 30 | IMAGE | de | https://www.vital-konzept.ch/prostarel/adv
+H: Viermal pro Nacht aufstehen? Es liegt nicht an der Blase.
+D: Mit zunehmendem Alter vergrössert sich bei vielen Männern die Prostata und kann auf die Harnröhre drücken. Das kann einen schwächeren Harnstrahl und häufigeren Harndrang begünstigen. Prostarel enthält pflanzliche Inhaltsstoffe wie Sägepalme und Brennnessel und wurde entwickelt, um die norma...
+Viele Männer über 55 kennen das: nächtliche Toilettengänge, schwacher Strahl, dieses Gefühl, nie ganz fertig zu sein. Was die wenigsten wissen — es liegt selten an der Blase selbst.
+
+=== somnorel | ads 10 | maxdays 41 | IMAGE | de | https://www.vital-konzept.ch/somnorel/adv
+H: Ruhigere Nächte – für Sie beide
+D: Verstellbar für guten Halt
+Wenn einer schnarcht, schlafen zwei schlecht.
+
+Das Kissen über dem Kopf, der Umzug aufs Sofa, die Müdigkeit am Morgen – viele Paare kennen das.
+
+Somnorel ist eine verstellbare Anti-Schnarch-Schiene, die hilft, das Schnarchen zu reduzieren.
+
+Abends einsetzen und ruhiger schlafen – für Sie beide.
+
+=== somnorel | ads 8 | maxdays 39 | IMAGE | de | https://www.vital-konzept.ch/somnorel/adv
+H: Ruhigere Nächte – für Sie beide
+D: Hält den Unterkiefer vorne
+Was viele nicht wissen: Schnarchen entsteht oft, weil der Unterkiefer im Schlaf nach hinten rutscht.
+
+Dann wird der Rachen enger und das weiche Gewebe beginnt zu vibrieren.
+
+Somnorel schiebt den Unterkiefer sanft nach vorne, damit die Luft freier strömen kann.
+
+Für ruhigere Nächte und einen erholteren Morgen.
+
+=== somnorel | ads 10 | maxdays 37 | IMAGE | de | https://www.vital-konzept.ch/somnorel/adv
+H: Schnarchen muss nicht sein — Somnorel setzt dort an, wo es entsteht.
+D: Wirkt im Rachen, wo Schnarchen entsteht.
+Die meisten Anti-Schnarch-Produkte setzen an der Nase an. Aber Schnarchen entsteht im Rachen — dort, wo das Gewebe im Schlaf erschlafft und die Atemwege verengt.
+
+Somnorel hält den Unterkiefer sanft vorne und hält so die Atemwege offen.
+
+Hergestellt in der Schweiz. Kein Rezept nötig.
+
+Jetzt entdecken und ruhiger schlafen.
+
+=== somnorel | ads 7 | maxdays 33 | IMAGE | de | https://www.vital-konzept.ch/somnorel/adv
+H: Endlich ruhig schlafen — für beide.
+D: Setzt am Kiefer an, nicht an der Nase.
+Nasenpflaster, Sprays, Kissen — nichts hilft wirklich gegen Schnarchen?
+
+Das liegt daran, dass die meisten Produkte an der Nase ansetzen. Schnarchen entsteht aber im Rachen, wenn das Gewebe erschlafft und den Atemweg verengt.
+
+Somnorel ist eine verstellbare Mundschiene aus der Schweiz. Sie hält den Unterkiefer leicht nach vorne und kann so helfen, den Atemweg freizuhalten.
+
+30 Tage risikofrei testen — ab CHF 35.
+
+=== somnorel | ads 8 | maxdays 30 | IMAGE | de | https://www.vital-konzept.ch/somnorel/adv
+H: Warum Schnarchen im Unterkiefer beginnt
+D: Hält den Unterkiefer vorne
+44 % der Männer und 28 % der Frauen schnarchen regelmässig.
+
+Oft liegt es am Unterkiefer: Im Schlaf sinkt er nach hinten, die Atemwege werden enger – und das Gewebe beginnt zu vibrieren.
+
+Somnorel ist ein schmaler Mundschutz, der den Unterkiefer sanft vorne hält.
+
+Hergestellt in der Schweiz. Die Ergebnisse können variieren.44 % der Männer und 28 % der Frauen schnarchen regelmässig.
+
+Oft liegt es am Unterkiefer: Im Schlaf sinkt er nach hinten, die Atemwege werden enger – und das Gewebe beginnt zu vibrieren.
+
+Somnorel ist ein schmaler Mundschutz, der den Unterkiefer sanft vorne hält.
+
+Hergestellt in der Schweiz. Die Ergebnisse können variieren.
+
+=== throatfix | ads 8 | maxdays 35 | IMAGE | de | https://www.vital-konzept.ch/throatfix/adv
+H: Die wahre Ursache für den Husten, der nicht geht
+D: Stiller Reflux bringt Pepsin bis in den Kehlkopf — ganz ohne Sodbrennen. Säureblocker wirken dort nicht. ThroatFix schon.
+Der Husten, der nie ganz weggeht. Die Stimme, die morgens fehlt. Das Klossgefühl im Hals, das jeden Schluck begleitet.
+
+Drei HNO-Ärzte fanden nichts – weil sie nach Säure suchten, nicht nach Pepsin.
+
+Nicht psychisch. Sondern physisch.
+
+=== throatfix | ads 4 | maxdays 30 | IMAGE | de | https://www.vital-konzept.ch/throatfix/adv
+H: Pantoprazol half nicht. Das war die Ursache.
+D: Wirkt dort, wo Säureblocker nicht hinkommen.
+Der Husten, der nie ganz weggeht. Die Stimme, die morgens fehlt. Drei HNO-Ärzte fanden nichts – weil sie nach Säure suchten, nicht nach Pepsin. Nicht psychisch. Sondern physisch.
+
+=== zenband | ads 14 | maxdays 66 | IMAGE | de | https://www.vital-konzept.ch/zenband/adv
+H: Ohne Medikamente. Ohne Operation.
+D: Wenn Sie genug haben von Nebenwirkungen wie Müdigkeit, Schwindel und trockenem Husten... und Ihr Arzt erhöht einfach ständig Ihre Dosierung, dann müssen Sie das lesen.
+Müde von Schmerzen, die Ihren Alltag bestimmen?
+Eine 58-jährige Schweizerin hat ihre Arthritisschmerzen in wenigen Tagen gelindert — ohne Medikamente, ohne Operation.
+Wie das möglich ist, lesen Sie im Artikel.
+
+=== zenband | ads 6 | maxdays 60 | IMAGE | de | https://www.vital-konzept.ch/zenband/adv
+H: Warum tragen es so viele?
+D: Lesen Sie die ganze Geschichte.
+Warum tragen plötzlich so viele Menschen über 50 dieses Armband? Viele berichten, dass sich ihre Handgelenke im Alltag angenehmer anfühlen. Lesen Sie, worüber derzeit so viele sprechen.
+
+=== zenband | ads 6 | maxdays 57 | IMAGE | de | https://www.vital-konzept.ch/zenband/adv
+H: Weniger Schmerzen, mehr Beweglichkeit
+D: Natürliche Unterstützung für Ihre Gelenke — jetzt entdecken.
+Arthroseschmerzen bestimmen Ihren Alltag? Dieses Magnetarmband unterstützt Ihre Gelenke sanft und natürlich — ganz ohne Tabletten. Jetzt entdecken, wie es wirkt.
+
+=== zenband | ads 1 | maxdays 45 | IMAGE | de | https://www.vital-konzept.ch/zenband/adv
+H: Wenn Arthrose den Alltag bestimmt
+D: Natürliche Unterstützung bei Arthrose ganz ohne Tabletten
+Arthrose schränkt viele im Alltag ein. Kleine Handgriffe werden zur Herausforderung. Das Zenband ist eine natürliche unauffällige Unterstützung die viele Betroffene über 50 täglich tragen.
+
+=== zenband | ads 2 | maxdays 45 | IMAGE | de | https://www.vital-konzept.ch/zenband/adv
+H: Schmuck der mehr kann als schön sein
+D: Natürliche Unterstützung fürs Handgelenk. Unauffällig im Alltag integriert.
+Sieht aus wie ein einfaches Armband. Fühlt sich an wie ein kleiner Moment der Ruhe im Alltag. Immer mehr Schweizerinnen und Schweizer über 50 tragen es. Nicht wegen des Looks.
+
+=== zenband | ads 1 | maxdays 45 | IMAGE | de | https://www.vital-konzept.ch/zenband/adv
+H: Ohne Medikamente. Ohne Operation.
+D: Wenn Sie genug haben von Nebenwirkungen wie Müdigkeit, Schwindel und trockenem Husten... und Ihr Arzt erhöht einfach ständig Ihre Dosierung, dann müssen Sie das lesen.
+Müde von Schmerzen, die Ihren Alltag bestimmen?
+Eine 58-jährige Schweizerin hat ihre Arthrose-Schmerzen in wenigen Tagen gelindert — ohne Medikamente, ohne Operation.
+Wie das möglich ist, lesen Sie im Artikel.
+
+=== zenband | ads 1 | maxdays 44 | IMAGE | de | https://www.vital-konzept.ch/zenband/adv
+H: Warum tausende auf schwarze Perlen setzen
+D: Natürliche Unterstützung für aktive Gelenke unterwegs
+Schmerzen im Handgelenk bei jedem Schritt auf dem Wanderweg? Viele über 50 kennen das. Das ZenBand ist eine unauffällige, natürliche Unterstützung – bereits über 50'000 zufriedene Träger in der Schweiz.
+
+=== zenband | ads 4 | maxdays 42 | IMAGE | de | https://www.vital-konzept.ch/zenband/adv
+H: Gelenke, die den Alltag mitmachen
+D: Sanftes Magnetfeld, täglich
+Ein Glas öffnen. Ein Hemd zuknöpfen. Für viele Menschen über 60 sind das die Momente, in denen sich die Gelenke melden.
+Das Magnetarmband ist eine sanfte, natürliche Unterstützung für den Alltag – ohne Tabletten, einfach am Handgelenk getragen.
+Entdecke, wie es funktioniert.
+
+=== zenband | ads 5 | maxdays 40 | IMAGE | de | https://www.vital-konzept.ch/zenband/adv
+H: Beweglichkeit beginnt am Handgelenk
+D: Natürliche Hämatit-Magnete für mehr Wohlbefinden im Alltag. Jetzt entdecken.
+Viele Menschen über 50 kennen das: Morgens sind die Finger steif, jede Bewegung kostet Überwindung, und der Alltag wird zur Herausforderung. Das Magnetarmband nutzt die Kraft natürlicher Hämatit-Magnete, um Ihre Gelenke sanft zu unterstützen — jeden Tag, ganz ohne Aufwand. Tausende tragen es bereits. Entdecken Sie, wie es funktioniert.
+
+=== zenband | ads 1 | maxdays 37 | IMAGE | de | https://www.vital-konzept.ch/zenband/adv
+H: Was viele über 50 entdecken
+D: Natürlich. Ohne Chemie.
+Cremes, Tabletten, Arztbesuche — und trotzdem keine Besserung.
+
+Viele Menschen über 50 haben alles ausprobiert. Sie wünschen sich etwas Einfaches, das in den Alltag passt — ohne Aufwand, ohne Nebenwirkungen.
+
+Das ZenBand wird einfach am Handgelenk getragen. Kein Strom, keine Chemie. Tag und Nacht.
+
+Jetzt entdecken — schon ab CHF 19 pro Stück.
+
+=== zenband | ads 1 | maxdays 33 | IMAGE | de | https://www.vital-konzept.ch/zenband/adv
+H: Das Leben bestimmst du.
+D: Magnetstein trifft Naturstein.
+Du entscheidest, wie dein Tag aussieht – nicht dein Alter.
+
+Das Magnetarmband aus mattschwarzem Naturstein begleitet dich durch jeden Moment. Ob im Garten, beim Spaziergang oder mit den Enkeln.
+
+Schlicht, leicht und passt zu allem. Einmal anlegen, jeden Tag tragen.
+
+Jetzt entdecken und selbst erleben.
+
