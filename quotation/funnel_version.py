@@ -14,7 +14,7 @@ import json, re
 from pathlib import Path
 
 CAT = Path(__file__).resolve().parent.parent / "data" / "catalogue.json"
-VER_RE = re.compile(r"-\s*(ADV|LIS|PP)\s*(\d*)\s*$", re.I)
+VER_RE = re.compile(r"-\s*(ADV|LIS|PP)\s*(\d*)\s*(?=-|$)", re.I)  # also "CHP669 - ScratchGuard - PP - VT" (a tag after the version)
 
 
 def norm(u):
