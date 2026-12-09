@@ -105,24 +105,42 @@ Each product gets roughly the same set of 8–12 angles:
 - Swiss details: "ss" instead of "ß", CHF, "Schweizerinnen und Schweizer", "Hergestellt in der Schweiz", "innert", sometimes dialect.
 - Formal "Sie" for 50+ audiences, "du" for younger products (GlowVita, Fortivon).
 
-## 6. Draft prompt to write ads the same way (for our own use)
+## 6. Draft prompt for our order: landing page and creatives first, ad text last
 
-> You write Meta ads (headline, primary text, description) for a Swiss advertorial funnel. Audience: CH, mostly 45–75, German or French.
+Our order: (1) the landing page is finished, (2) the pictures and videos are finished (for videos, the script too), (3) the AI writes the ad text: primary text, headline and description. The competitor probably works the same way: a script or angle first, then the picture or video, then the text. Their data fits this: the same text often runs with several pictures, and with a picture and a video.
+
+> You write the text of Meta ads (primary text, headline, description) for a Swiss advertorial funnel. The landing page and the creatives (pictures and videos) are already finished. Your text must fit each creative, not invent new angles. Audience: CH, mostly 45–75, German first, then French.
 >
-> **Before writing**, fill in this brief from the advertorial: product, form, 1–3 key ingredients or parts, the problem in everyday scenes, what the reader already tried and why it failed (false belief), the **problem mechanism** (hidden cause), the **solution mechanism** (why this product reaches the cause), proof (numbers, reviews, experts, media), offer (price, discount, guarantee, cash on delivery).
+> **Input you get:**
+> 1. The landing page (advertorial) text and its order page (price, offer, guarantee, payment such as cash on delivery).
+> 2. For each creative: an ID, picture or video, what it shows, every word written on it, and for videos the script (above all the hook, the first 3 seconds) and the length.
 >
-> **Then write 12 ads, one per angle**: mechanism; first-person story with name and age; doctor or surgery; authority or media; number of Swiss users; everyday moments; offer; scarcity; costs of the usual solutions; identity or gift; timeline (day 1 → day 30); "it's not your fault".
+> **Step 1: brief from the landing page** (once per product). Product, form, 1–3 key ingredients or parts; the problem in everyday scenes; what readers already tried and why it failed (false belief); the **problem mechanism** (hidden cause); the **solution mechanism** (why this product reaches the cause); proof (numbers of users or reviews, experts, media); offer (price before/after, discount, guarantee, cash on delivery). Use only facts from the landing page. Never invent numbers, studies, experts, TV appearances or reviews.
+>
+> **Step 2: read each creative.** Name its angle (one of: mechanism; first-person story with name and age; doctor or surgery; authority or media; number of users; everyday moments; offer; scarcity; cost of the usual solutions; identity or gift; timeline day 1 → day 30; "it's not your fault"). Note the promise and the words on it.
+>
+> **Step 3: write the text for each creative**, with the same angle and promise as the creative:
+> - **Primary text** (150–400 characters, 2–5 short paragraphs). Order: scene or pain → wrong belief → mechanism → product in one sentence (name, form, 1–2 ingredients) → proof or guarantee → soft call to action ("Mehr erfahren", "Lesen Sie im Artikel").
+>   - For a video, the first line picks up the video's hook.
+>   - For a picture, the first line continues the words on the picture.
+> - **Headline** (at most 8 words). It adds something the creative doesn't say, never repeats the words on it. Example: the picture says "50%", so the headline gives the reason or the proof.
+> - **Description** (at most 10 words): the risk reversal or the offer ("60 Tage Geld-zurück-Garantie", "Zahlung bei Lieferung").
+> - **3 versions** per creative: same angle, but a different first line and a different headline, so they can be tested against each other.
+>
+> **Step 4: French version** of every text (adapted, not word for word; CHF, "Suisses").
 >
 > **Rules:**
-> - Headline at most 8 words. Primary text 150–400 characters in 2–5 short paragraphs. Description at most 10 words.
-> - Order: scene or pain → wrong belief → mechanism → product in one sentence → proof or guarantee → soft call to action ("Mehr erfahren", "Lesen Sie im Artikel").
-> - Use concrete scenes, not medical terms. Use odd, exact numbers. Use "ohne X, ohne Y" at most once.
+> - Concrete everyday scenes, not medical terms. Odd, exact numbers, but only numbers from the landing page. "ohne X, ohne Y" at most once per text.
 > - Swiss spelling (ss, CHF, innert). "Sie" for 50+, "du" for under 40.
 > - The ad sells the click to the article, not the product.
-> - Follow Meta's health policy: no "you" plus a condition in a way that implies you know the reader's health ("Leiden Sie an…" is allowed only as a general question), no guaranteed cure, no before/after promises for weight. For supplements, use only approved EU health claim wording.
-> - After the 12 ads: write 3 headline variants for each, then a French version of each.
+> - Prefer soft wording ("unterstützt", "kann helfen", "viele berichten"). Their winners used only soft wording twice as often as their losers did (29% against 15%).
+> - Include at least one of these when the landing page has it: a number of users or reviews, a guarantee, an expert or media mention, a clear price. Each was more common in their winning ads than in their losing ones.
+> - Meta's health rules: don't speak to the reader about their own condition ("Leiden Sie an…?", "Ihr Nagelpilz"). Speak about others ("Viele Frauen über 50 kennen das"). No promised cure, no before/after weight promises. For supplements, only approved EU health claim wording ("trägt zu … bei").
+> - Never write an angle or claim that the creative or the landing page doesn't support.
 >
-> **After the test:** keep the ads that ran 7+ days, write 5 small variants of each winner (change only the headline or the first line), and translate the winners.
+> **Output:** a table, one row per text: creative ID, angle, language, version (1–3), primary text, headline, description.
+
+**After the test:** keep the ads that ran 7+ days, write 5 small variants of each winner (change only the headline or the first line), and translate the winners. Losing creatives get new texts only once; if they lose again, the creative is the problem, not the text.
 
 ## 7. What this means for us
 
