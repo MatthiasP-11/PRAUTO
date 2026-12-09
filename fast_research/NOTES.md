@@ -163,3 +163,21 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
 - Page filter: `--recheck-shop kickstarter.com` asked Adheart again for the 242 pages that counted it (96 s): **kept 3,391 of 12,896**
   (was 3,583); 0 Kickstarter pages kept.
 - Still mentioned: row 845 gesundimaltermagazin.de lists kickstarter.com under "Other stores" (asked the owner before changing it).
+
+## Run E-2026-12-09-1 (9 Dec, owner asked for 10 rows): 9 rows written, sheet rows 92-100
+- New checks first (owner's yes, 9 Dec): ads 2-6 at least 470 reach a day (step 4 and 4b; row 88 SynKlar); products like rows the owner
+  rejected are marked for comparison (step 6; row 89 DiabeFit = row 9 DiabeCheck); step 4b also skips ads already in tab rows.
+- Tiers A+B with the page filter: Meta step 3,391 pages in 26 min, highest usage 24% (one page group gave Meta error 500 every
+  time; step 2 now asks such a group page by page and skips a page that still fails). Short list 199 -> 180 after pictures.
+- Tiers C+D added (10,069 pages from the competitor list, no Adheart page search): filter kept most of them (pages Adheart shows
+  no ads for are kept). Step 2 stopped at 3,810 of 7,849 pages: trysoviren.com (a shop on the list with many pages and huge
+  numbers of ads) pushed Meta to 85%. Short list 335 -> 281 after pictures; 103 new funnels opened.
+- Rows (Ad 1 reach): 92 neck therapy pillow pillowdaddy.de (1.32M; same product as row 58, rejected under the old pillow rule),
+  93 skin tightening cream olavita.co (no product picture), 94 Rootera shampoo curavel.dk (price not read), 95 Öronfrid tinnitus
+  oil healzura.com, 96 LensVea glasses solovea.com, 97 EcoHeat heater curalishealth.com, 98 HudLugn skin-fold cream lorvado.com,
+  99 Lensora glasses elenoura.com (same glasses as 96), 100 WrinkleEase bee venom roll-on levenoras.com.
+- Why not 10: most tier C/D candidates are general dropshipping shops with offline pages and false relaunch matches; the rest were
+  supplements, erection products, brand shops (Koprez, Celeysa, Laipan, cupids), products already in the tab, garden products
+  (weed killers, out from November) or prices over €65.
+- To do: trysoviren.com-type shops (many pages, thousands of ads) should be left out of the Meta step; the C/D page filter keeps
+  pages with no Adheart ads, which makes the C/D step big.
