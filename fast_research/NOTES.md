@@ -139,3 +139,20 @@ numbers) and the **Meta Ad Library API** (the only source of reach).
 - Not enough potential: 83 Repelix, 86 Affinera.
 - 88 SynKlar: ads 3-6 too weak (255-573 reach a day over 60-90 days). Approved rows 90/91 have ads of about 470-3,100 a day.
 - 89 DiabeFit: the owner rejected this product before (row 9 DiabeCheck: "can't run this specific product"). Lesson: step 6 must also check rows the owner rejected by feedback, not only the same name.
+
+## 8 Dec: page filter and Meta cost test (owner asked: top ads only, 5-day cut, page filter first)
+- Meta can't be asked for single ads: the Ad Library API can't sort by reach and has no minimum reach; asking an ad by
+  its ID is refused ("does not support this operation") and the multi-ID lookup is switched off. So a 5-day cut can't
+  make Meta send fewer ads; it can only be applied after Meta's answer (no saving).
+- `page_filter.py`: Adheart's 100 newest ads (60 days) per page; keep the page when at least half of the ads with a
+  link go to shops of the competitor list (not in not_competitors.txt). Remembered 14 days. step 2 skips dropped pages.
+  Run on tiers A+B: 12,896 pages (step 1 found 9,846 through Adheart), 69 min, **kept 3,583 (28%)**.
+- Check with the memory (no Meta questions): of 14,439 ads >= 12k to listed shops, 13,972 kept (97%); of 15,803 other
+  ads >= 12k, 13,440 dropped (85%). All 154 ads of approved rows are on kept pages; only rejected row 64 (Hello Intima) is dropped.
+- Meta test (`test_1208/`, 20 kept + 20 dropped random pages, one page per question): kept 93 s answer time, 45,614 ads;
+  dropped 11 s, 1,978 ads. 79 s of the kept pages' time were 2 Kickstarter project pages: **kickstarter.com is on the
+  competitor list** (tier D, "Probably Funnelish"), so 90 heavy pages pass the filter through it. Without them: kept
+  18 pages 14 s, 1,656 ads, 27 useful ads (restfulness.co). The dropped pages' "useful" ads were all Kickstarter or Revopoint: 0 real loss.
+- 5-day cut: 0 of the 57 useful ads on kept pages ran under 5 days (Meta's dates). A page-level cut (skip pages whose
+  newest ads are all under 5 days) would drop pages with good ads (newest ads are always young): not used.
+- Ask the owner: add kickstarter.com to `ad_library_research/not_competitors.txt`.

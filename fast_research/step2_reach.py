@@ -3,7 +3,7 @@
 First time for a page: all ads of the last LOOKBACK days. Next times: running ads again (their reach grows) and
 stopped ads only since the last ask minus a week. Ads under KEEP reach are not kept. Memory saved after every
 batch, so a stopped run goes on where it stopped (pages asked today are skipped).
-    python3 fast_research/step2_reach.py [--only-new] [--max-pages N]
+    python3 fast_research/step2_reach.py [--only-new] [--max-pages N] [--all-pages]
 """
 import datetime as dt, json, sys
 from common import DATA, KEEP, LOOKBACK, TODAY, Step, load_memory, save_memory
@@ -12,6 +12,14 @@ import meta_search as m
 pages = json.loads((DATA / "pages.json").read_text())["pages"]
 mem = load_memory()
 todo = [p for p in pages if mem["pages"].get(p, {}).get("asked") != TODAY.isoformat()]
+# Page filter (owner, 8 Dec): pages whose ads mostly go to shops outside the competitor list are not asked.
+# Run fast_research/page_filter.py first; --all-pages asks every page as before.
+_pf = DATA / "page_filter.json"
+if _pf.exists() and "--all-pages" not in sys.argv:
+    _pf = json.loads(_pf.read_text())
+    dropped = [p for p in todo if not _pf.get(p, {}).get("keep", True)]
+    todo = [p for p in todo if _pf.get(p, {}).get("keep", True)]
+    print(f"page filter: {len(dropped)} pages not asked", flush=True)
 if "--only-new" in sys.argv:                  # pages never asked (e.g. the ones Adheart just found)
     todo = [p for p in todo if p not in mem["pages"]]
 if "--max-pages" in sys.argv:
