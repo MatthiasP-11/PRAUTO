@@ -41,3 +41,4 @@
 - 2026-12-09 13:03 | step 5 funnel pages (103 new of 281) | 839 s | Meta questions 0, highest usage 0%, paused 0 s | online 48, Funnelish 35, order page 46, quiz 1, bot check 0
 - 2026-12-09 15:58 | page filter (1100 pages to ask Adheart, 21935 in all) | 338 s | Meta questions 0, highest usage 0%, paused 0 s | kept 10473 of 21935 pages (share 50%); only on the competitor list kept 8785 of 10783; found by Adheart (some also on the list) kept 1688 of 11152
 - 2026-12-09 18:08 | step 3 Adheart links (0 ads) | 1 s | Meta questions 0, highest usage 0%, paused 0 s | Adheart knows 0 of 0 ads
+- 2026-12-09 18:14 | step 3 Adheart links (641 ads) | 7 s | Meta questions 0, highest usage 0%, paused 0 s | Adheart knows 555 of 641 ads
