@@ -164,6 +164,10 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 - **44a. When the competitor's funnel is no longer available (owner, 3 Dec):** only write the row when it's a relaunch of a product we already ran in CH with our own funnel, and our funnel still loads. Our funnel links go in the Match note. A new funnel whose competitor page is offline is not written, because we can't copy it.
 - **45. Count all the ads before saying "too few" (owner, 3 Dec):** before I drop a product for too few ads, I pull all of that competitor's ads with at least 12,000 reach from GetHookd, Adheart and AdTruffle.
 - **46. Use the fast sources first (owner, 3 Dec):** I use GetHookd, Adheart and AdTruffle first, and Meta only when none of them has a reach number. I don't wait while Meta is at its usage limit.
+- **47. (owner, 14 Dec)** Only products with the Health Routine logo count as too branded.
+- **48. (owner, 14 Dec)** Speed-camera detectors are OK.
+- **49. (owner, 14 Dec)** A product already in the sheet is OK when its ads are different.
+- **50. (owner, 14 Dec)** Meta: pause only from 95%, for 1 minute.
 
 ## 8. Build steps
 
