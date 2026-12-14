@@ -53,6 +53,11 @@ def main():
     unchecked = [r.get("Product name") for r in rows if not r.get("_image_checked")]
     if unchecked:                                       # owner, 27 Nov: the product picture is checked by eye first
         sys.exit(f"rows whose product picture wasn't checked (run product_image.py): {unchecked}")
+    # owner, 14 Dec: a SKU always names our funnel version too (CHP421_ADV, CHP749_LIS, CHP112_ADV3, CHP669_PP)
+    no_ver = [f"{r.get('Product name')} ({r.get('SKU')})" for r in rows
+              if str(r.get("SKU") or "").strip() and not re.fullmatch(r"[A-Z]{3}\d+_(ADV|LIS|PP)\d*", str(r["SKU"]).strip())]
+    if no_ver:
+        sys.exit(f"SKU without the funnel version (ADV / LIS / PP and its number; quotation/funnel_version.py): {no_ver}")
     starts = {}                                         # Ad 1's start date when rows.json doesn't carry it
     for f in (ROOT / "data" / "ad_library").glob("*/checked.jsonl"):
         for line in open(f):
