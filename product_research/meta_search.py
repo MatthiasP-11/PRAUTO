@@ -5,9 +5,9 @@ graph.facebook.com, so this script sends a placeholder. Elsewhere set META_TOKEN
 
 Rate limit: Meta reports usage as a percentage of a rolling one-hour allowance in the
 X-Business-Use-Case-Usage header (call count, CPU time and total time). After every call this script:
-  - below SLOW_AT (80%): runs at full speed;
+  - below SLOW_AT (85%): runs at full speed;
   - from SLOW_AT: waits a little between calls;
-  - from PAUSE_AT (85%): pauses until the hour frees up room, then carries on.
+  - from PAUSE_AT (95%): pauses (1 minute, or Meta's own wait time), then carries on.
 A search is never cut short; it only takes longer. Meta's own rate-limit errors (codes 4, 17, 613, 80000+)
 are treated the same way.
 
@@ -33,7 +33,10 @@ API = "https://graph.facebook.com/v21.0/ads_archive"
 COUNTRIES = "FR,BE,NL,DE,DK,SE,FI,AT,IE,GB"
 FIELDS = ("id,page_id,page_name,ad_delivery_start_time,ad_delivery_stop_time,eu_total_reach,age_country_gender_reach_breakdown,"
           "ad_creative_link_captions,ad_creative_bodies,ad_creative_link_titles,languages")
-SLOW_AT, PAUSE_AT = 80, 85
+# owner, 14 Dec: pause later (95%) and shorter (1 minute, or Meta's own wait time); env overrides META_SLOW_AT / META_PAUSE_AT
+SLOW_AT = int(os.environ.get("META_SLOW_AT", 85))
+PAUSE_AT = int(os.environ.get("META_PAUSE_AT", 95))
+PAUSE_MIN = int(os.environ.get("META_PAUSE_MIN", 60))
 CACHE = Path("data/meta_cache.jsonl")
 STATE = Path("data/meta_state.json")
 RATE_CODES = {4, 17, 32, 613, 80000, 80001, 80002, 80003, 80004, 80005, 80006, 80008, 80009, 80014}
@@ -81,9 +84,9 @@ def call(params):
             pct, wait = usage_pct(headers)
             stats["max_usage_pct"] = max(stats["max_usage_pct"], pct)
             if pct >= PAUSE_AT:
-                pause(max(wait * 60, 300), f"usage {pct}%")
+                pause(max(wait * 60, PAUSE_MIN), f"usage {pct}%")
             elif pct >= SLOW_AT:
-                time.sleep(10 + (pct - SLOW_AT) * 6)
+                time.sleep(5 + (pct - SLOW_AT) * 3)
             return body
         except urllib.error.HTTPError as e:
             raw = e.read().decode("utf8", "ignore")
