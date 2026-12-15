@@ -46,6 +46,9 @@
  * (QUOTE_ID). The account that publishes this script needs edit rights on that spreadsheet.
  *   q_inspect     -> header, the Category drop-down list, the last row with Category / Brand Name / links filled,
  *                    and the next <n> rows after it (row number and SKU).                          writes nothing
+ *   q_snapshot    -> { from, to } a picture (PDF, base64) of the header row and rows from..to, columns A to
+ *                    "FB link", made by Google from the sheet itself, plus the rows' values (owner, 15 Dec:
+ *                    a screenshot after every move). Needs the "connect to an external service" permission.
  *   q_write       -> { rows: [{ "Row key": k, row: <CH tab row>, category, sku, brand, adv, pp, fb }] } fills only
  *                    Category, SKU (only when sku is given), Brand Name, Advertorial link, Competitor link and
  *                    FB link of that row, then ticks "Moved to quotation sheet" on the research row. A row is
@@ -57,7 +60,7 @@
  *
  * After changing the code: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  */
-var VERSION = 11;
+var VERSION = 12;
 var COMP_TAB = 'Funnelish Competitors';
 var COMP_HEADER = ['Shop domain', 'Active / not active', 'Other stores (same competitor)', 'Funnel hosts', 'Funnelish proof (example link)', 'Checked on', 'Facebook page IDs',
                    'Facebook page names', 'Top product names', 'Markets / languages', 'Main niches', 'Found in',
@@ -130,6 +133,7 @@ function doPost(e) {
     if (body.action === 'alr_flag') return out_(alrFlag_(ss, body.rows || []));
     if (body.action === 'alr_delete') return out_(alrDelete_(ss, body.keys || []));
     if (body.action === 'log_append') return out_(logAppend_(ss, body.rows || []));
+    if (body.action === 'q_snapshot') return out_(qSnapshot_(Number(body.from), Number(body.to)));
     if (body.action === 'q_write') return out_(qWrite_(ss, body.rows || []));
     if (body.action === 'alr_layout') return out_(alrLayout_(ss, body.source_id, body.source_tab, !!body.apply));
     return out_({ ok: false, error: 'unknown action ' + body.action });
@@ -627,6 +631,28 @@ function qInspect_(n) {
   }
   return { ok: true, tab: QUOTE_TAB, header: q.head, columns: q.col, last_filled_row: lastFilled,
            max_rows: maxRows, category_lists: lists, next_rows: next, last_rows: lastRows };
+}
+
+// Owner, 15 Dec: after every move a picture of the quotation sheet. Google's own PDF export of the header row and
+// the written rows (real colours and borders), fetched with the script's own sign-in.
+// DriveApp.getFileById(QUOTE_ID)  <- mention only, so Google asks for Drive read rights (the export needs them)
+function qSnapshot_(from, to) {
+  var q = qSheet_();
+  if (!(from > QUOTE_HEAD_ROW) || !(to >= from) || to - from > 60) throw new Error('bad rows: ' + from + '-' + to);
+  var lastCol = q.col['FB link'], letter = q.sh.getRange(1, lastCol).getA1Notation().replace(/\d+/g, '');
+  function pdf(r1, r2) {
+    var url = 'https://docs.google.com/spreadsheets/d/' + QUOTE_ID + '/export?format=pdf&gid=' + q.sh.getSheetId() +
+      '&range=' + encodeURIComponent('A' + r1 + ':' + letter + r2) +
+      '&size=A3&portrait=false&fitw=true&gridlines=true&printtitle=false&sheetnames=false&pagenum=UNDEFINED' +
+      '&top_margin=0.2&bottom_margin=0.2&left_margin=0.2&right_margin=0.2';
+    var res = UrlFetchApp.fetch(url, { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) throw new Error('export failed: HTTP ' + res.getResponseCode());
+    return Utilities.base64Encode(res.getBlob().getBytes());
+  }
+  return { ok: true, version: VERSION, from: from, to: to, last_column: letter,
+           header_pdf: pdf(QUOTE_HEAD_ROW, QUOTE_HEAD_ROW), rows_pdf: pdf(from, to),
+           header: q.sh.getRange(QUOTE_HEAD_ROW, 1, 1, lastCol).getDisplayValues()[0],
+           rows: q.sh.getRange(from, 1, to - from + 1, lastCol).getDisplayValues() };
 }
 
 function qWrite_(ss, items) {

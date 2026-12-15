@@ -22,3 +22,7 @@ A row of "Ad Library Research" is copied when Approved is ticked and "Moved to q
 - Q FB link: the ad links of Ad 1 to Ad 6 (columns R, V, Y, AB, AE, AH), one per line in one cell.
 - R and after: not touched.
 After writing, "Moved to quotation sheet" is ticked. The quotation sheet's own script is never changed.
+
+## Screenshot after every move (owner, 15 Dec)
+
+After each move I send the owner a picture of the quotation sheet showing the header row and every row I wrote (columns A–Q). The picture comes from the sheet itself, not from my own data (`comp_receiver.gs` step `q_snapshot`, `quotation/snapshot.py`). If the picture can't be made, I say so and don't call the move done.
