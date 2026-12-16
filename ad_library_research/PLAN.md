@@ -88,7 +88,7 @@ These are the owner's rules from `product_research/docs/owner_feedback_rules.md`
 **Dropped:** 1 (sources; only the Funnelish part stays, see below), 3 (proven competitors first; replaced by the tiers), 21 (too branded), 22 (low perceived value).
 
 **Where to look**
-- **1 (Funnelish part kept).** Ad 1 lands on a **Funnelish** page: an advertorial or listicle, or straight on a Funnelish order page. Check the page code yourself. A Shopify advertorial or product page is never allowed for Ad 1.
+- **1 (Funnelish part kept).** Ad 1 lands on a **Funnelish** page: an advertorial or listicle, or straight on a Funnelish order page. Check the page code yourself. A Shopify advertorial or product page is never allowed for Ad 1. **Funnelish only (owner, 16 Dec):** Ad 1 must come from a Funnelish funnel. Other page builders (WordPress, ClickFunnels, CheckoutChamp, PageFly, GemPages) are left out, also when they have an advertorial or listicle (tested 15 Dec, rows 122–136: most were too branded).
 - **2.** The ad ran in FR, BE, NL, GB, IE, DE, DK, SE, FI, AT or CH. **GB counts, with its reach** (EU reach plus UK reach, not counted twice). An ad shown only in CH or NO has no reach figure and cannot be Ad 1.
 - **2a. German first (owner, 27 Nov):** searches in German-language markets (DE, AT, CH) come before searches in English-language markets (GB, IE).
 
