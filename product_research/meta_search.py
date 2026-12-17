@@ -127,6 +127,15 @@ def total_reach(a):
     return (a.get("eu_total_reach") or 0) + gb
 
 
+def allowed_reach(a, countries=COUNTRIES):
+    """Reach in our countries only (PLAN.md rule 2, owner 18 Dec): the sum of the per-country parts of the
+    age/gender breakdown for FR, BE, NL, DE, DK, SE, FI, AT, IE and GB. Reach in other EU countries
+    (IT, ES, PL, RO, ...) is left out. An ad with 0 here did not run in our countries."""
+    keep = set(countries.split(",") if isinstance(countries, str) else countries)
+    return sum(v for c in a.get("age_country_gender_reach_breakdown") or [] if c.get("country") in keep
+               for g in c.get("age_gender_breakdowns") or [] for k, v in g.items() if k != "age_range")
+
+
 def run_query(base, key, opt, cache, state, keep):
     """Page through one query. Running ads are always fetched again (their reach keeps growing);
     stopped ads are only asked for if they started after what we saw last time (minus a week)."""
